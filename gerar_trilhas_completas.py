@@ -623,13 +623,13 @@ for trilha_key, trilha_data in TRILHAS.items():
     print(f"\n🔄 Criando Trilha: {trilha_data['nome']}")
 
     # Criar diretórios
-    os.makedirs(f'/home/nmaldaner/projetos/FETD/modulos/{trilha_key}', exist_ok=True)
-    os.makedirs(f'/home/nmaldaner/projetos/FETD/downloads/{trilha_key}', exist_ok=True)
-    os.makedirs(f'/home/nmaldaner/projetos/FETD/trilhas', exist_ok=True)
+    os.makedirs(f'/home/nmaldaner/projetos/arckhe-fetd/modulos/{trilha_key}', exist_ok=True)
+    os.makedirs(f'/home/nmaldaner/projetos/arckhe-fetd/downloads/{trilha_key}', exist_ok=True)
+    os.makedirs(f'/home/nmaldaner/projetos/arckhe-fetd/trilhas', exist_ok=True)
 
     # Criar landing page
     landing_html = criar_landing_page(trilha_key, trilha_data)
-    with open(f'/home/nmaldaner/projetos/FETD/trilhas/{trilha_key}.html', 'w', encoding='utf-8') as f:
+    with open(f'/home/nmaldaner/projetos/arckhe-fetd/trilhas/{trilha_key}.html', 'w', encoding='utf-8') as f:
         f.write(landing_html)
     print(f'  ✅ Landing: trilhas/{trilha_key}.html')
 
@@ -637,13 +637,13 @@ for trilha_key, trilha_data in TRILHAS.items():
     for modulo in trilha_data['modulos']:
         # HTML
         modulo_html = criar_modulo(trilha_key, trilha_data, modulo)
-        arquivo_html = f'/home/nmaldaner/projetos/FETD/modulos/{trilha_key}/modulo-{str(modulo["num"]).zfill(2)}.html'
+        arquivo_html = f'/home/nmaldaner/projetos/arckhe-fetd/modulos/{trilha_key}/modulo-{str(modulo["num"]).zfill(2)}.html'
         with open(arquivo_html, 'w', encoding='utf-8') as f:
             f.write(modulo_html)
 
         # Markdown
         modulo_md = criar_markdown(trilha_data, modulo)
-        arquivo_md = f'/home/nmaldaner/projetos/FETD/downloads/{trilha_key}/modulo-{str(modulo["num"]).zfill(2)}.md'
+        arquivo_md = f'/home/nmaldaner/projetos/arckhe-fetd/downloads/{trilha_key}/modulo-{str(modulo["num"]).zfill(2)}.md'
         with open(arquivo_md, 'w', encoding='utf-8') as f:
             f.write(modulo_md)
 

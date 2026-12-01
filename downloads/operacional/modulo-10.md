@@ -370,7 +370,7 @@ ACTION 2: Send to ChatGPT (API)
 - Max tokens: 2000
 
 ACTION 3: Create Google Doc
-- Folder: Drive/FETD/Reuniões/2025
+- Folder: Drive/arckhe-fetd/Reuniões/2025
 - Title: "Ata - [Nome Reuniêo] - [Data]"
 - Content: Output do ChatGPT
 

@@ -703,7 +703,7 @@ Footer
 ### 8.2 Arquitetura de Arquivos
 
 ```
-FETD/
+arckhe-fetd/
 ├── index.html                      # Homepage
 ├── sobre.html                      # Sobre o curso
 ├── trilhas/

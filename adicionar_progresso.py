@@ -42,7 +42,7 @@ SECAO_PROGRESSO = '''      <!-- Seçêo de Progresso -->
 '''
 
 for modulo in range(2, 11):
-    arquivo = f'/home/nmaldaner/projetos/FETD/modulos/operacional/modulo-{str(modulo).zfill(2)}.html'
+    arquivo = f'/home/nmaldaner/projetos/arckhe-fetd/modulos/operacional/modulo-{str(modulo).zfill(2)}.html'
 
     try:
         with open(arquivo, 'r', encoding='utf-8') as f:

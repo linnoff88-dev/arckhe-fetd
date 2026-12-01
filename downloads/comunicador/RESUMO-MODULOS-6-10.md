@@ -88,10 +88,10 @@
 ## 📁 LOCALIZAÇêO DOS ARQUIVOS
 
 **Diretório principal:**
-- `/home/nmaldaner/projetos/FETD/downloads/comunicador/`
+- `/home/nmaldaner/projetos/arckhe-fetd/downloads/comunicador/`
 
 **Cópia em:**
-- `/home/nmaldaner/projetos/FETD/modulos/comunicador/`
+- `/home/nmaldaner/projetos/arckhe-fetd/modulos/comunicador/`
 
 ## 🚀 PRÓXIMOS PASSOS SUGERIDOS
 

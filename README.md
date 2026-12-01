@@ -1,8 +1,8 @@
 # ê°Å¸Å½â FETD - FormaêÂ§êÂ£o em Engenharia de IntenêÂ§êÂ£o
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -94,7 +94,7 @@ Diferente de cursos genêÂ©ricos, o FETD adapta conteêÂºdo, linguagem e
 ## ê°Å¸Ââê¯Â¸Â Estrutura de Arquivos
 
 ```
-FETD/
+arckhe-fetd/
 ê¢âÅê¢ââ¬ê¢ââ¬ index.html                  # Homepage + Quiz
 ê¢âÅê¢ââ¬ê¢ââ¬ trilhas/
 ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ operacional.html        # Landing Trilha Operacional
@@ -270,6 +270,6 @@ Se este projeto te ajudou:
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
