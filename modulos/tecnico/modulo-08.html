@@ -1,496 +1,156 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 8: Sistema de Respostas Automatizadas - Escalando Ajuda | Trilha Técnico Comunicador | FETD</title>
-  <meta name="description" content="Criar sistema que responde perguntas comuns automaticamente, escalando sua capacidade de ajudar">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/tailwindcss-cdn@3.4.1/tailwindcss.js"></script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'tecnico': '#F97316',
-          },
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
         }
-      }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-  </script>
+  })(); </script><link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Módulo 8: Sistema de Respostas Automatizadas - Escalando Ajuda | Trilha Técnico Comunicador | FETD</title><meta name="description" content="Criar sistema que responde perguntas comuns automaticamente, escalando sua capacidade de ajudar"><!-- Tailwind CSS CDN --><script src="https://cdn.jsdelivr.net/npm/tailwindcss-cdn@3.4.1/tailwindcss.js"></script><!-- Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"><!-- Tailwind Config --><script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+'tecnico': '#F97316',
+},
+fontFamily: {
+sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+},
+}
+}
+}
+</script><style>
+* {
+transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
+}
+.preload * {
+transition: none !important;
+}
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
 
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
 
-</style>
-</head>
-
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navbar -->
-  <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-800/95 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-700 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../../index.html" class="text-2xl font-bold bg-gradient-to-r from-tecnico to-orange-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity">
-            🎓 FETD
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-tecnico transition-colors font-medium">Início</a>
-          <a href="../../trilhas/tecnico.html" class="text-neutral-700 dark:text-neutral-300 hover:text-tecnico transition-colors font-medium">Trilha Técnico Comunicador</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-tecnico/10 transition-colors">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm font-medium" aria-label="Breadcrumb">
-        <a href="../../index.html" class="text-tecnico hover:opacity-80 transition-opacity">Início</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../../trilhas/tecnico.html" class="text-tecnico hover:opacity-80 transition-opacity">Trilha Técnico Comunicador</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Módulo 8</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Módulo -->
-  <section class="bg-gradient-to-br from-tecnico via-tecnico to-orange-600 py-20 relative overflow-hidden">
-    <div class="absolute inset-0 bg-grid-white/5 bg-[size:20px_20px]"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white relative z-10">
-
-      <div class="flex flex-wrap items-center gap-3 mb-6">
-        <span class="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-bold shadow-lg">Módulo 8 de 10</span>
-        <span class="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-bold shadow-lg flex items-center gap-2">
-          <span>⏱️</span>
-          <span>75 minutos</span>
-        </span>
-      </div>
-
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
-        Módulo 8: Sistema de Respostas Automatizadas - Escalando Ajuda
-      </h1>
-
-      <p class="text-xl md:text-2xl text-white/95 mb-8 max-w-3xl font-medium leading-relaxed">
-        Criar sistema que responde perguntas comuns automaticamente, escalando sua capacidade de ajudar
-      </p>
-
-      <div class="flex flex-wrap items-center gap-4 text-white/90">
-        <span class="flex items-center gap-2 font-medium"><span class="text-xl">📚</span> Teoria</span>
-        <span class="text-white/60">•</span>
-        <span class="flex items-center gap-2 font-medium"><span class="text-xl">💭</span> Reflexêo</span>
-        <span class="text-white/60">•</span>
-        <span class="flex items-center gap-2 font-medium"><span class="text-xl">🛠️</span> Prática</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Conteúdo Principal -->
-  <section class="py-16 bg-white dark:bg-neutral-800">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-8">
-        <a href="../../downloads/tecnico/modulo-08.md" download class="px-6 py-3 bg-gradient-to-r from-tecnico to-orange-600 text-white rounded-lg font-bold hover:opacity-90 inline-flex items-center gap-2 shadow-lg hover:shadow-xl transition-all">
-          <span class="text-xl">📥</span>
-          <span>Download MD</span>
-        </a>
-      </div>
-
-
-      <!-- Objetivo do Módulo -->
-      <div class="bg-tecnico/10 dark:bg-tecnico/20 border-l-4 border-tecnico p-6 rounded-lg mb-12 shadow-lg">
-        <h3 class="text-xl font-bold text-tecnico mb-2 flex items-center gap-2">
-          <span class="text-2xl">🎯</span>
-          <span>Objetivo deste Módulo</span>
-        </h3>
-        <p class="text-neutral-700 dark:text-neutral-300 text-lg">
-          Criar sistema que responde perguntas comuns automaticamente, escalando sua capacidade de ajudar
-        </p>
-      </div>
-
-
-
-      <!-- Seçêo: O Que Você Vai Aprender -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🎯 O Que Você Vai Aprender</h2>
-
-        <div class="mb-6">
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">✅ FAQ Bot inteligente com IA
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style></head><body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"><!-- Navbar --><nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-800/95 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-700 shadow-sm"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16"><div class="flex items-center"><a href="../../index.html" class="text-2xl font-bold bg-gradient-to-r from-tecnico to-orange-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity">
+🎓 FETD
+</a></div><div class="hidden md:flex items-center space-x-8"><a href="../../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-tecnico transition-colors font-medium">Início</a><a href="../../trilhas/tecnico.html" class="text-neutral-700 dark:text-neutral-300 hover:text-tecnico transition-colors font-medium">Trilha Técnico Comunicador</a><button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-tecnico/10 transition-colors"><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div></div></div></nav><!-- Breadcrumb --><div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><nav class="flex text-sm font-medium" aria-label="Breadcrumb"><a href="../../index.html" class="text-tecnico hover:opacity-80 transition-opacity">Início</a><span class="mx-2 text-neutral-400">/</span><a href="../../trilhas/tecnico.html" class="text-tecnico hover:opacity-80 transition-opacity">Trilha Técnico Comunicador</a><span class="mx-2 text-neutral-400">/</span><span class="text-neutral-600 dark:text-neutral-400">Módulo 8</span></nav></div></div><!-- Hero Módulo --><section class="bg-gradient-to-br from-tecnico via-tecnico to-orange-600 py-20 relative overflow-hidden"><div class="absolute inset-0 bg-grid-white/5 bg-[size:20px_20px]"></div><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white relative z-10"><div class="flex flex-wrap items-center gap-3 mb-6"><span class="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-bold shadow-lg">Módulo 8 de 10</span><span class="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-bold shadow-lg flex items-center gap-2"><span>⏱️</span><span>75 minutos</span></span></div><h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+Módulo 8: Sistema de Respostas Automatizadas - Escalando Ajuda
+</h1><p class="text-xl md:text-2xl text-white/95 mb-8 max-w-3xl font-medium leading-relaxed">
+Criar sistema que responde perguntas comuns automaticamente, escalando sua capacidade de ajudar
+</p><div class="flex flex-wrap items-center gap-4 text-white/90"><span class="flex items-center gap-2 font-medium"><span class="text-xl">📚</span> Teoria</span><span class="text-white/60">•</span><span class="flex items-center gap-2 font-medium"><span class="text-xl">💭</span> Reflexão</span><span class="text-white/60">•</span><span class="flex items-center gap-2 font-medium"><span class="text-xl">🛠️</span> Prática</span></div></div></section><!-- Conteúdo Principal --><section class="py-16 bg-white dark:bg-neutral-800"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><!-- Download Button --><div class="flex justify-end mb-8"><a href="../../downloads/tecnico/modulo-08.md" download class="px-6 py-3 bg-gradient-to-r from-tecnico to-orange-600 text-white rounded-lg font-bold hover:opacity-90 inline-flex items-center gap-2 shadow-lg hover:shadow-xl transition-all"><span class="text-xl">📥</span><span>Download MD</span></a></div><!-- Objetivo do Módulo --><div class="bg-tecnico/10 dark:bg-tecnico/20 border-l-4 border-tecnico p-6 rounded-lg mb-12 shadow-lg"><h3 class="text-xl font-bold text-tecnico mb-2 flex items-center gap-2"><span class="text-2xl">🎯</span><span>Objetivo deste Módulo</span></h3><p class="text-neutral-700 dark:text-neutral-300 text-lg">
+Criar sistema que responde perguntas comuns automaticamente, escalando sua capacidade de ajudar
+</p></div><!-- Seção: O Que Você Vai Aprender --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🎯 O Que Você Vai Aprender</h2><div class="mb-6"><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">✅ FAQ Bot inteligente com IA
 ✅ Sistema de respostas por email automático
 ✅ Chatbot de Slack/Discord integrado
 ✅ Knowledge base autoatualizada
-✅ Triagem automática de perguntas</p>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Resultado:</span> <span class="text-neutral-700 dark:text-neutral-300">Responder 100+ perguntas/mês gastando <2h</span></p>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
-
-        </div>
-      </div>
-
-
-      <!-- Seçêo: 🔥 O Problema da Escala -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🔥 O Problema da Escala</h2>
-
-        <div class="mb-6">
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Você vira referência:</span> <span class="text-neutral-700 dark:text-neutral-300">- ✅ Ótimo: Pessoas te procuram
+✅ Triagem automática de perguntas</p><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Resultado:</span><span class="text-neutral-700 dark:text-neutral-300">Responder 100+ perguntas/mês gastando <2h</span></p></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: 🔥 O Problema da Escala --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🔥 O Problema da Escala</h2><div class="mb-6"><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Você vira referência:</span><span class="text-neutral-700 dark:text-neutral-300">- ✅ Ótimo: Pessoas te procuram
 - ❌ Ruim: Mesmas perguntas 50x
-- ❌ Pior: 5h/semana respondendo manualmente</span></p>
-          </div>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Cálculo real:</span> <span class="text-neutral-700 dark:text-neutral-300"><code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code>
+- ❌ Pior: 5h/semana respondendo manualmente</span></p></div><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Cálculo real:</span><span class="text-neutral-700 dark:text-neutral-300"><code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code>
 10 perguntas/semana × 15 min cada = 150 min/semana
 = 10h/mês apenas respondendo perguntas repetidas
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></span></p>
-          </div>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Soluçêo:</span> <span class="text-neutral-700 dark:text-neutral-300">Automatizar respostas padrêo, focar em problemas únicos</span></p>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
-
-        </div>
-      </div>
-
-
-      <!-- Seçêo: 🤖 FAQ Bot com RAG (Melhor Opçêo) -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🤖 FAQ Bot com RAG (Melhor Opçêo)</h2>
-
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">Arquitetura</h3>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>Pergunta → RAG busca em docs → LLM responde → Envia resposta</code></pre>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Fontes:
+<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></span></p></div><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Solução:</span><span class="text-neutral-700 dark:text-neutral-300">Automatizar respostas padrão, focar em problemas únicos</span></p></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: 🤖 FAQ Bot com RAG (Melhor Opção) --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🤖 FAQ Bot com RAG (Melhor Opção)</h2><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">Arquitetura</h3><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>Pergunta → RAG busca em docs → LLM responde → Envia resposta</code></pre></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Fontes:
 - Seus posts de blog
 - READMEs do GitHub
 - Respostas anteriores (salvas)
-- Documentaçêo oficial
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p>
-
-        </div>
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">Implementaçêo Rápida</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Opçêo 1: CustomGPT (No-Code, $20/mês)</strong></p>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>1. customgpt.ai → Create Project
+- Documentação oficial
+<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p></div><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">Implementação Rápida</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Opção 1: CustomGPT (No-Code, $20/mês)</strong></p><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>1. customgpt.ai → Create Project
 2. Upload sources:
-   - PDFs dos seus posts
-   - Links dos seus repositórios
-   - FAQs manuais</code></pre>
-          </div>
-
-          <ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold">
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">Configure:</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Tone: Professional but friendly</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Language: Portuguese</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Behavior: Always cite sources</li>
-          </ol>
-
-          <ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold">
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">Get embed code</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">Adicionar no site/Notion</li>
-          </ol>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Pronto! FAQ bot em 30 min
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Opçêo 2: Chatbase (Mais Barato, $19/mês)</strong></p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Similar ao CustomGPT, interface ainda mais simples.</p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Opçêo 3: DIY com LangChain (Grátis se usar OpenAI API)</strong></p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Código completo no Módulo 3 (RAG).</p>
-
-        </div>
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">Integraçêo Multi-Canal</h3>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Website/Blog:</span> <span class="text-neutral-700 dark:text-neutral-300"><code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code>html
-<!-- Widget do Chatbase -->
-<script>
+- PDFs dos seus posts
+- Links dos seus repositórios
+- FAQs manuais</code></pre></div><ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold"><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">Configure:</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Tone: Professional but friendly</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Language: Portuguese</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Behavior: Always cite sources</li></ol><ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold"><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">Get embed code</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">Adicionar no site/Notion</li></ol><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Pronto! FAQ bot em 30 min
+<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Opção 2: Chatbase (Mais Barato, $19/mês)</strong></p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Similar ao CustomGPT, interface ainda mais simples.</p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Opção 3: DIY com LangChain (Grátis se usar OpenAI API)</strong></p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Código completo no Módulo 3 (RAG).</p></div><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">Integração Multi-Canal</h3><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Website/Blog:</span><span class="text-neutral-700 dark:text-neutral-300"><code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code>html
+<!-- Widget do Chatbase --><script>
 window.embeddedChatbotConfig = {
-  chatbotId: "seu-id-aqui",
-  domain: "www.chatbase.co"
+chatbotId: "seu-id-aqui",
+domain: "www.chatbase.co"
 }
-</script>
-<script src="https://www.chatbase.co/embed.min.js"></script>
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></span></p>
-          </div>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Slack:</span> <span class="text-neutral-700 dark:text-neutral-300"><code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code>python
+</script><script src="https://www.chatbase.co/embed.min.js"></script><code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></span></p></div><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Slack:</span><span class="text-neutral-700 dark:text-neutral-300"><code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code>python
 # Bot que responde menções
 from slack_bolt import App
-import openai</span></p>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">app = App(token="xoxb-...")</p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">@app.event("app_mention")
+import openai</span></p></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">app = App(token="xoxb-...")</p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">@app.event("app_mention")
 def handle_mention(event, say):
-    question = event['text']
-    
-    # RAG query
-    answer = query_knowledge_base(question)
-    
-    say(f"<@{event['user']}> {answer}")
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p>
+question = event['text']
 
+# RAG query
+answer = query_knowledge_base(question)
 
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Discord:</span> <span class="text-neutral-700 dark:text-neutral-300">Similar ao Slack, usar discord.py</span></p>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
-
-        </div>
-      </div>
-
-
-      <!-- Seçêo: 📧 Email Auto-Responder Inteligente -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">📧 Email Auto-Responder Inteligente</h2>
-
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">Problema</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Emails técnicos pedindo ajuda:
+say(f"<@{event['user']}> {answer}")
+<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Discord:</span><span class="text-neutral-700 dark:text-neutral-300">Similar ao Slack, usar discord.py</span></p></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: 📧 Email Auto-Responder Inteligente --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">📧 Email Auto-Responder Inteligente</h2><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">Problema</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Emails técnicos pedindo ajuda:
 - 20-30/mês
-- 80% sêo perguntas comuns
-- 15 min cada para responder bem</p>
+- 80% são perguntas comuns
+- 15 min cada para responder bem</p></div><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">Solução: Gmail + Zapier + ChatGPT</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Setup:</strong></p><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>1. Zapier: Email trigger
+- When: New email with label "tech-question"
 
-        </div>
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">Soluçêo: Gmail + Zapier + ChatGPT</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Setup:</strong></p>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>1. Zapier: Email trigger
-   - When: New email with label "tech-question"
-   
 2. OpenAI Action:
-   - Prompt: "Você é assistente técnico. 
-     Responda baseado nestes docs: [links]
-     
-     Email: {email_body}
-     
-     Resposta (profissional, cite fontes):"
-   
+- Prompt: "Você é assistente técnico. 
+Responda baseado nestes docs: [links]
+
+Email: {email_body}
+
+Resposta (profissional, cite fontes):"
+
 3. Gmail Action:
-   - Send reply
-   - Add label "auto-answered"</code></pre>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Fluxo:</strong></p>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>1. Email chega
+- Send reply
+- Add label "auto-answered"</code></pre></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Fluxo:</strong></p><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>1. Email chega
 2. Você adiciona label "tech-question"
 3. Zapier triggerou
 4. ChatGPT gera resposta
 5. Email enviado automaticamente
-6. Você revisa (opcional)</code></pre>
-          </div>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Economia:</span> <span class="text-neutral-700 dark:text-neutral-300">15h/mês → 2h/mês (só reviewing)</span></p>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
-
-        </div>
-      </div>
-
-
-      <!-- Seçêo: 💬 Respostas Padrêo com Atalhos -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">💬 Respostas Padrêo com Atalhos</h2>
-
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">Text Expander / Alfred Snippets</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Setup:</strong></p>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>:deploy → [expande para]</code></pre>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">"Para fazer deploy:</p>
-
-          <ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold">
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">git push origin main</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">GitHub Actions roda testes</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">Se passar, deploy automático</li>
-          </ol>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Mais detalhes: [link do tutorial]"
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Atalhos úteis:</strong></p>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>:k8s → Template de troubleshooting Kubernetes
-:docker → Guia de otimizaçêo Docker
+6. Você revisa (opcional)</code></pre></div><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Economia:</span><span class="text-neutral-700 dark:text-neutral-300">15h/mês → 2h/mês (só reviewing)</span></p></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: 💬 Respostas Padrão com Atalhos --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">💬 Respostas Padrão com Atalhos</h2><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">Text Expander / Alfred Snippets</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Setup:</strong></p><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>:deploy → [expande para]</code></pre></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">"Para fazer deploy:</p><ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold"><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">git push origin main</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">GitHub Actions roda testes</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">Se passar, deploy automático</li></ol><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Mais detalhes: [link do tutorial]"
+<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Atalhos úteis:</strong></p><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>:k8s → Template de troubleshooting Kubernetes
+:docker → Guia de otimização Docker
 :ci → Guia de CI/CD
-:onboard → Checklist de onboarding</code></pre>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Ferramentas:</strong></p>
-
-          <ul class="space-y-3 mb-6">
-            <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300"><strong class="font-bold">Mac:</strong> Alfred (Snippets feature)</span></li>
-            <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300"><strong class="font-bold">Windows:</strong> AutoHotkey / Espanso</span></li>
-            <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300"><strong class="font-bold">Cross-platform:</strong> Espanso (grátis, open source)</span></li>
-          </ul>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
-
-        </div>
-      </div>
-
-
-      <!-- Seçêo: 📚 Knowledge Base Autoatualizada -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">📚 Knowledge Base Autoatualizada</h2>
-
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">Noçêo como Hub Central</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Estrutura:</strong></p>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>Knowledge Base/
+:onboard → Checklist de onboarding</code></pre></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Ferramentas:</strong></p><ul class="space-y-3 mb-6"><li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300"><strong class="font-bold">Mac:</strong> Alfred (Snippets feature)</span></li><li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300"><strong class="font-bold">Windows:</strong> AutoHotkey / Espanso</span></li><li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300"><strong class="font-bold">Cross-platform:</strong> Espanso (grátis, open source)</span></li></ul><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: 📚 Knowledge Base Autoatualizada --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">📚 Knowledge Base Autoatualizada</h2><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">Noção como Hub Central</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Estrutura:</strong></p><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>Knowledge Base/
 ├── FAQ Geral
 │   ├── Como fazer deploy?
 │   ├── Como configurar ambiente?
@@ -502,416 +162,151 @@ def handle_mention(event, say):
 │   └── CI/CD
 │
 └── Respostas Salvas
-    └── [respostas que você deu e funcionaram]</code></pre>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Auto-Update com IA:</strong></p>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code># Script semanal
-from notion_client import Client</code></pre>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">notion = Client(auth="secret_...")</p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"># Pega posts novos do blog
-new_posts = get_blog_posts_this_week()</p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"># Para cada post
+└── [respostas que você deu e funcionaram]</code></pre></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Auto-Update com IA:</strong></p><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code># Script semanal
+from notion_client import Client</code></pre></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">notion = Client(auth="secret_...")</p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"># Pega posts novos do blog
+new_posts = get_blog_posts_this_week()</p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"># Para cada post
 for post in new_posts:
-    # Extrai FAQs com ChatGPT
-    faqs = extract_faqs(post.content)
-    
-    # Adiciona no Notion
-    for faq in faqs:
-        notion.pages.create(
-            parent={"database_id": "faq_db_id"},
-            properties={
-                "Question": faq.question,
-                "Answer": faq.answer,
-                "Source": post.url
-            }
-        )
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p>
+# Extrai FAQs com ChatGPT
+faqs = extract_faqs(post.content)
 
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
+# Adiciona no Notion
+for faq in faqs:
+notion.pages.create(
+parent={"database_id": "faq_db_id"},
+properties={
+"Question": faq.question,
+"Answer": faq.answer,
+"Source": post.url
+}
+)
+<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: Triagem Automática --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🎯 Triagem Automática</h2><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">Classificar Perguntas</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Categorias:</strong></p><ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold"><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Auto-respondível:</strong> Bot responde</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Semi-complexa:</strong> Template + personalização</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Única:</strong> Você responde manualmente</li></ol><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">IA Classifier:</strong></p><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>def classify_question(question):
+prompt = f"""
+Classifique esta pergunta técnica:
 
-        </div>
-      </div>
+"{question}"
 
+Categorias:
+- AUTO: Pergunta comum, tem resposta pronta
+- TEMPLATE: Precisa personalização leve
+- MANUAL: Problema único, precisa expertise
 
-      <!-- Seçêo: Triagem Automática -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🎯 Triagem Automática</h2>
+Responda só a categoria.
+"""
 
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">Classificar Perguntas</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Categorias:</strong></p>
-
-          <ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold">
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Auto-respondível:</strong> Bot responde</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Semi-complexa:</strong> Template + personalizaçêo</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Única:</strong> Você responde manualmente</li>
-          </ol>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">IA Classifier:</strong></p>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>def classify_question(question):
-    prompt = f"""
-    Classifique esta pergunta técnica:
-    
-    "{question}"
-    
-    Categorias:
-    - AUTO: Pergunta comum, tem resposta pronta
-    - TEMPLATE: Precisa personalizaçêo leve
-    - MANUAL: Problema único, precisa expertise
-    
-    Responda só a categoria.
-    """
-    
-    category = chatgpt(prompt)
-    return category</code></pre>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"># Uso
+category = chatgpt(prompt)
+return category</code></pre></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"># Uso
 q = "Como fazer deploy em Kubernetes?"
-cat = classify_question(q)  # → "AUTO"</p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">if cat == "AUTO":
-    send_automatic_answer(q)
+cat = classify_question(q)  # → "AUTO"</p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">if cat == "AUTO":
+send_automatic_answer(q)
 elif cat == "TEMPLATE":
-    suggest_template(q)
+suggest_template(q)
 else:
-    notify_manual_review(q)
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
-
-        </div>
-      </div>
-
-
-      <!-- Seçêo: Dashboard de Ajuda -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">📊 Dashboard de Ajuda</h2>
-
-
-        <div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-6 rounded-lg mb-8 shadow-md">
-          <h3 class="text-xl font-bold text-yellow-700 dark:text-yellow-400 mb-4 flex items-center gap-2">
-            <span class="text-2xl">💡</span>
-            <span>Métricas Importantes</span>
-          </h3>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Rastrear:</span> <span class="text-neutral-700 dark:text-neutral-300">- Perguntas recebidas/semana
+notify_manual_review(q)
+<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: Dashboard de Ajuda --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">📊 Dashboard de Ajuda</h2><div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-6 rounded-lg mb-8 shadow-md"><h3 class="text-xl font-bold text-yellow-700 dark:text-yellow-400 mb-4 flex items-center gap-2"><span class="text-2xl">💡</span><span>Métricas Importantes</span></h3><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Rastrear:</span><span class="text-neutral-700 dark:text-neutral-300">- Perguntas recebidas/semana
 - % respondidas automaticamente
 - Tempo médio de resposta
-- Satisfaçêo (thumbs up/down)</span></p>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Setup Simples:</strong></p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Google Sheets + Zapier</p>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>Cada pergunta → Nova linha:
+- Satisfação (thumbs up/down)</span></p></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Setup Simples:</strong></p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Google Sheets + Zapier</p><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>Cada pergunta → Nova linha:
 - Data
 - Pergunta
 - Categoria (AUTO/TEMPLATE/MANUAL)
 - Tempo de resposta
-- Satisfaçêo (se tiver)</code></pre>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Dashboard automático com gráficos
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Metas:</strong></p>
-
-          <ul class="space-y-3 mb-6">
-            <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300">Mês 1: 50% auto-answered</span></li>
-            <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300">Mês 3: 70% auto-answered</span></li>
-            <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300">Mês 6: 80% auto-answered</span></li>
-          </ul>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
-
-        </div>
-      </div>
-
-
-      <!-- Seçêo: 🛠️ Stack Completa -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🛠️ Stack Completa</h2>
-
-        <div class="mb-6">
-
-          <div class="overflow-x-auto mb-8 shadow-lg rounded-lg">
-            <table class="w-full border-collapse">
-              <thead>
-                <tr class="bg-gradient-to-r from-tecnico to-tecnico/80 text-white">
-                  <th class="px-6 py-4 text-left font-bold">Ferramenta</th>
-                  <th class="px-6 py-4 text-left font-bold">Propósito</th>
-                  <th class="px-6 py-4 text-left font-bold">Preço</th>
-                </tr>
-              </thead>
-              <tbody class="bg-white dark:bg-neutral-800">
-                <tr class="bg-white dark:bg-neutral-800 hover:bg-tecnico/5 transition-colors">
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">------------</td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">-----------</td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">-------</td>
-                </tr>
-                <tr class="bg-neutral-50 dark:bg-neutral-900 hover:bg-tecnico/5 transition-colors">
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">Chatbase</strong></td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">FAQ bot</td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">$19/mês</td>
-                </tr>
-                <tr class="bg-white dark:bg-neutral-800 hover:bg-tecnico/5 transition-colors">
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">Zapier</strong></td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Email automation</td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">$20/mês</td>
-                </tr>
-                <tr class="bg-neutral-50 dark:bg-neutral-900 hover:bg-tecnico/5 transition-colors">
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">Espanso</strong></td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Text snippets</td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Grátis</td>
-                </tr>
-                <tr class="bg-white dark:bg-neutral-800 hover:bg-tecnico/5 transition-colors">
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">Notion</strong></td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Knowledge base</td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Grátis</td>
-                </tr>
-                <tr class="bg-neutral-50 dark:bg-neutral-900 hover:bg-tecnico/5 transition-colors">
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">OpenAI API</strong></td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">IA responses</td>
-                  <td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">~$10/mês</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Total:</span> <span class="text-neutral-700 dark:text-neutral-300">~$50/mês para escalar de 10 → 100+ respostas</span></p>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
-
-        </div>
-      </div>
-
-
-      <!-- Seçêo: Dicas de Ouro -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">💡 Dicas de Ouro</h2>
-
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">1. Comece Manual</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Primeiros 20 respostas: faça manualmente.</p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Benefícios:
+- Satisfação (se tiver)</code></pre></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Dashboard automático com gráficos
+<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Metas:</strong></p><ul class="space-y-3 mb-6"><li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300">Mês 1: 50% auto-answered</span></li><li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300">Mês 3: 70% auto-answered</span></li><li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-tecnico flex-shrink-0 mt-2"></span><span class="flex-1 text-neutral-700 dark:text-neutral-300">Mês 6: 80% auto-answered</span></li></ul><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: 🛠️ Stack Completa --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🛠️ Stack Completa</h2><div class="mb-6"><div class="overflow-x-auto mb-8 shadow-lg rounded-lg"><table class="w-full border-collapse"><thead><tr class="bg-gradient-to-r from-tecnico to-tecnico/80 text-white"><th class="px-6 py-4 text-left font-bold">Ferramenta</th><th class="px-6 py-4 text-left font-bold">Propósito</th><th class="px-6 py-4 text-left font-bold">Preço</th></tr></thead><tbody class="bg-white dark:bg-neutral-800"><tr class="bg-white dark:bg-neutral-800 hover:bg-tecnico/5 transition-colors"><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">------------</td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">-----------</td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">-------</td></tr><tr class="bg-neutral-50 dark:bg-neutral-900 hover:bg-tecnico/5 transition-colors"><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">Chatbase</strong></td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">FAQ bot</td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">$19/mês</td></tr><tr class="bg-white dark:bg-neutral-800 hover:bg-tecnico/5 transition-colors"><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">Zapier</strong></td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Email automation</td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">$20/mês</td></tr><tr class="bg-neutral-50 dark:bg-neutral-900 hover:bg-tecnico/5 transition-colors"><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">Espanso</strong></td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Text snippets</td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Grátis</td></tr><tr class="bg-white dark:bg-neutral-800 hover:bg-tecnico/5 transition-colors"><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">Notion</strong></td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Knowledge base</td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">Grátis</td></tr><tr class="bg-neutral-50 dark:bg-neutral-900 hover:bg-tecnico/5 transition-colors"><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700"><strong class="font-bold">OpenAI API</strong></td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">IA responses</td><td class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">~$10/mês</td></tr></tbody></table></div><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Total:</span><span class="text-neutral-700 dark:text-neutral-300">~$50/mês para escalar de 10 → 100+ respostas</span></p></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: Dicas de Ouro --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">💡 Dicas de Ouro</h2><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">1. Comece Manual</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Primeiros 20 respostas: faça manualmente.</p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Benefícios:
 - Entende padrões
 - Identifica perguntas comuns
-- Melhora suas respostas</p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Depois: Automatiza só o que se repete.</p>
-
-        </div>
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">2. Sempre Peça Feedback</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Após resposta automática:</p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">"Isso respondeu sua pergunta? 👍 👎"</p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Se nêo → Marca para review manual</p>
-
-        </div>
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">3. Humano no Loop</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">IA responde, mas:
+- Melhora suas respostas</p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Depois: Automatiza só o que se repete.</p></div><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">2. Sempre Peça Feedback</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Após resposta automática:</p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">"Isso respondeu sua pergunta? 👍 👎"</p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Se não → Marca para review manual</p></div><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">3. Humano no Loop</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">IA responde, mas:
 - Você revisa antes de enviar (primeiros 2 meses)
 - Ajusta se necessário
-- Aprende com erros</p>
-
-        </div>
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">4. Documenta Problemas Únicos</h3>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Pergunta manual que resolver bem →
+- Aprende com erros</p></div><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">4. Documenta Problemas Únicos</h3><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">Pergunta manual que resolver bem →
 - Vira post de blog
 - Adiciona na knowledge base
-- Próxima vez é AUTO</p>
-
-        </div>
-
-        <div class="mb-8">
-          <h3 class="text-2xl font-semibold mb-4 text-tecnico">5. Celebre Economia de Tempo</h3>
-
-
-          <div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30">
-            <div class="flex items-center gap-2 mb-3">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <pre class="text-sm text-green-400 font-mono"><code>Antes: 10h/mês respondendo
-Depois: 2h/mês (80% reduçêo)</code></pre>
-          </div>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">8h economizadas = 2 dias de trabalho
+- Próxima vez é AUTO</p></div><div class="mb-8"><h3 class="text-2xl font-semibold mb-4 text-tecnico">5. Celebre Economia de Tempo</h3><div class="bg-neutral-900 dark:bg-black p-6 rounded-lg overflow-x-auto mb-6 shadow-xl border border-tecnico/30"><div class="flex items-center gap-2 mb-3"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><pre class="text-sm text-green-400 font-mono"><code>Antes: 10h/mês respondendo
+Depois: 2h/mês (80% redução)</code></pre></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">8h economizadas = 2 dias de trabalho
 Use para criar mais soluções!
-<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p>
-
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
-
-        </div>
-      </div>
-
-
-      <!-- Seçêo: Resumo do Módulo -->
-      <div class="mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🎯 Resumo do Módulo</h2>
-
-        <div class="mb-6">
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Sistema de 3 camadas:</strong></p>
-
-          <ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold">
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Tier 1: Auto (70%)</strong></li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- FAQ bot</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Email auto-responder</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Text snippets</li>
-          </ol>
-
-          <ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold">
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Tier 2: Semi-Auto (20%)</strong></li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Templates + personalizaçêo</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- IA sugere, você ajusta</li>
-          </ol>
-
-          <ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold">
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Tier 3: Manual (10%)</strong></li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Problemas únicos</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Alto valor</li>
-            <li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Vira conteúdo depois</li>
-          </ol>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Resultado:</span> <span class="text-neutral-700 dark:text-neutral-300">- 100+ pessoas ajudadas/mês
+<code class="px-2 py-1 bg-neutral-200 dark:bg-neutral-700 rounded text-sm font-mono">`</code></p><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p></div></div><!-- Seção: Resumo do Módulo --><div class="mb-16"><h2 class="text-3xl md:text-4xl font-bold mb-8 pb-4 border-b-2 border-tecnico/20 bg-gradient-to-r from-tecnico/10 to-transparent -mx-4 px-4 py-4 rounded-lg">🎯 Resumo do Módulo</h2><div class="mb-6"><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed"><strong class="font-bold">Sistema de 3 camadas:</strong></p><ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold"><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Tier 1: Auto (70%)</strong></li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- FAQ bot</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Email auto-responder</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Text snippets</li></ol><ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold"><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Tier 2: Semi-Auto (20%)</strong></li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Templates + personalização</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- IA sugere, você ajusta</li></ol><ol class="space-y-3 mb-6 list-decimal list-inside marker:text-tecnico marker:font-bold"><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2"><strong class="font-bold">Tier 3: Manual (10%)</strong></li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Problemas únicos</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Alto valor</li><li class="text-lg text-neutral-700 dark:text-neutral-300 pl-2">- Vira conteúdo depois</li></ol><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Resultado:</span><span class="text-neutral-700 dark:text-neutral-300">- 100+ pessoas ajudadas/mês
 - <2h de trabalho manual
-- Satisfaçêo alta (resposta rápida)
-- Você vira "o consultor"</span></p>
-          </div>
+- Satisfação alta (resposta rápida)
+- Você vira "o consultor"</span></p></div><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Próximo Módulo 9:</span><span class="text-neutral-700 dark:text-neutral-300">Transformar tudo isso em <strong class="font-bold">consultoria interna</strong> - como virar referência dentro da empresa!</span></p></div><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Tempo setup:</span><span class="text-neutral-700 dark:text-neutral-300">3-4h
+<strong class="font-bold">ROI:</strong> 8h/mês economizadas (400% return)</span></p></div><div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico"><p class="text-lg"><span class="font-bold text-tecnico text-xl">Próximo módulo:</span><span class="text-neutral-700 dark:text-neutral-300">Módulo 9 - Consultoria Interna</span></p></div></div></div></div></section><!-- Footer / Navegação --><section class="py-12 bg-gradient-to-br from-neutral-100 to-neutral-50 dark:from-neutral-900 dark:to-neutral-800 border-t border-neutral-200 dark:border-neutral-700"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center"><a href="../../trilhas/tecnico.html" class="px-6 py-3 bg-gradient-to-r from-tecnico to-orange-600 text-white rounded-lg font-bold hover:opacity-90 shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2"><span>←</span><span>Voltar para Trilha</span></a><a href="modulo-09.html" class="px-6 py-3 bg-gradient-to-r from-tecnico to-orange-600 text-white rounded-lg font-bold hover:opacity-90 shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2"><span>Próximo Módulo</span><span>→</span></a></div></div></section><!-- Dark Mode Toggle Script --><script>
+// Remove preload class
+window.addEventListener('load', () => {
+document.body.classList.remove('preload');
+});
 
+// Dark mode toggle
+const themeToggleBtn = document.getElementById('theme-toggle');
+const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Próximo Módulo 9:</span> <span class="text-neutral-700 dark:text-neutral-300">Transformar tudo isso em <strong class="font-bold">consultoria interna</strong> - como virar referência dentro da empresa!</span></p>
-          </div>
+// Check localStorage
+if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+themeToggleLightIcon.classList.remove('hidden');
+document.documentElement.classList.add('dark');
+} else {
+themeToggleDarkIcon.classList.remove('hidden');
+}
 
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">---</p>
+themeToggleBtn.addEventListener('click', () => {
+themeToggleDarkIcon.classList.toggle('hidden');
+themeToggleLightIcon.classList.toggle('hidden');
 
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Tempo setup:</span> <span class="text-neutral-700 dark:text-neutral-300">3-4h
-<strong class="font-bold">ROI:</strong> 8h/mês economizadas (400% return)</span></p>
-          </div>
-
-
-          <div class="bg-tecnico/5 dark:bg-tecnico/10 p-4 rounded-lg mb-4 border-l-4 border-tecnico">
-            <p class="text-lg"><span class="font-bold text-tecnico text-xl">Próximo módulo:</span> <span class="text-neutral-700 dark:text-neutral-300">Módulo 9 - Consultoria Interna</span></p>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer / Navegaçêo -->
-  <section class="py-12 bg-gradient-to-br from-neutral-100 to-neutral-50 dark:from-neutral-900 dark:to-neutral-800 border-t border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center">
-        <a href="../../trilhas/tecnico.html" class="px-6 py-3 bg-gradient-to-r from-tecnico to-orange-600 text-white rounded-lg font-bold hover:opacity-90 shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2">
-          <span>←</span>
-          <span>Voltar para Trilha</span>
-        </a>
-        <a href="modulo-09.html" class="px-6 py-3 bg-gradient-to-r from-tecnico to-orange-600 text-white rounded-lg font-bold hover:opacity-90 shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2"><span>Próximo Módulo</span><span>→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dark Mode Toggle Script -->
-  <script>
-    // Remove preload class
-    window.addEventListener('load', () => {
-      document.body.classList.remove('preload');
-    });
-
-    // Dark mode toggle
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-
-    // Check localStorage
-    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      themeToggleLightIcon.classList.remove('hidden');
-      document.documentElement.classList.add('dark');
-    } else {
-      themeToggleDarkIcon.classList.remove('hidden');
+if (localStorage.getItem('color-theme')) {
+if (localStorage.getItem('color-theme') === 'light') {
+document.documentElement.classList.add('dark');
+localStorage.setItem('color-theme', 'dark');
+} else {
+document.documentElement.classList.remove('dark');
+localStorage.setItem('color-theme', 'light');
+}
+} else {
+if (document.documentElement.classList.contains('dark')) {
+document.documentElement.classList.remove('dark');
+localStorage.setItem('color-theme', 'light');
+} else {
+document.documentElement.classList.add('dark');
+localStorage.setItem('color-theme', 'dark');
+}
+}
+});
+</script><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-
-    themeToggleBtn.addEventListener('click', () => {
-      themeToggleDarkIcon.classList.toggle('hidden');
-      themeToggleLightIcon.classList.toggle('hidden');
-
-      if (localStorage.getItem('color-theme')) {
-        if (localStorage.getItem('color-theme') === 'light') {
-          document.documentElement.classList.add('dark');
-          localStorage.setItem('color-theme', 'dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-          localStorage.setItem('color-theme', 'light');
-        }
-      } else {
-        if (document.documentElement.classList.contains('dark')) {
-          document.documentElement.classList.remove('dark');
-          localStorage.setItem('color-theme', 'light');
-        } else {
-          document.documentElement.classList.add('dark');
-          localStorage.setItem('color-theme', 'dark');
-        }
-      }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>

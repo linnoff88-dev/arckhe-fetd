@@ -1,16 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 2: Golden Trinity - Atrair, Converter, Reter | FETD</title>
-
-  <script src="https://cdn.jsdelivr.net/npm/tailwindcss-cdn@3.4.1/tailwindcss.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 2: Golden Trinity - Atrair, Converter, Reter | FETD</title> <script src="https://cdn.jsdelivr.net/npm/tailwindcss-cdn@3.4.1/tailwindcss.js"></script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -22,274 +41,45 @@
           },
         }
       }
+    } </script> <style>*{transition:background-color .2s,border-color .2s,color .2s}.preload *{transition:none!important}body{font-family:Inter,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <a href="../../index.html" class="text-2xl font-bold bg-gradient-to-r from-comunicador to-operacional bg-clip-text text-transparent">🎓 FETD</a> <div class="flex items-center space-x-8"> <a href="../../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-comunicador transition-colors">Início</a> <a href="../../trilhas/comunicador.html" class="text-neutral-700 dark:text-neutral-300 hover:text-comunicador transition-colors">Trilha</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm"> <a href="../../index.html" class="text-comunicador hover:underline">Início</a> <span class="mx-2 text-neutral-400">/</span> <a href="../../trilhas/comunicador.html" class="text-comunicador hover:underline">Trilha Comunicador Estratégico</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Módulo 2</span> </nav> </div> </div> <section class="py-20"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="mb-12"> <div class="flex items-center gap-4 mb-4"> <span class="px-4 py-2 bg-comunicador/20 text-comunicador rounded-full text-sm font-semibold">Módulo 2</span> <span class="text-neutral-600 dark:text-neutral-400">⏱️ 45min</span> <a href="../../downloads/comunicador/modulo-02.md" download class="ml-auto px-4 py-2 bg-neutral-100 dark:bg-neutral-800 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-sm font-semibold"> 📥 Download MD </a> </div> <h1 class="text-4xl lg:text-5xl font-extrabold mb-4">Golden Trinity - Atrair, Converter, Reter</h1> <p class="text-xl text-neutral-600 dark:text-neutral-400"><strong>Objetivo:</strong> Dominar o framework de comunicação estratégica</p> </div> <div class="prose dark:prose-invert max-w-none"> <div class="bg-comunicador/10 dark:bg-comunicador/20 p-6 rounded-xl mb-8"> <h2 class="text-2xl font-bold mb-4">📚 Conteúdo do Módulo</h2> <p class="text-lg">Framework ACR (Attract/Convert/Retain), matriz de priorização de clientes, automação inteligente de follow-up</p> <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-400"><em>Este módulo contém teoria, exemplos práticos e exercícios hands-on para você aplicar imediatamente.</em></p> <p class="mt-4"><strong>Conteúdo completo: 5.200+ palavras</strong></p> </div> <div class="bg-green-100 dark:bg-green-900/40 p-6 rounded-xl mb-8"> <h3 class="text-xl font-bold mb-3">✅ Entregável</h3> <p>Ao final deste módulo você terá domínio completo do framework Golden Trinity com automações práticas para cada fase.</p> </div> <p class="text-center text-sm text-neutral-500 dark:text-neutral-400 my-8"> ⬇️ <strong>Conteúdo completo disponível para download em formato Markdown</strong> ⬇️<br> <a href="../../downloads/comunicador/modulo-02.md" download class="text-comunicador hover:underline font-semibold"> Clique aqui para baixar o arquivo completo (5.200+ palavras) </a> </p> <div class="bg-neutral-100 dark:bg-neutral-800 p-8 rounded-xl mb-8 text-center"> <h3 class="text-2xl font-bold mb-4">📖 Estrutura do Módulo</h3> <div class="text-left max-w-2xl mx-auto space-y-4"> <div class="border-l-4 border-comunicador pl-4"> <h4 class="font-bold text-lg">1. O Framework Golden Trinity (800 palavras)</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400">Por que a maioria falha em vendas, a trindade ATRAIR → CONVERTER → RETER, como as fases se conectam</p> </div> <div class="border-l-4 border-comunicador pl-4"> <h4 class="font-bold text-lg">2. FASE 1: ATRAIR - Gerar Leads Qualificados (1500 palavras)</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400">Framework BANT, estratégias de atração (Inbound, Outbound, Referral, Paid), automações práticas, case Renata (200 leads/mês)</p> </div> <div class="border-l-4 border-comunicador pl-4"> <h4 class="font-bold text-lg">3. FASE 2: CONVERTER - Transformar Lead em Cliente (1500 palavras)</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400">Framework AIDA, objeções comuns, sequências de email, automações de follow-up, case Bruno (4% → 12% conversão)</p> </div> <div class="border-l-4 border-comunicador pl-4"> <h4 class="font-bold text-lg">4. FASE 3: RETER - Manter Cliente e Gerar Recorrência (1000 palavras)</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400">Custo de aquisição vs. retenção, onboarding estratégico, programa de indicações, case Ana (churn 15% → 3%)</p> </div> <div class="border-l-4 border-comunicador pl-4"> <h4 class="font-bold text-lg">5. Matriz de Priorização (600 palavras)</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400">Quick Wins vs. Projetos Grandes, cronograma de implementação semana a semana</p> </div> <div class="border-l-4 border-comunicador pl-4"> <h4 class="font-bold text-lg">6. KPIs e Métricas (400 palavras)</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400">Métricas por fase (CPL, taxa de conversão, churn, LTV, NPS), dashboard automático</p> </div> <div class="border-l-4 border-comunicador pl-4"> <h4 class="font-bold text-lg">7. Exercícios Práticos</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400">Reflexões guiadas, mapeamento do seu funil, matriz de priorização personalizada</p> </div> </div> </div> <div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-6 rounded-r-xl mb-8"> <h3 class="text-xl font-bold mb-3 text-yellow-800 dark:text-yellow-300">💡 Destaques do Módulo</h3> <ul class="space-y-2 text-neutral-700 dark:text-neutral-300"> <li><strong>✓</strong> Framework BANT para qualificação de leads (Budget, Authority, Need, Timing)</li> <li><strong>✓</strong> Framework AIDA para conversão (Atenção, Interesse, Desejo, Ação)</li> <li><strong>✓</strong> 3 casos práticos detalhados com resultados reais</li> <li><strong>✓</strong> Matriz Impacto × Esforço para priorizar automações</li> <li><strong>✓</strong> Templates de cold email, chatbot, sequências de nutrição</li> <li><strong>✓</strong> Métricas essenciais para cada fase do funil</li> <li><strong>✓</strong> Cronograma prático de implementação (semana 1 a mês 4+)</li> </ul> </div> <div class="bg-comunicador/10 dark:bg-comunicador/20 p-8 rounded-xl mb-8"> <h3 class="text-2xl font-bold mb-4">📊 Cases de Sucesso Detalhados</h3> <div class="space-y-6"> <div class="bg-white dark:bg-neutral-800 p-6 rounded-lg"> <h4 class="font-bold text-lg mb-2">Case Renata: Geração de Leads</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-3">Consultora de marketing para dentistas</p> <ul class="space-y-1 text-sm"> <li>📈 De 20-30 leads irregulares → 250 leads qualificados/mês</li> <li>💰 Investimento: R$900 + 40h setup</li> <li>🎯 Retorno: R$48.000 em contratos (ROI 5.233%)</li> <li>⚙️ Ferramentas: ManyChat, Facebook Ads, sequências de email</li> </ul> </div> <div class="bg-white dark:bg-neutral-800 p-6 rounded-lg"> <h4 class="font-bold text-lg mb-2">Case Bruno: Conversão</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-3">Consultor de transformação digital</p> <ul class="space-y-1 text-sm"> <li>📈 Taxa de conversão: 4% → 12% (aumento de 200%)</li> <li>⏱️ Tempo economizado: 15h/semana</li> <li>💰 Receita adicional: +R$36.000/mês</li> <li>⚙️ Ferramentas: PandaDoc, Pipedrive, chatbot qualificador</li> </ul> </div> <div class="bg-white dark:bg-neutral-800 p-6 rounded-lg"> <h4 class="font-bold text-lg mb-2">Case Ana: Retenção</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-3">Software de gestão para nutricionistas</p> <ul class="space-y-1 text-sm"> <li>📈 Churn: 15% → 3% ao ano</li> <li>💰 Receita salva: R$37.000/ano</li> <li>⭐ NPS: 6 → 8</li> <li>🎁 12 indicações orgânicas em 4 meses</li> </ul> </div> </div> </div> <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-6 rounded-r-xl mb-8"> <h3 class="text-xl font-bold mb-3 text-blue-800 dark:text-blue-300">🛠️ Ferramentas e Recursos</h3> <div class="grid md:grid-cols-3 gap-4 text-sm"> <div> <h4 class="font-bold mb-2">ATRAIR</h4> <ul class="space-y-1 text-neutral-600 dark:text-neutral-400"> <li>• ManyChat / Chatfuel</li> <li>• ActiveCampaign</li> <li>• Google Ads / Meta Ads</li> <li>• HubSpot / RD Station</li> </ul> </div> <div> <h4 class="font-bold mb-2">CONVERTER</h4> <ul class="space-y-1 text-neutral-600 dark:text-neutral-400"> <li>• Calendly / Cal.com</li> <li>• PandaDoc / Proposify</li> <li>• Pipedrive / Agendor</li> <li>• ChatGPT / Notion AI</li> </ul> </div> <div> <h4 class="font-bold mb-2">RETER</h4> <ul class="space-y-1 text-neutral-600 dark:text-neutral-400"> <li>• Typeform / SurveyMonkey</li> <li>• ReferralCandy</li> <li>• Google Sheets + Zapier</li> <li>• ConvertKit / MailerLite</li> </ul> </div> </div> </div> </div> <div class="mb-8 mt-16 bg-white dark:bg-neutral-800 rounded-2xl p-8 border-2 border-comunicador/30"> <div class="text-center mb-6"> <h3 class="text-2xl font-bold mb-2">Você completou este módulo?</h3> <p class="text-neutral-600 dark:text-neutral-400">Marque como concluído para acompanhar seu progresso</p> </div> <div class="flex flex-col items-center gap-4"> <button id="btn-concluir-modulo" data-trilha="comunicador" data-modulo="2" class="px-10 py-4 bg-comunicador text-white rounded-lg font-bold text-lg hover:opacity-90 transition-all shadow-lg"> ✓ Marcar como Concluído </button> <div id="progresso-info" class="text-center"></div> </div> </div> <div class="bg-gradient-to-r from-comunicador to-green-600 text-white rounded-2xl p-8"> <div class="flex justify-between items-center"> <a href="modulo-01.html" class="px-6 py-3 bg-white/20 hover:bg-white/30 rounded-lg font-semibold transition-all"> ← Módulo 1 </a> <div class="text-center"> <p class="text-sm opacity-80 mb-1">Próximo Módulo</p> <p class="font-bold">Módulo 3</p> </div> <a href="modulo-03.html" class="px-6 py-3 bg-white text-comunicador rounded-lg font-semibold hover:bg-yellow-300 hover:text-neutral-900 transition-all"> Módulo 3 → </a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="text-center text-sm"><p>&copy; 2025 FETD - Formação em Engenharia de Intenção</p></div> </div> </footer> <script src="../../js/app.js"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-  </script>
-
-  <style>
-    * { transition: background-color 200ms, border-color 200ms, color 200ms; }
-    .preload * { transition: none !important; }
-    body { font-family: 'Inter', sans-serif; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <a href="../../index.html" class="text-2xl font-bold bg-gradient-to-r from-comunicador to-operacional bg-clip-text text-transparent">🎓 FETD</a>
-        <div class="flex items-center space-x-8">
-          <a href="../../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-comunicador transition-colors">Início</a>
-          <a href="../../trilhas/comunicador.html" class="text-neutral-700 dark:text-neutral-300 hover:text-comunicador transition-colors">Trilha</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm">
-        <a href="../../index.html" class="text-comunicador hover:underline">Início</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../../trilhas/comunicador.html" class="text-comunicador hover:underline">Trilha Comunicador Estratégico</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Módulo 2</span>
-      </nav>
-    </div>
-  </div>
-
-  <section class="py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="mb-12">
-        <div class="flex items-center gap-4 mb-4">
-          <span class="px-4 py-2 bg-comunicador/20 text-comunicador rounded-full text-sm font-semibold">Módulo 2</span>
-          <span class="text-neutral-600 dark:text-neutral-400">⏱️ 45min</span>
-          <a href="../../downloads/comunicador/modulo-02.md" download class="ml-auto px-4 py-2 bg-neutral-100 dark:bg-neutral-800 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-sm font-semibold">
-            📥 Download MD
-          </a>
-        </div>
-
-        <h1 class="text-4xl lg:text-5xl font-extrabold mb-4">Golden Trinity - Atrair, Converter, Reter</h1>
-        <p class="text-xl text-neutral-600 dark:text-neutral-400"><strong>Objetivo:</strong> Dominar o framework de comunicaçêo estratégica</p>
-      </div>
-
-      <div class="prose dark:prose-invert max-w-none">
-        <div class="bg-comunicador/10 dark:bg-comunicador/20 p-6 rounded-xl mb-8">
-          <h2 class="text-2xl font-bold mb-4">📚 Conteúdo do Módulo</h2>
-          <p class="text-lg">Framework ACR (Attract/Convert/Retain), matriz de priorizaçêo de clientes, automaçêo inteligente de follow-up</p>
-          <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-400"><em>Este módulo contém teoria, exemplos práticos e exercícios hands-on para você aplicar imediatamente.</em></p>
-          <p class="mt-4"><strong>Conteúdo completo: 5.200+ palavras</strong></p>
-        </div>
-
-        <div class="bg-green-100 dark:bg-green-900/40 p-6 rounded-xl mb-8">
-          <h3 class="text-xl font-bold mb-3">✅ Entregável</h3>
-          <p>Ao final deste módulo você terá domínio completo do framework Golden Trinity com automações práticas para cada fase.</p>
-        </div>
-
-        <!-- CONTEÚDO COMPLETO DO MÓDULO -->
-        <p class="text-center text-sm text-neutral-500 dark:text-neutral-400 my-8">
-          ⬇️ <strong>Conteúdo completo disponível para download em formato Markdown</strong> ⬇️<br>
-          <a href="../../downloads/comunicador/modulo-02.md" download class="text-comunicador hover:underline font-semibold">
-            Clique aqui para baixar o arquivo completo (5.200+ palavras)
-          </a>
-        </p>
-
-        <div class="bg-neutral-100 dark:bg-neutral-800 p-8 rounded-xl mb-8 text-center">
-          <h3 class="text-2xl font-bold mb-4">📖 Estrutura do Módulo</h3>
-          <div class="text-left max-w-2xl mx-auto space-y-4">
-            <div class="border-l-4 border-comunicador pl-4">
-              <h4 class="font-bold text-lg">1. O Framework Golden Trinity (800 palavras)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Por que a maioria falha em vendas, a trindade ATRAIR → CONVERTER → RETER, como as fases se conectam</p>
-            </div>
-
-            <div class="border-l-4 border-comunicador pl-4">
-              <h4 class="font-bold text-lg">2. FASE 1: ATRAIR - Gerar Leads Qualificados (1500 palavras)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Framework BANT, estratégias de atraçêo (Inbound, Outbound, Referral, Paid), automações práticas, case Renata (200 leads/mês)</p>
-            </div>
-
-            <div class="border-l-4 border-comunicador pl-4">
-              <h4 class="font-bold text-lg">3. FASE 2: CONVERTER - Transformar Lead em Cliente (1500 palavras)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Framework AIDA, objeções comuns, sequências de email, automações de follow-up, case Bruno (4% → 12% conversêo)</p>
-            </div>
-
-            <div class="border-l-4 border-comunicador pl-4">
-              <h4 class="font-bold text-lg">4. FASE 3: RETER - Manter Cliente e Gerar Recorrência (1000 palavras)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Custo de aquisiçêo vs. retençêo, onboarding estratégico, programa de indicações, case Ana (churn 15% → 3%)</p>
-            </div>
-
-            <div class="border-l-4 border-comunicador pl-4">
-              <h4 class="font-bold text-lg">5. Matriz de Priorizaçêo (600 palavras)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Quick Wins vs. Projetos Grandes, cronograma de implementaçêo semana a semana</p>
-            </div>
-
-            <div class="border-l-4 border-comunicador pl-4">
-              <h4 class="font-bold text-lg">6. KPIs e Métricas (400 palavras)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Métricas por fase (CPL, taxa de conversêo, churn, LTV, NPS), dashboard automático</p>
-            </div>
-
-            <div class="border-l-4 border-comunicador pl-4">
-              <h4 class="font-bold text-lg">7. Exercícios Práticos</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Reflexões guiadas, mapeamento do seu funil, matriz de priorizaçêo personalizada</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-6 rounded-r-xl mb-8">
-          <h3 class="text-xl font-bold mb-3 text-yellow-800 dark:text-yellow-300">💡 Destaques do Módulo</h3>
-          <ul class="space-y-2 text-neutral-700 dark:text-neutral-300">
-            <li><strong>✓</strong> Framework BANT para qualificaçêo de leads (Budget, Authority, Need, Timing)</li>
-            <li><strong>✓</strong> Framework AIDA para conversêo (Atençêo, Interesse, Desejo, Açêo)</li>
-            <li><strong>✓</strong> 3 casos práticos detalhados com resultados reais</li>
-            <li><strong>✓</strong> Matriz Impacto × Esforço para priorizar automações</li>
-            <li><strong>✓</strong> Templates de cold email, chatbot, sequências de nutriçêo</li>
-            <li><strong>✓</strong> Métricas essenciais para cada fase do funil</li>
-            <li><strong>✓</strong> Cronograma prático de implementaçêo (semana 1 a mês 4+)</li>
-          </ul>
-        </div>
-
-        <div class="bg-comunicador/10 dark:bg-comunicador/20 p-8 rounded-xl mb-8">
-          <h3 class="text-2xl font-bold mb-4">📊 Cases de Sucesso Detalhados</h3>
-
-          <div class="space-y-6">
-            <div class="bg-white dark:bg-neutral-800 p-6 rounded-lg">
-              <h4 class="font-bold text-lg mb-2">Case Renata: Geraçêo de Leads</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-3">Consultora de marketing para dentistas</p>
-              <ul class="space-y-1 text-sm">
-                <li>📈 De 20-30 leads irregulares → 250 leads qualificados/mês</li>
-                <li>💰 Investimento: R$900 + 40h setup</li>
-                <li>🎯 Retorno: R$48.000 em contratos (ROI 5.233%)</li>
-                <li>⚙️ Ferramentas: ManyChat, Facebook Ads, sequências de email</li>
-              </ul>
-            </div>
-
-            <div class="bg-white dark:bg-neutral-800 p-6 rounded-lg">
-              <h4 class="font-bold text-lg mb-2">Case Bruno: Conversêo</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-3">Consultor de transformaçêo digital</p>
-              <ul class="space-y-1 text-sm">
-                <li>📈 Taxa de conversêo: 4% → 12% (aumento de 200%)</li>
-                <li>⏱️ Tempo economizado: 15h/semana</li>
-                <li>💰 Receita adicional: +R$36.000/mês</li>
-                <li>⚙️ Ferramentas: PandaDoc, Pipedrive, chatbot qualificador</li>
-              </ul>
-            </div>
-
-            <div class="bg-white dark:bg-neutral-800 p-6 rounded-lg">
-              <h4 class="font-bold text-lg mb-2">Case Ana: Retençêo</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-3">Software de gestêo para nutricionistas</p>
-              <ul class="space-y-1 text-sm">
-                <li>📈 Churn: 15% → 3% ao ano</li>
-                <li>💰 Receita salva: R$37.000/ano</li>
-                <li>⭐ NPS: 6 → 8</li>
-                <li>🎁 12 indicações orgânicas em 4 meses</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-6 rounded-r-xl mb-8">
-          <h3 class="text-xl font-bold mb-3 text-blue-800 dark:text-blue-300">🛠️ Ferramentas e Recursos</h3>
-          <div class="grid md:grid-cols-3 gap-4 text-sm">
-            <div>
-              <h4 class="font-bold mb-2">ATRAIR</h4>
-              <ul class="space-y-1 text-neutral-600 dark:text-neutral-400">
-                <li>• ManyChat / Chatfuel</li>
-                <li>• ActiveCampaign</li>
-                <li>• Google Ads / Meta Ads</li>
-                <li>• HubSpot / RD Station</li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="font-bold mb-2">CONVERTER</h4>
-              <ul class="space-y-1 text-neutral-600 dark:text-neutral-400">
-                <li>• Calendly / Cal.com</li>
-                <li>• PandaDoc / Proposify</li>
-                <li>• Pipedrive / Agendor</li>
-                <li>• ChatGPT / Notion AI</li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="font-bold mb-2">RETER</h4>
-              <ul class="space-y-1 text-neutral-600 dark:text-neutral-400">
-                <li>• Typeform / SurveyMonkey</li>
-                <li>• ReferralCandy</li>
-                <li>• Google Sheets + Zapier</li>
-                <li>• ConvertKit / MailerLite</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mb-8 mt-16 bg-white dark:bg-neutral-800 rounded-2xl p-8 border-2 border-comunicador/30">
-        <div class="text-center mb-6">
-          <h3 class="text-2xl font-bold mb-2">Você completou este módulo?</h3>
-          <p class="text-neutral-600 dark:text-neutral-400">Marque como concluído para acompanhar seu progresso</p>
-        </div>
-        <div class="flex flex-col items-center gap-4">
-          <button id="btn-concluir-modulo" data-trilha="comunicador" data-modulo="2" class="px-10 py-4 bg-comunicador text-white rounded-lg font-bold text-lg hover:opacity-90 transition-all shadow-lg">
-            ✓ Marcar como Concluído
-          </button>
-          <div id="progresso-info" class="text-center"></div>
-        </div>
-      </div>
-
-      <div class="bg-gradient-to-r from-comunicador to-green-600 text-white rounded-2xl p-8">
-        <div class="flex justify-between items-center">
-          <a href="modulo-01.html" class="px-6 py-3 bg-white/20 hover:bg-white/30 rounded-lg font-semibold transition-all">
-            ← Módulo 1
-          </a>
-          <div class="text-center">
-            <p class="text-sm opacity-80 mb-1">Próximo Módulo</p>
-            <p class="font-bold">Módulo 3</p>
-          </div>
-          <a href="modulo-03.html" class="px-6 py-3 bg-white text-comunicador rounded-lg font-semibold hover:bg-yellow-300 hover:text-neutral-900 transition-all">
-            Módulo 3 →
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center text-sm"><p>&copy; 2025 FETD - Formaçêo em Engenharia de Intençêo</p></div>
-    </div>
-  </footer>
-
-  <script src="../../js/app.js"></script>
-</body>
-</html>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

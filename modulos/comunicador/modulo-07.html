@@ -1,31 +1,62 @@
-<style>
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><style>
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
-</style>
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style>
 # MÓDULO 7: WhatsApp e Redes Sociais Automáticos
 
 ## WhatsApp Business API: A Arma Secreta do Atendimento Escalável
@@ -41,7 +72,7 @@ A taxa de abertura do WhatsApp é de **98%** (sim, noventa e oito por cento). Co
 
 E tem mais: a taxa de resposta no WhatsApp é de **45-60%**, enquanto no e-mail raramente passa de 5%.
 
-Ou seja, **WhatsApp é o canal de comunicaçêo mais eficaz que existe hoje**. O problema? Nêo escala. Ou melhor, nêo escalava.
+Ou seja, **WhatsApp é o canal de comunicação mais eficaz que existe hoje**. O problema? Não escala. Ou melhor, não escalava.
 
 ### WhatsApp Tradicional vs Business vs Business API
 
@@ -51,49 +82,49 @@ Vamos esclarecer as diferenças porque muita gente confunde:
 - App verde que todo mundo tem no celular
 - Grátis
 - Pessoal
-- Limitaçêo: apenas 1 dispositivo, comunicaçêo manual
+- Limitação: apenas 1 dispositivo, comunicação manual
 - **Quando usar:** Nunca para negócios sérios
 
 **WhatsApp Business (app azul):**
-- Versêo gratuita para pequenos negócios
+- Versão gratuita para pequenos negócios
 - Permite perfil comercial, catálogo de produtos
 - Respostas rápidas e mensagens automáticas básicas
-- Limitaçêo: ainda vinculado a 1 celular, sem integrações avançadas
+- Limitação: ainda vinculado a 1 celular, sem integrações avançadas
 - **Quando usar:** Até ~50 conversas/dia, negócios bem pequenos
 
 **WhatsApp Business API:**
-- Soluçêo oficial para médias e grandes empresas
+- Solução oficial para médias e grandes empresas
 - Totalmente integrado com sistemas (CRM, chatbots, automações)
 - Múltiplos atendentes simultâneos
 - Mensagens em massa (com regras)
 - Templates pré-aprovados pelo WhatsApp
 - Custo: varia (R$ 0,05 a R$ 0,30 por mensagem + custo da plataforma)
-- **Quando usar:** 50+ conversas/dia, quando precisa de automaçêo real
+- **Quando usar:** 50+ conversas/dia, quando precisa de automação real
 
 ### Como Funciona a WhatsApp Business API
 
-Diferente do app que você instala no celular, a API é uma **conexêo entre seu sistema e os servidores do WhatsApp**.
+Diferente do app que você instala no celular, a API é uma **conexão entre seu sistema e os servidores do WhatsApp**.
 
 **Fluxo simplificado:**
 ```
 Cliente manda mensagem
-    ↓
+↓
 WhatsApp encaminha para sua plataforma (Twilio, Zenvia, etc)
-    ↓
+↓
 Sua plataforma processa (chatbot, CRM, sistema)
-    ↓
+↓
 Resposta é enviada via API
-    ↓
+↓
 Cliente recebe no WhatsApp dele
 ```
 
 **Vantagens:**
 ✅ Múltiplos atendentes usando o mesmo número
 ✅ Chatbot 24/7
-✅ Integraçêo com CRM (histórico completo)
+✅ Integração com CRM (histórico completo)
 ✅ Disparo de mensagens baseado em eventos (compra, abandono carrinho, etc)
 ✅ Analytics detalhado
-✅ Mensagens multimídia (imagem, vídeo, PDF, localizaçêo)
+✅ Mensagens multimídia (imagem, vídeo, PDF, localização)
 
 **Desvantagens:**
 ❌ Custo por mensagem
@@ -105,19 +136,19 @@ Cliente recebe no WhatsApp dele
 
 Existem três formas de acessar a API:
 
-**Opçêo 1: Diretamente com Facebook/Meta (gratuito, mas complexo)**
+**Opção 1: Diretamente com Facebook/Meta (gratuito, mas complexo)**
 - Requer conta Meta Business Manager
-- Processo de verificaçêo comercial (1-2 semanas)
-- Precisa desenvolver ou contratar integraçêo técnica
+- Processo de verificação comercial (1-2 semanas)
+- Precisa desenvolver ou contratar integração técnica
 - **Recomendado para:** Empresas com equipe técnica interna
 
-**Opçêo 2: Via provedor oficial (Twilio, Zenvia, Sinch, etc)**
+**Opção 2: Via provedor oficial (Twilio, Zenvia, Sinch, etc)**
 - Mais fácil de configurar
 - Já vem com painel de controle
 - Custo: taxa de mensagem + mensalidade do provedor
 - **Recomendado para:** Maioria das empresas
 
-**Opçêo 3: Plataformas de chatbot (Manychat, Botmaker, Typebot)**
+**Opção 3: Plataformas de chatbot (Manychat, Botmaker, Typebot)**
 - Mais simples e visual
 - Interface drag-and-drop para criar fluxos
 - Custo: geralmente mensalidade fixa
@@ -133,17 +164,17 @@ Existem três formas de acessar a API:
 **Passo 2: Solicitar Número WhatsApp**
 - No painel Twilio, vá em "Messaging" → "Try it out" → "Send a WhatsApp message"
 - Escolha número (formato: +1 XXX XXX XXXX)
-- Aguarde aprovaçêo (geralmente instantâneo para testes, 1-3 dias para produçêo)
+- Aguarde aprovação (geralmente instantâneo para testes, 1-3 dias para produção)
 
 **Passo 3: Configurar Perfil Comercial**
 - Nome da empresa
-- Descriçêo
+- Descrição
 - Categoria do negócio
 - Site
 - Logo (importante para credibilidade)
 
 **Passo 4: Criar Templates de Mensagem**
-Templates sêo mensagens pré-aprovadas que você pode enviar fora da janela de 24h.
+Templates são mensagens pré-aprovadas que você pode enviar fora da janela de 24h.
 
 Exemplo de template:
 ```
@@ -163,7 +194,7 @@ Posso ajudar com:
 2️⃣ Agendar conversa
 3️⃣ Ver cases de sucesso
 
-É só responder o número da opçêo!
+É só responder o número da opção!
 
 Variáveis:
 {{1}} = nome do lead
@@ -173,7 +204,7 @@ Variáveis:
 
 **IMPORTANTE:** WhatsApp leva 1-3 dias para aprovar cada template. Submeta vários de uma vez.
 
-**Passo 5: Integraçêo com Chatbot ou CRM**
+**Passo 5: Integração com Chatbot ou CRM**
 - Se usar Zapier: conecte Twilio → seu CRM
 - Se usar plataforma de chatbot: conecte diretamente
 - Configure webhooks para receber mensagens
@@ -182,26 +213,26 @@ Variáveis:
 - Envie mensagem de teste
 - Verifique se resposta automática funciona
 - Teste fluxo completo do chatbot
-- Valide integraçêo com CRM
+- Valide integração com CRM
 
 ### Custos Reais da WhatsApp API
 
 **Estrutura de custos:**
 
 1. **Mensagens iniciadas pelo negócio (você envia primeiro):**
-   - Marketing: ~R$ 0,30 por mensagem
-   - Utilidade (confirmaçêo pedido, senha, etc): ~R$ 0,08
-   - Autenticaçêo: ~R$ 0,05
-   - Service (atendimento): ~R$ 0,15
+- Marketing: ~R$ 0,30 por mensagem
+- Utilidade (confirmação pedido, senha, etc): ~R$ 0,08
+- Autenticação: ~R$ 0,05
+- Service (atendimento): ~R$ 0,15
 
 2. **Mensagens iniciadas pelo usuário (cliente manda primeiro):**
-   - Primeiras 1.000/mês: GRÁTIS
-   - Após 1.000: ~R$ 0,03 por mensagem
+- Primeiras 1.000/mês: GRÁTIS
+- Após 1.000: ~R$ 0,03 por mensagem
 
 3. **Custo do provedor (Twilio, Zenvia, etc):**
-   - Twilio: pay-as-you-go (só paga o que usar)
-   - Zenvia: planos a partir de R$ 300/mês
-   - Botmaker: R$ 200-800/mês dependendo volume
+- Twilio: pay-as-you-go (só paga o que usar)
+- Zenvia: planos a partir de R$ 300/mês
+- Botmaker: R$ 200-800/mês dependendo volume
 
 **Exemplo de custo real:**
 
@@ -220,33 +251,33 @@ Compare com: contratar 1 atendente (R$ 2.500/mês) que atende no máximo 100 con
 **1. Janela de 24 horas**
 - Depois que o cliente envia mensagem, você tem 24h para responder livremente
 - Após 24h, só pode enviar templates pré-aprovados
-- **Soluçêo:** Crie templates para todas as situações comuns
+- **Solução:** Crie templates para todas as situações comuns
 
 **2. Limite de mensagens ativas (que você inicia)**
 - Começa com limite baixo (1.000/dia)
 - Aumenta conforme qualidade do serviço e volume
 - Taxa de bloqueio/spam afeta limite
-- **Soluçêo:** Mantenha qualidade alta, só envie para quem opted-in
+- **Solução:** Mantenha qualidade alta, só envie para quem opted-in
 
 **3. Proibições**
 - ❌ Mensagens promocionais sem contexto
-- ❌ Envio em massa sem permissêo
+- ❌ Envio em massa sem permissão
 - ❌ Conteúdo enganoso ou sensacionalista
 - ❌ Vendas de produtos proibidos
-- **Soluçêo:** Sempre peça permissêo explícita antes de adicionar em lista
+- **Solução:** Sempre peça permissão explícita antes de adicionar em lista
 
 **4. Taxa de qualidade**
 - WhatsApp monitora bloqueios e denúncias
 - Se taxa de bloqueio > 2%, seu número pode ser banido
-- **Soluçêo:** Só envie conteúdo relevante, facilite opt-out
+- **Solução:** Só envie conteúdo relevante, facilite opt-out
 
 ---
 
-## Respostas Automáticas Inteligentes: Chatbots que Nêo Parecem Robôs
+## Respostas Automáticas Inteligentes: Chatbots que Não Parecem Robôs
 
 A diferença entre um chatbot irritante e um chatbot útil está em 3 coisas:
 1. **Contexto**: Sabe quem é a pessoa e o que ela quer
-2. **Linguagem natural**: Nêo parece script de telemarketing
+2. **Linguagem natural**: Não parece script de telemarketing
 3. **Escape rápido**: Deixa falar com humano quando necessário
 
 ### Anatomia de um Chatbot de WhatsApp Eficaz
@@ -255,23 +286,23 @@ A diferença entre um chatbot irritante e um chatbot útil está em 3 coisas:
 
 ```
 [Cliente envia mensagem]
-    ↓
-[Saudaçêo personalizada]
+↓
+[Saudação personalizada]
 "Oi {{nome}}! Tudo bem?"
-    ↓
+↓
 [Reconhecimento de contexto]
 "Vi que você {{acao_recente}}"
-    ↓
+↓
 [Menu de opções]
 "Posso ajudar com:
-1️⃣ [Opçêo A]
-2️⃣ [Opçêo B]
-3️⃣ [Opçêo C]
+1️⃣ [Opção A]
+2️⃣ [Opção B]
+3️⃣ [Opção C]
 4️⃣ Falar com atendente"
-    ↓
+↓
 [Fluxo específico baseado na resposta]
-    ↓
-[Resoluçêo ou encaminhamento para humano]
+↓
+[Resolução ou encaminhamento para humano]
 ```
 
 ### Exemplo Real: Chatbot para Captura de Leads
@@ -282,7 +313,7 @@ A diferença entre um chatbot irritante e um chatbot útil está em 3 coisas:
 
 ```
 [Lead baixa e-book]
-    ↓
+↓
 [5 minutos depois - mensagem automática via template]
 
 Bot:
@@ -297,9 +328,9 @@ Espero que esteja gostando do conteúdo 😊
 Só para eu te ajudar melhor: o que te motivou a baixar? (pode ser bem direto!)
 
 [Lead responde: "Quero melhorar vendas da minha empresa"]
-    ↓
+↓
 Bot:
-Entendi! Melhorar vendas é prioridade aí na {{empresa}} entêo.
+Entendi! Melhorar vendas é prioridade aí na {{empresa}} então.
 
 Qual o principal desafio hoje?
 
@@ -309,18 +340,18 @@ Qual o principal desafio hoje?
 4️⃣ Outro
 
 [Lead: 1]
-    ↓
+↓
 Bot:
-Geraçêo de leads, anotado!
+Geração de leads, anotado!
 
-Vocês já usam alguma ferramenta de automaçêo ou é tudo manual hoje?
+Vocês já usam alguma ferramenta de automação ou é tudo manual hoje?
 
 [Lead: "Tudo manual ainda"]
-    ↓
+↓
 Bot:
 Entendo! Muitos clientes começaram exatamente aí.
 
-Deixa eu te mostrar algo legal: preparei um vídeo de 3min mostrando como empresas {{tamanho_empresa}} automatizaram geraçêo de leads e saíram de {{metrica_antes}} para {{metrica_depois}}.
+Deixa eu te mostrar algo legal: preparei um vídeo de 3min mostrando como empresas {{tamanho_empresa}} automatizaram geração de leads e saíram de {{metrica_antes}} para {{metrica_depois}}.
 
 [Link do vídeo]
 
@@ -333,8 +364,8 @@ Quando terminar de ver, me fala o que achou! Aí a gente pode marcar 15min para 
 Beleza?
 
 [Lead: "Beleza, vou ver"]
-    ↓
-[24h depois - se nêo respondeu]
+↓
+[24h depois - se não respondeu]
 
 Bot:
 E aí {{nome}}, conseguiu dar uma olhada no material?
@@ -350,7 +381,7 @@ Se preferir, posso já te passar os horários disponíveis para uma call rápida
 Qual funciona melhor?
 
 [Se lead escolher horário]
-    ↓
+↓
 Bot:
 Perfeito! Agendado para {{dia}} às {{hora}}.
 
@@ -358,24 +389,24 @@ Acabei de enviar o link do Google Meet por e-mail.
 
 Até lá! 👊
 
-[Se lead nêo responder em 48h]
-    ↓
+[Se lead não responder em 48h]
+↓
 Bot:
 {{nome}}, imagino que esteja super corrido aí!
 
-Sem pressêo, tá? Quando fizer sentido, estou por aqui.
+Sem pressão, tá? Quando fizer sentido, estou por aqui.
 
 Se quiser, deixo você no loop das nossas atualizações semanais sobre {{topico_interesse}} (é 1 mensagem/semana, bem prática).
 
 Topa?
 
 [Se sim, adiciona em broadcast]
-[Se nêo, remove da automaçêo ativa mas mantém no CRM]
+[Se não, remove da automação ativa mas mantém no CRM]
 ```
 
 ### FAQ Automático: Respondendo Dúvidas Comuns Instantaneamente
 
-**80% das perguntas que você recebe sêo as mesmas 20 perguntas.**
+**80% das perguntas que você recebe são as mesmas 20 perguntas.**
 
 Configure respostas automáticas para:
 
@@ -406,9 +437,9 @@ Lead: "Quanto tempo demora?"
 Bot:
 Depende do escopo, mas geralmente:
 
-📦 Implementaçêo básica: 7-14 dias
-📦 Implementaçêo completa: 30-45 dias
-📦 Customizaçêo avançada: 60-90 dias
+📦 Implementação básica: 7-14 dias
+📦 Implementação completa: 30-45 dias
+📦 Customização avançada: 60-90 dias
 
 Para {{empresa}}, baseado no que você mencionou sobre {{contexto}}, meu palpite é que ficaria em torno de {{prazo_estimado}}.
 
@@ -438,17 +469,17 @@ Enquanto assiste, já vou adiantando: qual parte te interessa mais? Posso detalh
 
 ### Processamento de Linguagem Natural (NLP)
 
-Chatbots avançados entendem intençêo, nêo apenas palavras-chave.
+Chatbots avançados entendem intenção, não apenas palavras-chave.
 
 **Exemplo de NLP básico:**
 
 ```
 Lead: "Tô querendo melhorar as vendas aqui"
 Lead: "Preciso vender mais"
-Lead: "Como aumentar conversêo?"
+Lead: "Como aumentar conversão?"
 Lead: "Quero mais clientes"
 
-→ Todas detectadas como INTENÇêO: Aumentar vendas
+→ Todas detectadas como INTENÇão: Aumentar vendas
 → Acionam mesmo fluxo de resposta
 ```
 
@@ -465,9 +496,9 @@ Lead: "Quero mais clientes"
 **Sinais para transferir:**
 - Lead frustrado ("Quero falar com alguém!")
 - Pergunta muito específica/técnica
-- Negociaçêo de valores (leads quentes)
-- Reclamaçêo ou problema urgente
-- Após 3 tentativas de nêo entender
+- Negociação de valores (leads quentes)
+- Reclamação ou problema urgente
+- Após 3 tentativas de não entender
 
 **Mensagem de transferência:**
 
@@ -494,55 +525,55 @@ Como posso ajudar?
 
 ---
 
-## Triagem de Mensagens: Urgente vs Nêo-Urgente
+## Triagem de Mensagens: Urgente vs Não-Urgente
 
 Com volume alto de mensagens, você precisa priorizar. Nem tudo precisa de resposta imediata.
 
-### Sistema de Classificaçêo Automática
+### Sistema de Classificação Automática
 
 **Nível 1: CRÍTICO (resposta em minutos)**
 - Cliente com problema em produto/serviço ativo
 - Lead quente prestes a fechar
-- Menções a "urgente", "problema", "nêo funciona"
+- Menções a "urgente", "problema", "não funciona"
 - Valor alto em jogo
 
 **Nível 2: IMPORTANTE (resposta em horas)**
 - Leads qualificados fazendo perguntas
 - Solicitações de proposta
 - Dúvidas pré-venda
-- Follow-up de reuniêo
+- Follow-up de reunião
 
 **Nível 3: NORMAL (resposta em 24h)**
 - Leads frios explorando
 - Perguntas gerais
-- Solicitações de informaçêo básica
+- Solicitações de informação básica
 
 **Nível 4: BAIXA PRIORIDADE (pode ser só chatbot)**
 - FAQ simples
 - Confirmações automáticas
 - Opt-in/opt-out de listas
 
-### Automaçêo da Triagem
+### Automação da Triagem
 
 **Via palavras-chave:**
 
 ```
-SE mensagem contém ["urgente", "problema", "nêo funciona", "parou"]
-  → Prioridade: CRÍTICA
-  → Notificar atendente via SMS
-  → SLA: 15 minutos
+SE mensagem contém ["urgente", "problema", "não funciona", "parou"]
+→ Prioridade: CRÍTICA
+→ Notificar atendente via SMS
+→ SLA: 15 minutos
 
 SE mensagem contém ["proposta", "orçamento", "quanto custa", "preço"]
-  E lead_score > 50
-  → Prioridade: IMPORTANTE
-  → Atribuir para vendedor
-  → SLA: 2 horas
+E lead_score > 50
+→ Prioridade: IMPORTANTE
+→ Atribuir para vendedor
+→ SLA: 2 horas
 
-SE mensagem contém ["informaçêo", "como funciona", "dúvida"]
-  → Prioridade: NORMAL
-  → Chatbot responde
-  → Se nêo resolver, vai para fila humana
-  → SLA: 24 horas
+SE mensagem contém ["informação", "como funciona", "dúvida"]
+→ Prioridade: NORMAL
+→ Chatbot responde
+→ Se não resolver, vai para fila humana
+→ SLA: 24 horas
 ```
 
 **Via análise de sentimento (IA):**
@@ -551,17 +582,17 @@ SE mensagem contém ["informaçêo", "como funciona", "dúvida"]
 Mensagem: "Isso tá uma m***, nada funciona!"
 → Sentimento: NEGATIVO (90%)
 → Tom: FRUSTRADO
-→ Açêo: ESCALAR IMEDIATAMENTE para gerente
+→ Ação: ESCALAR IMEDIATAMENTE para gerente
 
 Mensagem: "Adorei o material, quero saber mais!"
 → Sentimento: POSITIVO (85%)
 → Tom: INTERESSADO
-→ Açêo: Priorizar para vendedor
+→ Ação: Priorizar para vendedor
 
 Mensagem: "Ok, vou pensar"
 → Sentimento: NEUTRO (50%)
 → Tom: INDECISO
-→ Açêo: Sequência de nutriçêo automática
+→ Ação: Sequência de nutrição automática
 ```
 
 ### Dashboard de Triagem
@@ -571,12 +602,12 @@ Mensagem: "Ok, vou pensar"
 **1. Zendesk + WhatsApp**
 - Tickets automáticos por prioridade
 - SLA configurável
-- Distribuiçêo automática por atendente
+- Distribuição automática por atendente
 - Custo: a partir de $49/agente/mês
 
 **2. Hubspot Service Hub**
-- Integraçêo nativa com WhatsApp via parceiros
-- Automaçêo de filas
+- Integração nativa com WhatsApp via parceiros
+- Automação de filas
 - Chatbot + transferência para humano
 - Custo: grátis até 2 usuários, depois $45/usuário/mês
 
@@ -588,15 +619,15 @@ Mensagem: "Ok, vou pensar"
 
 ---
 
-## Integraçêo Multi-Canal: WhatsApp + CRM + Email
+## Integração Multi-Canal: WhatsApp + CRM + Email
 
 O verdadeiro poder vem quando todos os canais conversam entre si.
 
-### Visêo Unificada do Cliente
+### Visão Unificada do Cliente
 
 **Problema:** Cliente manda e-mail, depois DM no Instagram, depois WhatsApp. Você perde contexto.
 
-**Soluçêo:** CRM que centraliza tudo.
+**Solução:** CRM que centraliza tudo.
 
 **Como funciona:**
 
@@ -606,21 +637,21 @@ O verdadeiro poder vem quando todos os canais conversam entre si.
 Timeline unificada:
 - 01/03 10h: Baixou e-book (site)
 - 01/03 10h: Recebeu e-mail de boas-vindas (automático)
-- 02/03 15h: Abriu e-mail (nêo clicou)
+- 02/03 15h: Abriu e-mail (não clicou)
 - 03/03 11h: Visitou página de preços (site)
 - 03/03 11h: Recebeu WhatsApp de follow-up (automático)
 - 03/03 14h: Respondeu WhatsApp interessado
-- 03/03 14h30: Atendente Joêo conversou via WhatsApp
+- 03/03 14h30: Atendente João conversou via WhatsApp
 - 04/03 9h: Enviada proposta por e-mail
-- 04/03 10h: Joêo visualizou proposta (tracked)
-- 04/03 11h: Joêo mandou DM no Instagram perguntando desconto
+- 04/03 10h: João visualizou proposta (tracked)
+- 04/03 11h: João mandou DM no Instagram perguntando desconto
 - 04/03 11h15: Atendente respondeu Instagram (viu contexto da proposta)
-- 05/03 16h: Joêo fechou compra!
+- 05/03 16h: João fechou compra!
 ```
 
-**Tudo registrado. Zero perda de informaçêo.**
+**Tudo registrado. Zero perda de informação.**
 
-### Setup de Integraçêo Completa
+### Setup de Integração Completa
 
 **Cenário real:** E-commerce de cursos online
 
@@ -628,64 +659,64 @@ Timeline unificada:
 - **CRM:** HubSpot (grátis até 1.000 contatos)
 - **WhatsApp:** Twilio API
 - **E-mail:** ActiveCampaign
-- **Automaçêo:** Zapier ou Make
+- **Automação:** Zapier ou Make
 
 **Fluxo integrado:**
 
 **1. Captura de Lead:**
 ```
 [Visitante preenche formulário no site]
-    ↓
-[Zapier captura submissêo]
-    ↓
+↓
+[Zapier captura submissão]
+↓
 [Cria/atualiza contato no HubSpot]
-    ↓
+↓
 [Adiciona tag "lead_novo"]
-    ↓
+↓
 [Dispara e-mail de boas-vindas via ActiveCampaign]
-    ↓
+↓
 [5min depois: envia WhatsApp via Twilio]
-    ↓
+↓
 [Tudo registrado na timeline do HubSpot]
 ```
 
-**2. Nutriçêo Multi-Canal:**
+**2. Nutrição Multi-Canal:**
 ```
 DIA 1:
 - 10h: E-mail com e-book
 - 10h05: WhatsApp confirmando envio
 
 DIA 2:
-- Se abriu e-mail mas nêo clicou: WhatsApp perguntando se tem dúvida
-- Se nêo abriu e-mail: apenas aguarda
+- Se abriu e-mail mas não clicou: WhatsApp perguntando se tem dúvida
+- Se não abriu e-mail: apenas aguarda
 
 DIA 4:
 - Se visitou página de preços: WhatsApp + E-mail com proposta
-- Se nêo visitou: E-mail com case de sucesso
+- Se não visitou: E-mail com case de sucesso
 
 DIA 7:
-- Se nêo converteu: E-mail + WhatsApp com última chance / bônus
+- Se não converteu: E-mail + WhatsApp com última chance / bônus
 - Se converteu: E-mail de onboarding + WhatsApp de boas-vindas
 ```
 
 **3. Pós-Venda Integrado:**
 ```
 [Cliente compra curso]
-    ↓
+↓
 [HubSpot atualiza status para "cliente"]
-    ↓
-[Remove de listas de prospecçêo]
-    ↓
+↓
+[Remove de listas de prospecção]
+↓
 [Adiciona em lista de clientes]
-    ↓
+↓
 [Envia e-mail com acesso]
-    ↓
+↓
 [Envia WhatsApp: "Bem-vindo! Qualquer dúvida, estou aqui"]
-    ↓
+↓
 [DIA 3: WhatsApp: "Conseguiu acessar tudo bem?"]
-    ↓
-[DIA 7: E-mail: "Como estêo os primeiros passos?"]
-    ↓
+↓
+[DIA 7: E-mail: "Como estão os primeiros passos?"]
+↓
 [DIA 30: WhatsApp: "Feedback sobre o curso?"]
 ```
 
@@ -693,77 +724,77 @@ DIA 7:
 
 **Problema:** Cliente recebe e-mail + WhatsApp + LinkedIn ao mesmo tempo = spam.
 
-**Soluçêo:** Regras de supressêo.
+**Solução:** Regras de supressão.
 
 **Exemplo de lógica:**
 
 ```
 SE enviou_whatsapp_nas_ultimas_4h == TRUE
-  → NêO enviar e-mail até passar 4h
+→ Não enviar e-mail até passar 4h
 
 SE abriu_whatsapp_mas_nao_respondeu
-  → Nêo enviar novo WhatsApp por 24h
-  → OK enviar e-mail
+→ Não enviar novo WhatsApp por 24h
+→ OK enviar e-mail
 
 SE respondeu_whatsapp == TRUE
-  → Pausar automações de e-mail (conversaçêo ativa)
+→ Pausar automações de e-mail (conversação ativa)
 
 SE marcou_como_spam OU pediu_para_parar
-  → Remover de TODAS as automações
-  → Flag no CRM
+→ Remover de TODAS as automações
+→ Flag no CRM
 ```
 
-### Template de Integraçêo: Zapier (Sem Código)
+### Template de Integração: Zapier (Sem Código)
 
 **Zap 1: Novo Lead → HubSpot + WhatsApp**
 
 ```
 Trigger: Novo envio de formulário (Typeform/Google Forms)
-    ↓
-Açêo 1: Criar/Atualizar contato no HubSpot
-    ↓
-Açêo 2: Adicionar à lista "Leads Novos"
-    ↓
-Açêo 3: Enviar WhatsApp via Twilio
-    Mensagem: "Oi {{nome}}! Vi que você se interessou por {{produto}}..."
-    ↓
-Açêo 4: Criar nota no HubSpot registrando envio do WhatsApp
+↓
+Ação 1: Criar/Atualizar contato no HubSpot
+↓
+Ação 2: Adicionar à lista "Leads Novos"
+↓
+Ação 3: Enviar WhatsApp via Twilio
+Mensagem: "Oi {{nome}}! Vi que você se interessou por {{produto}}..."
+↓
+Ação 4: Criar nota no HubSpot registrando envio do WhatsApp
 ```
 
 **Zap 2: Resposta WhatsApp → HubSpot**
 
 ```
 Trigger: Nova mensagem recebida no Twilio
-    ↓
-Açêo 1: Buscar contato no HubSpot pelo número
-    ↓
-Açêo 2: Criar nota com conteúdo da mensagem
-    ↓
-Açêo 3: Se mensagem contém palavras ["interessado", "quero", "comprar"]
-    → Atribuir para vendedor
-    → Notificar via Slack/E-mail
+↓
+Ação 1: Buscar contato no HubSpot pelo número
+↓
+Ação 2: Criar nota com conteúdo da mensagem
+↓
+Ação 3: Se mensagem contém palavras ["interessado", "quero", "comprar"]
+→ Atribuir para vendedor
+→ Notificar via Slack/E-mail
 ```
 
 ---
 
-## Automaçêo LinkedIn e Instagram: Expandindo Além do WhatsApp
+## Automação LinkedIn e Instagram: Expandindo Além do WhatsApp
 
-### LINKEDIN: Automaçêo Profissional Segura
+### LINKEDIN: Automação Profissional Segura
 
-**Cuidado:** LinkedIn é muito rigoroso com automaçêo. Uso incorreto pode banir sua conta.
+**Cuidado:** LinkedIn é muito rigoroso com automação. Uso incorreto pode banir sua conta.
 
 **Regras de ouro:**
 - Máximo 100 conexões/semana
-- Máximo 20 mensagens/dia para nêo-conexões (InMail)
-- Intervalo humano entre ações (nêo robótico)
+- Máximo 20 mensagens/dia para não-conexões (InMail)
+- Intervalo humano entre ações (não robótico)
 - Nunca use ferramentas que simulam cliques no navegador (alto risco)
 
 **Ferramentas Seguras (Cloud-Based):**
 
 **1. Expandi (Recomendado)**
-- Cloud-based (nêo depende do seu PC)
+- Cloud-based (não depende do seu PC)
 - Limites seguros automáticos
-- Personalizaçêo avançada
+- Personalização avançada
 - Custo: $99/mês
 
 **2. We-Connect**
@@ -774,38 +805,38 @@ Açêo 3: Se mensagem contém palavras ["interessado", "quero", "comprar"]
 **3. Phantombuster**
 - Mais técnico
 - Muito flexível
-- Requer configuraçêo
+- Requer configuração
 - Custo: $59/mês
 
-### Fluxo de Automaçêo LinkedIn Eficaz
+### Fluxo de Automação LinkedIn Eficaz
 
-**Campanha: Captaçêo de CEOs de Tech**
+**Campanha: Captação de CEOs de Tech**
 
 **Step 1: Definir Perfil Ideal**
 ```
 - Cargo: CEO, Founder, Co-Founder
 - Setor: Technology, SaaS
 - Tamanho empresa: 10-200 funcionários
-- Localizaçêo: Brasil
+- Localização: Brasil
 ```
 
 **Step 2: Busca e Scraping**
 ```
 [Ferramenta busca perfis matching]
-    ↓
+↓
 [Extrai: Nome, Cargo, Empresa, LinkedIn URL]
-    ↓
+↓
 [Salva em planilha]
-    ↓
+↓
 [Enriquece dados com email (via Hunter.io, Clearbit)]
 ```
 
 **Step 3: Sequência Automatizada**
 
 ```
-DIA 1: Visitar perfil (gera notificaçêo para a pessoa)
+DIA 1: Visitar perfil (gera notificação para a pessoa)
 DIA 2: Curtir 2-3 posts recentes
-DIA 3: Enviar pedido de conexêo com nota:
+DIA 3: Enviar pedido de conexão com nota:
 
 "Oi {{nome}}, vi que você também atua em {{setor}}! Admirei o crescimento da {{empresa}}. Vamos conectar?"
 
@@ -818,15 +849,15 @@ DIA 8 (se respondeu positivo): Compartilha conteúdo
 DIA 10: Soft pitch
 "{{nome}}, baseado no que conversamos, acho que {{sua_solucao}} pode ajudar a {{empresa}} a {{beneficio}}. Topa 15min de call para eu te mostrar como?"
 
-DIA 15 (se nêo respondeu): Última tentativa
-"{{nome}}, imagino que esteja super corrido! Se nêo fizer sentido agora, tranquilo. Fico por aqui quando precisar. Abs!"
+DIA 15 (se não respondeu): Última tentativa
+"{{nome}}, imagino que esteja super corrido! Se não fizer sentido agora, tranquilo. Fico por aqui quando precisar. Abs!"
 ```
 
-**Importante:** Tudo com intervalo humano (nêo enviar mensagem exatamente às 9h, variar entre 9h-11h)
+**Importante:** Tudo com intervalo humano (não enviar mensagem exatamente às 9h, variar entre 9h-11h)
 
-### INSTAGRAM: Automaçêo de DMs e Engajamento
+### INSTAGRAM: Automação de DMs e Engajamento
 
-**Limitações:** Instagram tem API muito restrita. Automaçêo deve ser sutil.
+**Limitações:** Instagram tem API muito restrita. Automação deve ser sutil.
 
 **O que pode automatizar (seguro):**
 ✅ Respostas automáticas para DMs de quem interage com story
@@ -834,10 +865,10 @@ DIA 15 (se nêo respondeu): Última tentativa
 ✅ Mensagens de boas-vindas para novos seguidores
 ✅ Auto-resposta para palavras-chave
 
-**O que NêO deve automatizar (alto risco de ban):**
+**O que Não deve automatizar (alto risco de ban):**
 ❌ Seguir/Deixar de seguir em massa
 ❌ Curtir/Comentar em massa
-❌ Enviar DMs frias para nêo-seguidores
+❌ Enviar DMs frias para não-seguidores
 
 **Ferramenta Recomendada: ManyChat para Instagram**
 
@@ -853,13 +884,13 @@ DIA 15 (se nêo respondeu): Última tentativa
 **Resposta a Story com Enquete:**
 ```
 Story: "Você já automatiza seu atendimento?"
-[Sim] [Nêo]
+[Sim] [Não]
 
-Se responder "Nêo":
+Se responder "Não":
 → DM automática:
 "{{nome}}, sério que ainda é tudo manual? 😱
 
-Deve ser bem cansativo! Posso te mostrar como algumas empresas estêo automatizando 70% do atendimento sem perder qualidade.
+Deve ser bem cansativo! Posso te mostrar como algumas empresas estão automatizando 70% do atendimento sem perder qualidade.
 
 Quer ver?"
 ```
@@ -881,9 +912,9 @@ Me conta: o que você tá buscando resolver?"
 **Nova Seguidor:**
 ```
 Alguém segue seu perfil
-    ↓
-[Aguarda 10min - nêo parecer robô]
-    ↓
+↓
+[Aguarda 10min - não parecer robô]
+↓
 DM:
 "Oi {{nome}}, bem-vindo(a)!
 
@@ -896,7 +927,7 @@ O que te trouxe até aqui?"
 [Se pessoa responder, conversa continua manual ou semi-automatizada]
 ```
 
-### Instagram Stories Interativos para Qualificaçêo
+### Instagram Stories Interativos para Qualificação
 
 **Estratégia:** Use stories para segmentar audiência automaticamente.
 
@@ -913,16 +944,16 @@ O que te trouxe até aqui?"
 **Story 3:** Caixinha de perguntas
 "Manda sua dúvida sobre [tema] que eu respondo!"
 
-**Automaçêo:**
+**Automação:**
 ```
 [Pessoa responde caixinha]
-    ↓
+↓
 [ManyChat captura resposta]
-    ↓
+↓
 [Envia DM automática agradecendo e oferecendo conteúdo relevante]
-    ↓
+↓
 [Registra interesse no CRM]
-    ↓
+↓
 [Adiciona em sequência de e-mail se tiver capturado contato]
 ```
 
@@ -936,19 +967,19 @@ O que te trouxe até aqui?"
 Escola com 30 leads/dia entrando pelo site. Apenas 12% agendavam aula experimental.
 
 **Problema:**
-Equipe de vendas ligava para leads, mas 80% nêo atendiam telefone.
+Equipe de vendas ligava para leads, mas 80% não atendiam telefone.
 
-**Soluçêo:**
+**Solução:**
 
 **Setup implementado:**
 1. Instalou WhatsApp Business API via Twilio
 2. Integrou com CRM (RD Station)
-3. Criou chatbot de qualificaçêo
+3. Criou chatbot de qualificação
 
 **Fluxo:**
 ```
 [Lead preenche formulário site]
-    ↓
+↓
 [1 minuto depois - WhatsApp automático]
 
 "Oi {{nome}}!
@@ -963,7 +994,7 @@ Para eu te ajudar melhor: qual seu objetivo?
 4️⃣ Hobby"
 
 [Lead escolhe]
-    ↓
+↓
 "Legal! E qual seu nível hoje?
 
 1️⃣ Zero
@@ -972,7 +1003,7 @@ Para eu te ajudar melhor: qual seu objetivo?
 4️⃣ Avançado"
 
 [Lead escolhe]
-    ↓
+↓
 "Perfeito, {{nome}}!
 
 Baseado no que você falou, nossa turma de {{idioma}} - {{nivel}} - focada em {{objetivo}} é ideal para você.
@@ -985,7 +1016,7 @@ Tem horários:
 Qual funciona melhor?"
 
 [Lead escolhe]
-    ↓
+↓
 "Ótimo! Temos aula experimental gratuita.
 
 Topa vir experimentar {{dia_mais_proximo}}?
@@ -993,7 +1024,7 @@ Topa vir experimentar {{dia_mais_proximo}}?
 É só 1h, sem compromisso!"
 
 [Lead confirma]
-    ↓
+↓
 "DEMAIS! 🎉
 
 Confirmado: {{dia}} às {{horario}}
@@ -1005,49 +1036,49 @@ Endereço: [link maps]
 Até lá!"
 
 [Sistema agenda automaticamente no calendário]
-[Envia confirmaçêo por e-mail]
+[Envia confirmação por e-mail]
 [Dia anterior: lembra por WhatsApp]
 ```
 
 **Resultado em 60 dias:**
 - Agendamentos: 12% → 51%
 - Show-up (comparecimento): 40% → 78%
-- Conversêo em matrícula: 25% → 34%
-- Reduçêo de 60% no tempo da equipe com agendamentos
+- Conversão em matrícula: 25% → 34%
+- Redução de 60% no tempo da equipe com agendamentos
 
 ---
 
-### CASE 2: E-commerce - Recuperaçêo de Carrinho Abandonado Multi-Canal
+### CASE 2: E-commerce - Recuperação de Carrinho Abandonado Multi-Canal
 
 **Contexto:**
 Loja de suplementos com 65% de abandono de carrinho.
 
 **Problema:**
-E-mail de carrinho abandonado tinha 8% de recuperaçêo.
+E-mail de carrinho abandonado tinha 8% de recuperação.
 
-**Soluçêo:**
+**Solução:**
 Sequência multi-canal E-mail + WhatsApp + Instagram
 
 **Setup:**
 
-**Integraçêo:**
+**Integração:**
 - Shopify (loja)
 - ActiveCampaign (e-mail)
 - Twilio (WhatsApp)
 - ManyChat (Instagram)
-- Zapier (integraçêo)
+- Zapier (integração)
 
 **Fluxo:**
 
 ```
 [Cliente adiciona produto no carrinho]
 [Abandona sem comprar]
-    ↓
+↓
 15 MINUTOS DEPOIS - E-mail
 Assunto: "{{nome}}, esqueceu algo?"
 
-[Se abre e-mail mas nêo converte]
-    ↓
+[Se abre e-mail mas não converte]
+↓
 2 HORAS DEPOIS - WhatsApp
 "Oi {{nome}}!
 
@@ -1055,8 +1086,8 @@ Vi que você tava olhando o {{produto}}.
 
 Ficou alguma dúvida? Posso ajudar!"
 
-[Se nêo responde WhatsApp em 12h]
-    ↓
+[Se não responde WhatsApp em 12h]
+↓
 DIA SEGUINTE - Instagram DM (se seguidor)
 "Fala {{nome}}!
 
@@ -1066,8 +1097,8 @@ Preparei um cupom especial de 10% OFF só pra você: VOLTA10
 
 Vale até amanhê! 😊"
 
-[Se ainda nêo converte]
-    ↓
+[Se ainda não converte]
+↓
 3 DIAS DEPOIS - E-mail + WhatsApp simultâneos
 "{{nome}}, última chance!
 
@@ -1079,7 +1110,7 @@ Bora? {{link_carrinho}}"
 ```
 
 **Resultado em 90 dias:**
-- Recuperaçêo de carrinho: 8% → 34%
+- Recuperação de carrinho: 8% → 34%
 - Receita adicional: R$ 127.000/mês
 - ROI de 28:1 (para cada R$ 1 gasto em ferramentas, retornou R$ 28)
 
@@ -1088,24 +1119,24 @@ Bora? {{link_carrinho}}"
 ### CASE 3: Consultoria B2B - LinkedIn + WhatsApp Integrado
 
 **Contexto:**
-Consultor de transformaçêo digital buscando grandes empresas.
+Consultor de transformação digital buscando grandes empresas.
 
 **Problema:**
 Cold outreach no LinkedIn tinha taxa de resposta de 3%.
 
-**Soluçêo:**
-Sequência LinkedIn → E-mail → WhatsApp com personalizaçêo profunda
+**Solução:**
+Sequência LinkedIn → E-mail → WhatsApp com personalização profunda
 
 **Setup:**
 
 1. **Pesquisa e Filtragem (Phantombuster + LinkedIn Sales Navigator)**
-   - Busca: CTOs de empresas 500+ funcionários
-   - Filtra quem postou sobre transformaçêo digital nos últimos 30 dias
+- Busca: CTOs de empresas 500+ funcionários
+- Filtra quem postou sobre transformação digital nos últimos 30 dias
 
 2. **Enriquecimento de Dados**
-   - Extrai e-mail corporativo (Hunter.io)
-   - Extrai telefone (se disponível - RocketReach)
-   - Análise de posts recentes com IA
+- Extrai e-mail corporativo (Hunter.io)
+- Extrai telefone (se disponível - RocketReach)
+- Análise de posts recentes com IA
 
 3. **Sequência Integrada:**
 
@@ -1113,10 +1144,10 @@ Sequência LinkedIn → E-mail → WhatsApp com personalizaçêo profunda
 DIA 1 - LinkedIn: Curtir 2 posts recentes
 
 DIA 3 - LinkedIn: Comentário genuíno em post
-"{{nome}}, excelente ponto sobre {{tema_post}}. Vivenciei situaçêo similar em [Cliente X] e aplicamos [abordagem]. Os resultados foram [X]. Seria interessante trocar experiências!"
+"{{nome}}, excelente ponto sobre {{tema_post}}. Vivenciei situação similar em [Cliente X] e aplicamos [abordagem]. Os resultados foram [X]. Seria interessante trocar experiências!"
 
-DIA 5 - LinkedIn: Pedido de conexêo
-"{{nome}}, seus insights sobre {{tema}} sêo valiosos. Também atuo com transformaçêo digital em {{setor}}. Vamos conectar?"
+DIA 5 - LinkedIn: Pedido de conexão
+"{{nome}}, seus insights sobre {{tema}} são valiosos. Também atuo com transformação digital em {{setor}}. Vamos conectar?"
 
 DIA 7 (se aceitou) - LinkedIn InMail
 "{{nome}}, valeu por aceitar!
@@ -1133,14 +1164,14 @@ DIA 10 (se respondeu positivo) - E-mail
 DIA 12 - E-mail follow-up
 "{{nome}}, o que achou da análise?
 
-Se fizer sentido, podemos agendar 30min para discutir aplicaçêo prática aí na {{empresa}}."
+Se fizer sentido, podemos agendar 30min para discutir aplicação prática aí na {{empresa}}."
 
-DIA 15 (se nêo respondeu e-mail) - WhatsApp (se conseguiu número)
+DIA 15 (se não respondeu e-mail) - WhatsApp (se conseguiu número)
 "Oi {{nome}}, {{seu_nome}} aqui!
 
 Tentei falar por LinkedIn e e-mail mas imagino que esteja cheio de demandas.
 
-Sobre aquela análise de transformaçêo digital que preparei para {{empresa}} - vale 15min de call esta semana?
+Sobre aquela análise de transformação digital que preparei para {{empresa}} - vale 15min de call esta semana?
 
 Posso mostrar cases bem parecidos com o cenário de vocês."
 ```
@@ -1153,7 +1184,7 @@ Posso mostrar cases bem parecidos com o cenário de vocês."
 
 ---
 
-## Setup Prático: Checklist de Implementaçêo
+## Setup Prático: Checklist de Implementação
 
 ### SEMANA 1: WhatsApp Business API
 
@@ -1163,18 +1194,18 @@ Posso mostrar cases bem parecidos com o cenário de vocês."
 - [ ] Solicitar número WhatsApp Business
 
 **Terça:**
-- [ ] Configurar perfil comercial (nome, logo, descriçêo)
+- [ ] Configurar perfil comercial (nome, logo, descrição)
 - [ ] Criar 5 templates principais:
-  - [ ] Boas-vindas
-  - [ ] Follow-up
-  - [ ] Confirmaçêo
-  - [ ] Lembrete
-  - [ ] Reativaçêo
-- [ ] Submeter para aprovaçêo
+- [ ] Boas-vindas
+- [ ] Follow-up
+- [ ] Confirmação
+- [ ] Lembrete
+- [ ] Reativação
+- [ ] Submeter para aprovação
 
 **Quarta:**
-- [ ] Enquanto aguarda aprovaçêo, mapear fluxos
-- [ ] Desenhar árvore de decisêo do chatbot
+- [ ] Enquanto aguarda aprovação, mapear fluxos
+- [ ] Desenhar árvore de decisão do chatbot
 - [ ] Listar FAQs (top 10 perguntas)
 
 **Quinta:**
@@ -1183,11 +1214,11 @@ Posso mostrar cases bem parecidos com o cenário de vocês."
 - [ ] Conectar com WhatsApp API
 
 **Sexta:**
-- [ ] Construir primeiro fluxo (boas-vindas + qualificaçêo)
+- [ ] Construir primeiro fluxo (boas-vindas + qualificação)
 - [ ] Testar com 3 números diferentes
 - [ ] Ajustar com base nos testes
 
-### SEMANA 2: Integraçêo CRM + E-mail
+### SEMANA 2: Integração CRM + E-mail
 
 **Segunda:**
 - [ ] Escolher CRM (HubSpot Free, Pipedrive, Agendor)
@@ -1201,18 +1232,18 @@ Posso mostrar cases bem parecidos com o cenário de vocês."
 
 **Quarta:**
 - [ ] Conectar WhatsApp ao CRM (via Zapier ou nativo)
-- [ ] Testar criaçêo automática de contatos
+- [ ] Testar criação automática de contatos
 - [ ] Validar registro de conversas
 
 **Quinta:**
 - [ ] Integrar e-mail marketing ao CRM
 - [ ] Criar 3 sequências básicas:
-  - [ ] Boas-vindas
-  - [ ] Nutriçêo
-  - [ ] Reativaçêo
+- [ ] Boas-vindas
+- [ ] Nutrição
+- [ ] Reativação
 
 **Sexta:**
-- [ ] Configurar regras de supressêo (nêo enviar e-mail se WhatsApp ativo)
+- [ ] Configurar regras de supressão (não enviar e-mail se WhatsApp ativo)
 - [ ] Testar fluxo completo: formulário → CRM → WhatsApp → E-mail
 - [ ] Documentar processos
 
@@ -1224,16 +1255,16 @@ Posso mostrar cases bem parecidos com o cenário de vocês."
 - [ ] Enriquecer dados (e-mail, empresa, cargo)
 
 **Quarta:**
-- [ ] Configurar ferramenta de automaçêo LinkedIn
+- [ ] Configurar ferramenta de automação LinkedIn
 - [ ] Criar sequência de 7 dias
 - [ ] Iniciar primeira campanha (limite: 20 conexões/dia)
 
 **Quinta-Sexta:**
 - [ ] Instagram: Conectar ManyChat
 - [ ] Configurar respostas automáticas para stories
-- [ ] Criar 3 stories interativos para qualificaçêo
+- [ ] Criar 3 stories interativos para qualificação
 
-### SEMANA 4: Testes e Otimizaçêo
+### SEMANA 4: Testes e Otimização
 
 **Segunda-Terça:**
 - [ ] Coletar dados das 3 semanas
@@ -1262,7 +1293,7 @@ Acompanhe semanalmente:
 - Taxa de leitura (deve ser >80%)
 - Taxa de resposta (meta: >40%)
 - Tempo médio de primeira resposta
-- Taxa de conversêo por fluxo
+- Taxa de conversão por fluxo
 
 **E-mail:**
 - Taxa de entrega (>95%)
@@ -1271,14 +1302,14 @@ Acompanhe semanalmente:
 - Taxa de descadastro (<0.5%)
 
 **LinkedIn:**
-- Taxa de aceitaçêo de conexêo (meta: >30%)
+- Taxa de aceitação de conexão (meta: >30%)
 - Taxa de resposta (meta: >15%)
 - Reuniões agendadas/100 contatos
-- Taxa de conversêo em cliente
+- Taxa de conversão em cliente
 
-**Integraçêo:**
+**Integração:**
 - % de leads com dados completos
-- Tempo médio do lead até conversêo
+- Tempo médio do lead até conversão
 - Custo por lead por canal
 - ROI por canal
 
@@ -1286,13 +1317,13 @@ Acompanhe semanalmente:
 
 ## EXERCÍCIO PRÁTICO FINAL
 
-**Desafio:** Monte SEU sistema de comunicaçêo multi-canal em 7 dias.
+**Desafio:** Monte SEU sistema de comunicação multi-canal em 7 dias.
 
 **DIA 1:** Escolha 2 canais principais (ex: WhatsApp + E-mail)
 
 **DIA 2:** Configure ferramentas básicas
 
-**DIA 3:** Crie 1 template para cada situaçêo:
+**DIA 3:** Crie 1 template para cada situação:
 - Boas-vindas
 - Follow-up
 - Proposta
@@ -1311,7 +1342,7 @@ Acompanhe semanalmente:
 
 No **Módulo 8**, você vai aprender a transformar todo esse relacionamento em **propostas e contratos instantâneos**.
 
-Porque de nada adianta ter conversaçêo perfeita se você demora 3 dias para enviar uma proposta e mais 1 semana para o cliente assinar.
+Porque de nada adianta ter conversação perfeita se você demora 3 dias para enviar uma proposta e mais 1 semana para o cliente assinar.
 
 Prepare-se para automatizar a parte mais crítica: o fechamento.
 
@@ -1322,10 +1353,10 @@ Nos vemos lá! 🚀
 **RESUMO MÓDULO 7:**
 
 ✅ WhatsApp API: setup completo, custos, limitações
-✅ Chatbots inteligentes que nêo parecem robôs
-✅ Triagem automática: urgente vs nêo-urgente
-✅ Integraçêo CRM + E-mail + WhatsApp funcionando
-✅ Automaçêo LinkedIn e Instagram (com segurança)
+✅ Chatbots inteligentes que não parecem robôs
+✅ Triagem automática: urgente vs não-urgente
+✅ Integração CRM + E-mail + WhatsApp funcionando
+✅ Automação LinkedIn e Instagram (com segurança)
 ✅ 3 cases reais com resultados mensuráveis
 ✅ Checklist prático de 4 semanas
 

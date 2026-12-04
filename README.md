@@ -8,7 +8,7 @@
 
 
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-brightgreen)](https://linnoff88-dev.github.io/arckhe-fetd/FETD/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-brightgreen)](https://linnoff88-dev.github.io/arckhe-fetd/)
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -72,7 +72,7 @@ Diferente de cursos genéricos, o FETD adapta conteúdo, linguagem e exemplos pa
 
 
 
-**Acesse agora:** [https://linnoff88-dev.github.io/arckhe-fetd/FETD/](https://linnoff88-dev.github.io/arckhe-fetd/FETD/)
+**Acesse agora:** [https://linnoff88-dev.github.io/arckhe-fetd/](https://linnoff88-dev.github.io/arckhe-fetd/)
 
 
 
@@ -228,7 +228,7 @@ FETD/
 
 ```bash
 
-git clone https://github.com/linnoff88-dev/FETD.git
+git clone https://github.com/linnoff88-dev/arckhe-fetd.git
 
 cd FETD
 
@@ -460,7 +460,7 @@ python3 converter_md_para_html_rico_v2.py talento 1
 
 **GitHub:** [@linnoff88-dev](https://github.com/linnoff88-dev)
 
-**Projeto:** [FETD](https://github.com/linnoff88-dev/FETD)
+**Projeto:** [FETD](https://github.com/linnoff88-dev/arckhe-fetd)
 
 
 
@@ -522,5 +522,5 @@ Se este projeto te ajudou:
 
 
 
-🚀 **Comece agora:** [https://linnoff88-dev.github.io/arckhe-fetd/FETD/](https://linnoff88-dev.github.io/arckhe-fetd/FETD/)
+🚀 **Comece agora:** [https://linnoff88-dev.github.io/arckhe-fetd/](https://linnoff88-dev.github.io/arckhe-fetd/)
 

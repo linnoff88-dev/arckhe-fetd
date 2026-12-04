@@ -166,7 +166,7 @@ meu-projeto/
 
 **Screenshots com anotações:**
 ```markdown
-![Demo do bot](docs/images/demo.gif)
+![Demo do bot](https://linnoff88-dev.github.io/arckhe-fetd/)
 
 **Como funciona:**
 1. Dev digita `/deploy staging`
@@ -180,7 +180,7 @@ meu-projeto/
 ```markdown
 ## Arquitetura
 
-![Arquitetura](docs/architecture.png)
+![Arquitetura](https://linnoff88-dev.github.io/arckhe-fetd/)
 
 Feito com [Excalidraw](https://excalidraw.com)
 ```
@@ -390,7 +390,7 @@ cp .env.example .env
 
 ## 📸 Demo
 
-![Demo do onboarding](docs/demo.gif)
+![Demo do onboarding](https://linnoff88-dev.github.io/arckhe-fetd/)
 
 ## 🎓 Aprendizados
 
@@ -403,11 +403,11 @@ cp .env.example .env
 
 - [📝 Artigo: Como automatizamos onboarding](https://blog.dev/onboarding-automation)
 - [🎥 Vídeo demo (3 min)](https://youtube.com/watch?v=xxx)
-- [📊 Slides da apresentaçêo interna](docs/slides.pdf)
+- [📊 Slides da apresentaçêo interna](https://linnoff88-dev.github.io/arckhe-fetd/)
 
 ## 🤝 Contribuindo
 
-PRs sêo bem-vindos! Veja [CONTRIBUTING.md](CONTRIBUTING.md)
+PRs sêo bem-vindos! Veja [https://linnoff88-dev.github.io/arckhe-fetd/](https://linnoff88-dev.github.io/arckhe-fetd/)
 
 **Ideias para melhorias:**
 - [ ] Suporte para Windows

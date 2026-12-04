@@ -1,38 +1,69 @@
-<style>
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><style>
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
-</style>
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style>
 # MÓDULO 8: Propostas e Contratos Instantâneos
 
 ## O Momento Mais Crítico: Quando o Lead Está Quente
 
 Você já passou por isso?
 
-Lead super interessado, reuniêo incrível, ele diz "me manda a proposta que vou analisar". Você promete enviar "ainda hoje". Mas aí:
+Lead super interessado, reunião incrível, ele diz "me manda a proposta que vou analisar". Você promete enviar "ainda hoje". Mas aí:
 - Precisa abrir aquele template velho no Word
 - Preencher manualmente dados do cliente
 - Ajustar valores, prazos, escopo
@@ -48,56 +79,56 @@ Sabe o que acontece em 8 dias? **O lead esfria. Ou fecha com o concorrente.**
 Estudos mostram que:
 - **50% dos leads escolhem o fornecedor que responde primeiro**
 - **A cada dia de atraso na proposta, a chance de fechar cai 10%**
-- **Propostas enviadas em menos de 1 hora têm 7x mais chance de conversêo**
+- **Propostas enviadas em menos de 1 hora têm 7x mais chance de conversão**
 
 Este módulo vai te ensinar a reduzir esse processo de dias para **minutos**. Literalmente.
 
-### A Nova Realidade: Proposta Enviada Enquanto o Cliente Ainda Está na Reuniêo
+### A Nova Realidade: Proposta Enviada Enquanto o Cliente Ainda Está na Reunião
 
 Imagine o seguinte cenário:
 
 ```
-[Reuniêo de vendas termina às 15h45]
-    ↓
-[Você clica em 1 botêo]
-    ↓
+[Reunião de vendas termina às 15h45]
+↓
+[Você clica em 1 botão]
+↓
 [15h46 - Cliente recebe e-mail com proposta personalizada]
-    ↓
+↓
 [15h50 - Cliente abre proposta no celular]
-    ↓
+↓
 [15h55 - Cliente assina digitalmente]
-    ↓
+↓
 [15h56 - Contrato assinado volta automaticamente para seu CRM]
-    ↓
-[15h57 - Você recebe notificaçêo: "PROPOSTA ACEITA!"]
-    ↓
+↓
+[15h57 - Você recebe notificação: "PROPOSTA ACEITA!"]
+↓
 [15h58 - Sistema já enviou boas-vindas e próximos passos]
 ```
 
-**Total: 13 minutos da reuniêo até contrato assinado.**
+**Total: 13 minutos da reunião até contrato assinado.**
 
-Isso nêo é ficçêo científica. É o que centenas de empresas já fazem hoje. E você vai aprender exatamente como.
+Isso não é ficção científica. É o que centenas de empresas já fazem hoje. E você vai aprender exatamente como.
 
 ---
 
 ## Template de Proposta Perfeito: Estrutura que Converte
 
-Antes de falar de automaçêo, precisamos ter uma proposta que realmente converte. Porque automatizar uma proposta ruim só faz você perder clientes mais rápido.
+Antes de falar de automação, precisamos ter uma proposta que realmente converte. Porque automatizar uma proposta ruim só faz você perder clientes mais rápido.
 
-### Anatomia de uma Proposta de Alta Conversêo
+### Anatomia de uma Proposta de Alta Conversão
 
 **As 7 Seções Essenciais:**
 
-**1. ABERTURA PERSONALIZADA (nêo genérica)**
+**1. ABERTURA PERSONALIZADA (não genérica)**
 ```
 ❌ ERRADO:
 "Prezado Cliente,
 Conforme solicitado, segue proposta comercial."
 
 ✅ CERTO:
-"Olá Joêo,
+"Olá João,
 
-Foi ótimo conversar com você hoje sobre os desafios de vendas da TechCorp. Fiquei especialmente interessado quando você mencionou que estêo perdendo 40% dos leads por demora no follow-up.
+Foi ótimo conversar com você hoje sobre os desafios de vendas da TechCorp. Fiquei especialmente interessado quando você mencionou que estão perdendo 40% dos leads por demora no follow-up.
 
 Preparei esta proposta pensando exatamente em resolver isso."
 ```
@@ -106,16 +137,16 @@ Preparei esta proposta pensando exatamente em resolver isso."
 ```
 "Entendi que a TechCorp hoje enfrenta:
 
-📉 40% dos leads nêo recebem follow-up em menos de 24h
+📉 40% dos leads não recebem follow-up em menos de 24h
 📉 Equipe gasta 15h/semana em tarefas manuais repetitivas
-📉 Falta de visibilidade sobre pipeline (você mencionou que nêo sabe quantos leads estêo em cada fase)
+📉 Falta de visibilidade sobre pipeline (você mencionou que não sabe quantos leads estão em cada fase)
 
 Se eu entendi errado algo, me avisa! Quero ter certeza de que vamos resolver o problema certo."
 ```
 
-**Por que funciona:** Mostra que você ouviu. E deixa espaço para correçêo (reduz objeções futuras).
+**Por que funciona:** Mostra que você ouviu. E deixa espaço para correção (reduz objeções futuras).
 
-**3. SOLUÇêO PROPOSTA (específica, nêo genérica)**
+**3. SOLUÇão PROPOSTA (específica, não genérica)**
 ```
 ❌ ERRADO:
 "Nosso sistema de CRM vai resolver seus problemas."
@@ -123,37 +154,37 @@ Se eu entendi errado algo, me avisa! Quero ter certeza de que vamos resolver o p
 ✅ CERTO:
 "Para resolver especificamente esses 3 pontos, vamos implementar:
 
-1. AUTOMAÇêO DE FOLLOW-UP
-   - Todo lead novo recebe contato em menos de 5 minutos (24/7)
-   - Sequência personalizada de 7 dias via e-mail + WhatsApp
-   - Resultado esperado: reduzir de 40% para <5% leads sem follow-up
+1. AUTOMAÇão DE FOLLOW-UP
+- Todo lead novo recebe contato em menos de 5 minutos (24/7)
+- Sequência personalizada de 7 dias via e-mail + WhatsApp
+- Resultado esperado: reduzir de 40% para <5% leads sem follow-up
 
-2. AUTOMAÇêO DE TAREFAS REPETITIVAS
-   - Propostas geradas automaticamente após reuniêo
-   - Atualizaçêo automática de status no CRM
-   - Resultado esperado: economizar 10-12h/semana da equipe
+2. AUTOMAÇão DE TAREFAS REPETITIVAS
+- Propostas geradas automaticamente após reunião
+- Atualização automática de status no CRM
+- Resultado esperado: economizar 10-12h/semana da equipe
 
 3. DASHBOARD DE PIPELINE EM TEMPO REAL
-   - Visêo completa: quantos leads em cada fase
-   - Previsêo de fechamento do mês
-   - Alertas de leads parados há mais de 5 dias
-   - Resultado esperado: aumentar visibilidade de 0% para 100% do pipeline"
+- Visão completa: quantos leads em cada fase
+- Previsão de fechamento do mês
+- Alertas de leads parados há mais de 5 dias
+- Resultado esperado: aumentar visibilidade de 0% para 100% do pipeline"
 ```
 
 **4. CRONOGRAMA REALISTA (com marcos claros)**
 ```
-"IMPLEMENTAÇêO - 30 DIAS
+"IMPLEMENTAÇão - 30 DIAS
 
 SEMANA 1 (Jul 10-14)
 ✓ Setup inicial do CRM
-✓ Importaçêo dos 847 leads atuais
-✓ Configuraçêo de campos personalizados
+✓ Importação dos 847 leads atuais
+✓ Configuração de campos personalizados
 ✓ Treinamento time (2h)
 
 SEMANA 2 (Jul 17-21)
-✓ Configuraçêo automações de follow-up
-✓ Criaçêo de templates de e-mail e WhatsApp
-✓ Integraçêo com WhatsApp Business API
+✓ Configuração automações de follow-up
+✓ Criação de templates de e-mail e WhatsApp
+✓ Integração com WhatsApp Business API
 ✓ Testes A/B de mensagens
 
 SEMANA 3 (Jul 24-28)
@@ -173,7 +204,7 @@ ENTREGA: 04 de Agosto, 2024"
 
 **Por que funciona:** Cliente visualiza exatamente o que vai acontecer e quando. Reduz ansiedade.
 
-**5. INVESTIMENTO (apresentado como ROI, nêo apenas custo)**
+**5. INVESTIMENTO (apresentado como ROI, não apenas custo)**
 ```
 ❌ ERRADO:
 "Valor: R$ 15.000"
@@ -181,108 +212,108 @@ ENTREGA: 04 de Agosto, 2024"
 ✅ CERTO:
 "INVESTIMENTO & RETORNO
 
-Setup + Implementaçêo: R$ 8.500 (pagamento único)
+Setup + Implementação: R$ 8.500 (pagamento único)
 Mensalidade: R$ 890/mês
 
 RETORNO ESTIMADO (baseado em dados que você compartilhou):
 
-Cenário Conservador (aumento de 15% em conversêo):
+Cenário Conservador (aumento de 15% em conversão):
 - Leads/mês atuais: 200
-- Conversêo atual: 8% = 16 vendas
-- Nova conversêo: 9.2% = 18 vendas
+- Conversão atual: 8% = 16 vendas
+- Nova conversão: 9.2% = 18 vendas
 - Ticket médio: R$ 4.500
 - Receita adicional/mês: R$ 9.000
 
 ROI: Investimento se paga em 30 dias
 Retorno anual: R$ 108.000
 
-Cenário Realista (aumento de 25% em conversêo):
-- Nova conversêo: 10% = 20 vendas
+Cenário Realista (aumento de 25% em conversão):
+- Nova conversão: 10% = 20 vendas
 - Receita adicional/mês: R$ 18.000
 - Retorno anual: R$ 216.000
 
 Sem contar as 12h/semana economizadas da equipe (≈ R$ 3.000/mês em produtividade)"
 ```
 
-**Por que funciona:** Mostra que nêo é gasto, é investimento. E apresenta números baseados nos dados do próprio cliente.
+**Por que funciona:** Mostra que não é gasto, é investimento. E apresenta números baseados nos dados do próprio cliente.
 
-**6. PRÓXIMOS PASSOS (remove fricçêo)**
+**6. PRÓXIMOS PASSOS (remove fricção)**
 ```
 "COMO COMEÇAMOS
 
-OPÇêO 1 - Inicio Imediato (Recomendado)
+OPÇão 1 - Inicio Imediato (Recomendado)
 → Assine esta proposta digitalmente (link abaixo)
-→ Confirme data de kickoff (sugestêo: segunda 10h)
+→ Confirme data de kickoff (sugestão: segunda 10h)
 → Você recebe acesso e cronograma detalhado
 → Começamos setup ainda esta semana
 
-OPÇêO 2 - Precisa de Aprovaçêo Interna
-→ Preparei versêo executiva (1 página) para você apresentar
+OPÇão 2 - Precisa de Aprovação Interna
+→ Preparei versão executiva (1 página) para você apresentar
 → Estou disponível para call com decisores se ajudar
 → Perguntas frequentes da diretoria (documento anexo)
 
-OPÇêO 3 - Quer Testar Antes
+OPÇão 3 - Quer Testar Antes
 → Piloto de 14 dias com 1 vendedor
 → Investimento: R$ 2.500 (abate do valor total se fechar)
 → Decide depois se escala para time completo
 
-[BOTêO] → Assinar Proposta Agora
-[BOTêO] → Agendar Call para Dúvidas
-[BOTêO] → Solicitar Versêo Executiva"
+[BOTão] → Assinar Proposta Agora
+[BOTão] → Agendar Call para Dúvidas
+[BOTão] → Solicitar Versão Executiva"
 ```
 
 **7. GARANTIAS & OBJEÇÕES ANTECIPADAS**
 ```
 "GARANTIAS
 
-✓ Implementaçêo em 30 dias ou devolvemos o investimento
-✓ Aumento mínimo de 10% em conversêo nos primeiros 90 dias
+✓ Implementação em 30 dias ou devolvemos o investimento
+✓ Aumento mínimo de 10% em conversão nos primeiros 90 dias
 ✓ Suporte ilimitado nos primeiros 60 dias
-✓ Treinamentos inclusos (nêo cobramos extra)
+✓ Treinamentos inclusos (não cobramos extra)
 ✓ Pode cancelar com 30 dias de aviso (sem multa)
 
 PERGUNTAS QUE VOCÊ PODE ESTAR SE FAZENDO
 
-❓ "E se meu time nêo adotar a ferramenta?"
-→ Garantimos 95% de adoçêo em 30 dias. Como? Fazemos onboarding individual, gamificaçêo e acompanhamento semanal.
+❓ "E se meu time não adotar a ferramenta?"
+→ Garantimos 95% de adoção em 30 dias. Como? Fazemos onboarding individual, gamificação e acompanhamento semanal.
 
-❓ "Já tentamos CRM antes e nêo funcionou"
-→ 80% dos nossos clientes já tentaram 2-3 CRMs antes. A diferença? Fazemos a implementaçêo COM você, nêo só entregar login e senha.
+❓ "Já tentamos CRM antes e não funcionou"
+→ 80% dos nossos clientes já tentaram 2-3 CRMs antes. A diferença? Fazemos a implementação COM você, não só entregar login e senha.
 
 ❓ "E se precisarmos de customizações?"
-→ Incluímos 10h de customizaçêo no setup. Mais de 95% dos clientes nêo precisam além disso.
+→ Incluímos 10h de customização no setup. Mais de 95% dos clientes não precisam além disso.
 
 ❓ "Quanto tempo a equipe vai gastar aprendendo?"
 → Sistema intuitivo: 90% das funcionalidades aprendidas em 2h. Máximo 4h de treinamento total."
 ```
 
-### Elementos Visuais que Aumentam Conversêo
+### Elementos Visuais que Aumentam Conversão
 
 **1. Antes e Depois Visual**
 ```
 [Diagrama]
 
-HOJE (Sem Automaçêo)          AMANHê (Com Automaçêo)
+HOJE (Sem Automação)          AMANHê (Com Automação)
 Lead entra                     Lead entra
-    ↓ (4-24h)                      ↓ (<5min)
+↓ (4-24h)                      ↓ (<5min)
 Vendedor vê                    Resposta automática
-    ↓ (1-3 dias)                   ↓ (instantâneo)
+↓ (1-3 dias)                   ↓ (instantâneo)
 Envia proposta                 Proposta gerada
-    ↓ (5-7 dias)                   ↓ (mesmo dia)
+↓ (5-7 dias)                   ↓ (mesmo dia)
 Cliente assina                 Cliente assina
-    ↓                              ↓
+↓                              ↓
 TOTAL: 10-14 dias             TOTAL: <24h
 ```
 
-**2. Comparaçêo de Cenários**
+**2. Comparação de Cenários**
 ```
 [Tabela]
 
-|                          | SEM AUTOMAÇêO | COM AUTOMAÇêO | GANHO    |
+|                          | SEM AUTOMAÇão | COM AUTOMAÇão | GANHO    |
 |--------------------------|---------------|---------------|----------|
 | Tempo de resposta        | 4-24h         | <5min         | 96% ⬆    |
 | Propostas enviadas/semana| 5-8           | 40-60         | 650% ⬆   |
-| Taxa de conversêo        | 8%            | 12-15%        | 50% ⬆    |
+| Taxa de conversão        | 8%            | 12-15%        | 50% ⬆    |
 | Horas/semana em manual   | 15h           | 2h            | 87% ⬇    |
 ```
 
@@ -291,7 +322,7 @@ TOTAL: 10-14 dias             TOTAL: <24h
 [Linha do tempo gráfica]
 
 HOJE ─────────────── 30 DIAS ─────────── 60 DIAS ─────────── 90 DIAS
-  │                      │                    │                   │
+│                      │                    │                   │
 Assinatura          Go-Live            Primeiros          ROI Completo
 + Kickoff           Completo           Resultados         + Escala
 ```
@@ -300,28 +331,28 @@ Assinatura          Go-Live            Primeiros          ROI Completo
 ```
 [Box destacado]
 
-💬 "Antes levávamos 3 dias para enviar uma proposta. Agora sêo 10 minutos. Fechamos 40% a mais."
+💬 "Antes levávamos 3 dias para enviar uma proposta. Agora são 10 minutos. Fechamos 40% a mais."
 - Carlos Silva, CEO TechSolutions (setor: {{mesmo_setor_cliente}})
 
 📊 Resultados médios dos nossos clientes no setor de {{setor}}:
-• +38% em conversêo
+• +38% em conversão
 • -67% em tempo de vendas
 • +120% em produtividade do time
 ```
 
 ---
 
-## Auto-Preenchimento com Dados do Lead: Integraçêo com CRM
+## Auto-Preenchimento com Dados do Lead: Integração com CRM
 
 Agora que temos o template perfeito, vamos fazer ele se preencher sozinho.
 
-### Como Funciona a Automaçêo de Proposta
+### Como Funciona a Automação de Proposta
 
 **Fluxo completo:**
 
 ```
-[Reuniêo de vendas com lead]
-    ↓
+[Reunião de vendas com lead]
+↓
 [Vendedor preenche campos no CRM durante/após call]
 - Nome do lead
 - Empresa
@@ -330,15 +361,15 @@ Agora que temos o template perfeito, vamos fazer ele se preencher sozinho.
 - Data desejada de início
 - Número de usuários/licenças
 - Integrações necessárias
-    ↓
+↓
 [Vendedor clica "Gerar Proposta"]
-    ↓
+↓
 [Sistema busca template apropriado baseado em:]
 - Tamanho da empresa
 - Setor
 - Complexidade do projeto
 - Faixa de investimento
-    ↓
+↓
 [Sistema preenche automaticamente:]
 - {{nome_lead}}
 - {{empresa}}
@@ -347,16 +378,16 @@ Agora que temos o template perfeito, vamos fazer ele se preencher sozinho.
 - {{cronograma_baseado_em_data_inicio}}
 - {{valor_calculado_automaticamente}}
 - {{rois_estimados_baseado_em_dados}}
-    ↓
+↓
 [Sistema gera PDF com:]
 - Logo do cliente
 - Cores da marca dele
 - Assinatura digital embutida
-    ↓
+↓
 [Envia automaticamente por e-mail]
-    ↓
+↓
 [Registra no CRM: "Proposta enviada - aguardando resposta"]
-    ↓
+↓
 [Inicia timer de follow-up automático]
 ```
 
@@ -364,33 +395,33 @@ Agora que temos o template perfeito, vamos fazer ele se preencher sozinho.
 
 ### Setup Técnico: Opções de Ferramentas
 
-**OPÇêO 1: HubSpot (Mais Robusto)**
+**OPÇão 1: HubSpot (Mais Robusto)**
 
 **Como funciona:**
 1. **Cria template de proposta no HubSpot**
-   - Usa editor visual
-   - Insere variáveis {{contact.firstname}}, {{company.name}}, etc
-   - Adiciona lógica condicional
+- Usa editor visual
+- Insere variáveis {{contact.firstname}}, {{company.name}}, etc
+- Adiciona lógica condicional
 
 2. **Conecta com PandaDoc ou DocuSign**
-   - HubSpot → PandaDoc (integraçêo nativa)
-   - Proposta vira documento assinável automaticamente
+- HubSpot → PandaDoc (integração nativa)
+- Proposta vira documento assinável automaticamente
 
-3. **Workflow de automaçêo:**
+3. **Workflow de automação:**
 ```
 TRIGGER: Deal move para stage "Proposta"
-    ↓
-AÇêO 1: Gerar documento PandaDoc com dados do deal
-AÇêO 2: Enviar e-mail para lead com link da proposta
-AÇêO 3: Notificar vendedor no Slack
-AÇêO 4: Criar tarefa de follow-up para 48h depois
+↓
+AÇão 1: Gerar documento PandaDoc com dados do deal
+AÇão 2: Enviar e-mail para lead com link da proposta
+AÇão 3: Notificar vendedor no Slack
+AÇão 4: Criar tarefa de follow-up para 48h depois
 ```
 
 **Prós:**
 - Tudo integrado
 - Dados sincronizados
-- Versêo histórico de propostas
-- Analytics (quando abriu, quanto tempo leu, qual seçêo)
+- Versão histórico de propostas
+- Analytics (quando abriu, quanto tempo leu, qual seção)
 
 **Contras:**
 - HubSpot pago (Sales Hub Pro: $450/mês)
@@ -398,7 +429,7 @@ AÇêO 4: Criar tarefa de follow-up para 48h depois
 
 ---
 
-**OPÇêO 2: Pipedrive + WebMerge (Intermediário)**
+**OPÇão 2: Pipedrive + WebMerge (Intermediário)**
 
 **Como funciona:**
 1. **Template em Word/Google Docs com campos merge:**
@@ -412,9 +443,9 @@ Prazo: {{custom_field.prazo_entrega}}
 ```
 
 2. **WebMerge conecta com Pipedrive:**
-   - Quando deal muda de estágio
-   - WebMerge pega dados do Pipedrive
-   - Gera PDF preenchido
+- Quando deal muda de estágio
+- WebMerge pega dados do Pipedrive
+- Gera PDF preenchido
 
 3. **Envia automaticamente**
 
@@ -429,7 +460,7 @@ Prazo: {{custom_field.prazo_entrega}}
 
 ---
 
-**OPÇêO 3: Google Sheets + Zapier + Google Docs (Mais Barato)**
+**OPÇão 3: Google Sheets + Zapier + Google Docs (Mais Barato)**
 
 **Setup passo a passo:**
 
@@ -440,13 +471,13 @@ Prazo: {{custom_field.prazo_entrega}}
 - Empresa
 - Cargo
 - Problema principal
-- Soluçêo proposta
+- Solução proposta
 - Investimento
 - Prazo
 - Data de início
 ```
 
-2. **Respostas vêo para Google Sheets**
+2. **Respostas vão para Google Sheets**
 
 3. **Cria template Google Docs com variáveis:**
 ```
@@ -464,25 +495,25 @@ Investimento: R$ {{Investimento}}
 **Zap 1: Preencher Proposta**
 ```
 TRIGGER: Nova linha no Google Sheets
-    ↓
-AÇêO 1: Criar cópia do template Google Docs
-AÇêO 2: Substituir variáveis pelos dados do Sheets
-AÇêO 3: Converter para PDF
-AÇêO 4: Salvar no Google Drive
-AÇêO 5: Pegar link compartilhável do PDF
+↓
+AÇão 1: Criar cópia do template Google Docs
+AÇão 2: Substituir variáveis pelos dados do Sheets
+AÇão 3: Converter para PDF
+AÇão 4: Salvar no Google Drive
+AÇão 5: Pegar link compartilhável do PDF
 ```
 
 **Zap 2: Enviar Proposta**
 ```
 TRIGGER: Novo PDF criado (do Zap 1)
-    ↓
-AÇêO 1: Enviar e-mail via Gmail
-    Para: {{email_lead}}
-    Assunto: "Proposta Personalizada - {{empresa}}"
-    Corpo: [template de e-mail]
-    Anexo: PDF da proposta
-AÇêO 2: Adicionar linha em Sheets de "Propostas Enviadas"
-AÇêO 3: Criar lembrete Google Calendar para follow-up em 2 dias
+↓
+AÇão 1: Enviar e-mail via Gmail
+Para: {{email_lead}}
+Assunto: "Proposta Personalizada - {{empresa}}"
+Corpo: [template de e-mail]
+Anexo: PDF da proposta
+AÇão 2: Adicionar linha em Sheets de "Propostas Enviadas"
+AÇão 3: Criar lembrete Google Calendar para follow-up em 2 dias
 ```
 
 **Prós:**
@@ -497,7 +528,7 @@ AÇêO 3: Criar lembrete Google Calendar para follow-up em 2 dias
 
 ---
 
-**OPÇêO 4: Make.com (ex-Integromat) - Mais Poderoso**
+**OPÇão 4: Make.com (ex-Integromat) - Mais Poderoso**
 
 Similar ao Zapier mas com mais controle e lógica avançada.
 
@@ -505,24 +536,24 @@ Similar ao Zapier mas com mais controle e lógica avançada.
 
 ```
 [Lead preenche formulário]
-    ↓
+↓
 [Make.com analisa tamanho da empresa]
-    ↓
+↓
 SE empresa < 10 funcionários
-  → Usa template "PME" (proposta mais simples, 2 páginas)
-  → Calcula valor baseado em tabela fixa
-  → Envia via e-mail simples
-    ↓
+→ Usa template "PME" (proposta mais simples, 2 páginas)
+→ Calcula valor baseado em tabela fixa
+→ Envia via e-mail simples
+↓
 SE empresa 11-50 funcionários
-  → Usa template "Média Empresa" (proposta detalhada, 5 páginas)
-  → Calcula valor com desconto por volume
-  → Envia via e-mail + WhatsApp
-    ↓
+→ Usa template "Média Empresa" (proposta detalhada, 5 páginas)
+→ Calcula valor com desconto por volume
+→ Envia via e-mail + WhatsApp
+↓
 SE empresa 50+ funcionários
-  → Usa template "Enterprise" (proposta executiva, 10 páginas)
-  → Calcula valor customizado com ROI detalhado
-  → Envia via e-mail + agendar call de apresentaçêo automático
-  → Notifica gerente de contas
+→ Usa template "Enterprise" (proposta executiva, 10 páginas)
+→ Calcula valor customizado com ROI detalhado
+→ Envia via e-mail + agendar call de apresentação automático
+→ Notifica gerente de contas
 ```
 
 **Prós:**
@@ -547,8 +578,8 @@ Além dos óbvios (nome, empresa), capture e use:
 - Tempo desde primeiro contato
 
 **Contextúais:**
-- Fonte do lead (LinkedIn, Google, indicaçêo)
-- Quem indicou (se foi indicaçêo)
+- Fonte do lead (LinkedIn, Google, indicação)
+- Quem indicou (se foi indicação)
 - Problema mencionado em texto livre
 - Objeções já levantadas
 
@@ -556,7 +587,7 @@ Além dos óbvios (nome, empresa), capture e use:
 - ROI estimado (baseado em fórmula)
 - Valor do deal (calculado por: nº usuários × valor/usuário)
 - Prazo (calculado por: data início desejada - hoje)
-- Score de fit (quêo adequado é o lead)
+- Score de fit (quão adequado é o lead)
 
 **Exemplo de uso na proposta:**
 
@@ -584,7 +615,7 @@ Pela análise do perfil da {{empresa}}, vocês se encaixam perfeitamente no noss
 
 ---
 
-## Geraçêo de Proposta com IA: Personalizaçêo Automática de Verdade
+## Geração de Proposta com IA: Personalização Automática de Verdade
 
 Até agora falamos de preencher campos. Mas e se a IA pudesse **escrever seções inteiras** da proposta baseada no contexto?
 
@@ -600,24 +631,24 @@ Até agora falamos de preencher campos. Mas e se a IA pudesse **escrever seçõe
 
 ```
 [Vendedor anota durante call: "Cliente mencionou que perde 30% dos leads por demora no atendimento. Usa planilhas hoje. Time de 5 vendedores. Meta: dobrar vendas em 6 meses."]
-    ↓
+↓
 [Sistema envia para IA:]
 "Com base nessas anotações, gere:
 1. Resumo do problema (80 palavras)
-2. Soluçêo proposta específica (150 palavras)
+2. Solução proposta específica (150 palavras)
 3. Cálculo de ROI estimado (100 palavras)
 4. Cronograma sugerido (lista de marcos)
 
 Tom: profissional mas acessível
 Setor: {{setor}}
 Empresa: {{empresa}}"
-    ↓
+↓
 [IA gera conteúdo personalizado]
-    ↓
+↓
 [Sistema insere no template]
-    ↓
+↓
 [Vendedor revisa (30 segundos)]
-    ↓
+↓
 [Envia]
 ```
 
@@ -635,14 +666,14 @@ Gere o resumo do problema para proposta comercial (80 palavras, tom profissional
 
 **Output da IA:**
 ```
-Atualmente, a TechCorp enfrenta um desafio crítico de velocidade de resposta: aproximadamente 30% dos leads qualificados deixam de converter devido ao tempo elevado entre primeiro contato e follow-up. Com a gestêo baseada em planilhas manuais, os cinco vendedores enfrentam dificuldade em priorizar oportunidades e manter histórico organizado de interações. Considerando a meta ambiciosa de dobrar vendas nos próximos seis meses, otimizar o processo de atendimento deixou de ser opcional—tornou-se estratégico.
+Atualmente, a TechCorp enfrenta um desafio crítico de velocidade de resposta: aproximadamente 30% dos leads qualificados deixam de converter devido ao tempo elevado entre primeiro contato e follow-up. Com a gestão baseada em planilhas manuais, os cinco vendedores enfrentam dificuldade em priorizar oportunidades e manter histórico organizado de interações. Considerando a meta ambiciosa de dobrar vendas nos próximos seis meses, otimizar o processo de atendimento deixou de ser opcional—tornou-se estratégico.
 ```
 
 **Você levaria 10-15 minutos para escrever isso. IA levou 3 segundos.**
 
 ### Casos de Uso Avançados com IA
 
-**1. Geraçêo de Cases Relevantes**
+**1. Geração de Cases Relevantes**
 
 **Input:**
 ```
@@ -655,7 +686,7 @@ Busque em nossa base de cases ({{lista_de_cases}}) e descreva o mais relevante p
 
 **Output:**
 ```
-A ModaStyle, e-commerce de moda feminina com equipe de 18 pessoas, enfrentava taxa de abandono de carrinho de 68%. Após implementar nosso sistema de automaçêo com recuperaçêo via WhatsApp e e-mail personalizado, reduziram abandono para 41% em 60 dias. Resultado: aumento de 47% no faturamento mensal, recuperando em média R$ 78.000/mês que seriam perdidos.
+A ModaStyle, e-commerce de moda feminina com equipe de 18 pessoas, enfrentava taxa de abandono de carrinho de 68%. Após implementar nosso sistema de automação com recuperação via WhatsApp e e-mail personalizado, reduziram abandono para 41% em 60 dias. Resultado: aumento de 47% no faturamento mensal, recuperando em média R$ 78.000/mês que seriam perdidos.
 ```
 
 **2. Ajuste de Tom Baseado em Perfil**
@@ -664,15 +695,15 @@ A ModaStyle, e-commerce de moda feminina com equipe de 18 pessoas, enfrentava ta
 
 ```
 [Lead: CEO de startup tech, informal, jovem]
-→ IA gera versêo:
-"E aí, Joêo! Bora direto ao ponto: vocês têo perdendo grana por causa de processo manual. Vamos automatizar essa parada e te dar 15h/semana de volta. Curto e grosso: ROI em 30 dias."
+→ IA gera versão:
+"E aí, João! Bora direto ao ponto: vocês tão perdendo grana por causa de processo manual. Vamos automatizar essa parada e te dar 15h/semana de volta. Curto e grosso: ROI em 30 dias."
 
 [Lead: Diretor de multinacional, formal, corporativo]
-→ IA gera versêo:
-"Prezado Joêo, mediante análise do cenário atual, identificamos oportunidade de otimizaçêo operacional com retorno sobre investimento estimado em 30 dias. Seguem premissas e metodologia proposta."
+→ IA gera versão:
+"Prezado João, mediante análise do cenário atual, identificamos oportunidade de otimização operacional com retorno sobre investimento estimado em 30 dias. Seguem premissas e metodologia proposta."
 ```
 
-**3. Geraçêo de Objeções Antecipadas**
+**3. Geração de Objeções Antecipadas**
 
 **Input:**
 ```
@@ -680,9 +711,9 @@ Analise este perfil de lead:
 - Empresa: {{empresa}}
 - Setor: {{setor}}
 - Já tentou CRM antes e falhou: Sim
-- Principal objeçêo: "Meu time nêo vai usar"
+- Principal objeção: "Meu time não vai usar"
 
-Gere seçêo de "Objeções Antecipadas" (3-4 perguntas com respostas, 200 palavras total).
+Gere seção de "Objeções Antecipadas" (3-4 perguntas com respostas, 200 palavras total).
 ```
 
 **Output:**
@@ -691,24 +722,24 @@ Gere seçêo de "Objeções Antecipadas" (3-4 perguntas com respostas, 200 palav
 
 Entendemos completamente. 78% dos nossos clientes tiveram experiências ruins com CRM antes de nos conhecerem. A diferença está em três pontos:
 
-1) Fazemos onboarding individual com cada vendedor (nêo apenas um vídeo genérico)
-2) Configuramos o sistema do jeito que SUA equipe trabalha, nêo o contrário
+1) Fazemos onboarding individual com cada vendedor (não apenas um vídeo genérico)
+2) Configuramos o sistema do jeito que SUA equipe trabalha, não o contrário
 3) Acompanhamento semanal nos primeiros 60 dias com ajustes em tempo real
 
-Garantimos 90% de adoçêo em 30 dias ou devolvemos o investimento.
+Garantimos 90% de adoção em 30 dias ou devolvemos o investimento.
 
-❓ "Minha equipe nêo é tech-savvy. Vai ser complicado?"
+❓ "Minha equipe não é tech-savvy. Vai ser complicado?"
 
-Sistema foi desenhado para vendedores, nêo programadores. Interface intuitiva, 90% das funções em 2 cliques. Seu vendedor menos tech consegue usar? Temos cliente com equipe de 60+ anos que adotaram 100%.
+Sistema foi desenhado para vendedores, não programadores. Interface intuitiva, 90% das funções em 2 cliques. Seu vendedor menos tech consegue usar? Temos cliente com equipe de 60+ anos que adotaram 100%.
 
 ❓ "E se precisar customizar algo específico?"
 
-Incluímos 8h de customizaçêo no setup. 94% dos clientes nêo precisam além disso. E se precisar? Custo adicional transparente: R$ 150/hora (média de 2-3h/customizaçêo).
+Incluímos 8h de customização no setup. 94% dos clientes não precisam além disso. E se precisar? Custo adicional transparente: R$ 150/hora (média de 2-3h/customização).
 ```
 
-### Implementaçêo Prática com IA
+### Implementação Prática com IA
 
-**Passo a Passo para Integrar ChatGPT API na Geraçêo de Proposta:**
+**Passo a Passo para Integrar ChatGPT API na Geração de Proposta:**
 
 **1. Crie conta OpenAI e pega API key**
 - Acesse platform.openai.com
@@ -721,33 +752,33 @@ Incluímos 8h de customizaçêo no setup. 94% dos clientes nêo precisam além d
 
 ```
 Trigger: Novo deal criado no CRM (Pipedrive/HubSpot)
-    ↓
-Açêo 1: OpenAI - ChatGPT
-    Prompt:
-    "Com base nestes dados do lead:
-    Nome: {{nome}}
-    Empresa: {{empresa}}
-    Setor: {{setor}}
-    Problema: {{problema_descrito}}
-    Tamanho time: {{num_vendedores}}
+↓
+Ação 1: OpenAI - ChatGPT
+Prompt:
+"Com base nestes dados do lead:
+Nome: {{nome}}
+Empresa: {{empresa}}
+Setor: {{setor}}
+Problema: {{problema_descrito}}
+Tamanho time: {{num_vendedores}}
 
-    Gere:
-    1. Resumo do problema (100 palavras)
-    2. Proposta de soluçêo (200 palavras)
-    3. Estimativa de ROI (150 palavras)
+Gere:
+1. Resumo do problema (100 palavras)
+2. Proposta de solução (200 palavras)
+3. Estimativa de ROI (150 palavras)
 
-    Tom: profissional mas acessível, use dados concretos quando possível."
-    ↓
-Açêo 2: Salvar output em variável
-    ↓
-Açêo 3: Preencher template Google Docs
-    {{resumo_problema}} = output IA seçêo 1
-    {{solucao}} = output IA seçêo 2
-    {{roi}} = output IA seçêo 3
-    ↓
-Açêo 4: Gerar PDF
-    ↓
-Açêo 5: Enviar e-mail
+Tom: profissional mas acessível, use dados concretos quando possível."
+↓
+Ação 2: Salvar output em variável
+↓
+Ação 3: Preencher template Google Docs
+{{resumo_problema}} = output IA seção 1
+{{solucao}} = output IA seção 2
+{{roi}} = output IA seção 3
+↓
+Ação 4: Gerar PDF
+↓
+Ação 5: Enviar e-mail
 ```
 
 **3. Ajuste de Prompt para Melhores Resultados**
@@ -768,19 +799,19 @@ Meta: {{meta_cliente}}
 Orçamento aproximado: {{orcamento}}
 
 TAREFA:
-Gere a seçêo "SOLUÇêO PROPOSTA" de uma proposta comercial.
+Gere a seção "SOLUÇão PROPOSTA" de uma proposta comercial.
 
 DIRETRIZES:
 - 250-300 palavras
-- Divide em 3-4 itens específicos (nêo genéricos)
+- Divide em 3-4 itens específicos (não genéricos)
 - Cada item deve ter: o que é, como resolve o problema, resultado esperado
 - Tom: profissional mas conversacional (evite jargões)
 - Inclua métricas quantitativas quando possível
-- Use formataçêo markdown (negrito para destaques)
+- Use formatação markdown (negrito para destaques)
 
 EXEMPLO DE ESTRUTURA:
-**1. [NOME DA SOLUÇêO]**
-O que é: [descriçêo em 1 frase]
+**1. [NOME DA SOLUÇão]**
+O que é: [descrição em 1 frase]
 Como funciona: [2-3 frases]
 Resultado esperado: [métrica específica]
 
@@ -803,7 +834,7 @@ Você enviou a proposta perfeita em tempo recorde. Agora precisa do "sim" assina
 - **Quando usar:** Contratos de alto valor, clientes corporativos que conhecem a marca
 
 **2. PandaDoc (Favorito para Propostas)**
-- **Prós:** Foco em propostas comerciais (nêo apenas contratos), analytics poderoso, templates lindos
+- **Prós:** Foco em propostas comerciais (não apenas contratos), analytics poderoso, templates lindos
 - **Contras:** A partir de $19/mês
 - **Quando usar:** Vendas B2B, propostas complexas
 
@@ -828,7 +859,7 @@ Você enviou a proposta perfeita em tempo recorde. Agora precisa do "sim" assina
 - **Contras:** Interface menos polida
 - **Quando usar:** Alto volume, low budget
 
-### Comparaçêo Rápida
+### Comparação Rápida
 
 | Ferramenta | Preço/Mês | Melhor Para | Integrações |
 |------------|-----------|-------------|-------------|
@@ -845,9 +876,9 @@ Você enviou a proposta perfeita em tempo recorde. Agora precisa do "sim" assina
 1. Acesse PandaDoc → Templates → Create New
 2. Upload seu PDF de proposta OU cria do zero no editor
 3. Adicione campos de assinatura:
-   - Arraste "Signature" para onde cliente deve assinar
-   - Arraste "Date" para data automática
-   - Adicione "Text Fields" se precisar que cliente preencha algo
+- Arraste "Signature" para onde cliente deve assinar
+- Arraste "Date" para data automática
+- Adicione "Text Fields" se precisar que cliente preencha algo
 
 **Passo 2: Variáveis Dinâmicas**
 ```
@@ -871,34 +902,34 @@ MENSALIDADE:                                  R$ 890
 
 Cliente pode ajustar quantidade e recalcula automaticamente.
 
-**Passo 4: Integraçêo com CRM**
+**Passo 4: Integração com CRM**
 
 **HubSpot + PandaDoc:**
 ```
 Deal criado no HubSpot
-    ↓
+↓
 PandaDoc cria documento automaticamente
-    ↓
+↓
 Preenche com dados do deal
-    ↓
+↓
 Envia para lead
-    ↓
+↓
 Lead assina
-    ↓
+↓
 HubSpot atualiza deal para "Fechado-Ganho"
-    ↓
+↓
 Notifica vendedor
 ```
 
 **Zapier + PandaDoc:**
 ```
 Trigger: Novo formulário preenchido (Typeform)
-    ↓
-Açêo 1: Criar documento PandaDoc do template
-Açêo 2: Preencher variáveis com dados do form
-Açêo 3: Enviar para assinatura
-Açêo 4: Quando assinado, adicionar linha no Google Sheets
-Açêo 5: Enviar e-mail de boas-vindas
+↓
+Ação 1: Criar documento PandaDoc do template
+Ação 2: Preencher variáveis com dados do form
+Ação 3: Enviar para assinatura
+Ação 4: Quando assinado, adicionar linha no Google Sheets
+Ação 5: Enviar e-mail de boas-vindas
 ```
 
 **Passo 5: E-mail de Envio Personalizado**
@@ -913,14 +944,14 @@ Olá {{Recipient.FirstName}},
 Conforme conversamos, preparei esta proposta pensando especificamente nos desafios de {{Company.Name}}.
 
 RESUMO RÁPIDO:
-✓ Soluçêo: {{Solution.Name}}
+✓ Solução: {{Solution.Name}}
 ✓ Investimento: {{PricingTable.Total}}
 ✓ Início: {{Project.StartDate}}
 ✓ ROI estimado: {{Custom.ROI}}
 
-Para aceitar, basta clicar no botêo abaixo e assinar digitalmente (leva 30 segundos):
+Para aceitar, basta clicar no botão abaixo e assinar digitalmente (leva 30 segundos):
 
-[BOTêO] → Revisar e Assinar Proposta
+[BOTão] → Revisar e Assinar Proposta
 
 Qualquer dúvida, estou a um WhatsApp de distância: {{Sender.Phone}}
 
@@ -934,26 +965,26 @@ P.S.: Você pode assinar direto do celular, sem precisar imprimir nada!
 
 PandaDoc e similares mostram:
 
-📊 **Quando cliente abriu:** "Joêo abriu proposta às 15:32"
+📊 **Quando cliente abriu:** "João abriu proposta às 15:32"
 📊 **Quanto tempo leu:** "Passou 8 minutos lendo"
-📊 **Quais seções leu mais:** "Ficou 4min na seçêo de preços, 2min em cronograma"
+📊 **Quais seções leu mais:** "Ficou 4min na seção de preços, 2min em cronograma"
 📊 **Quantas vezes abriu:** "Abriu 3x (provavelmente mostrando para outras pessoas)"
 📊 **De onde abriu:** "Abriu do celular (iPhone)"
 
 **Como usar esses dados:**
 
 ```
-SE abriu_3x E tempo_total > 10min E NêO assinou
-  → AÇêO: Lead muito interessado mas tem objeçêo
-  → Ligar/WhatsApp: "Joêo, vi que você revisou a proposta. Tem alguma dúvida que eu possa esclarecer?"
+SE abriu_3x E tempo_total > 10min E Não assinou
+→ AÇão: Lead muito interessado mas tem objeção
+→ Ligar/WhatsApp: "João, vi que você revisou a proposta. Tem alguma dúvida que eu possa esclarecer?"
 
 SE abriu_1x E tempo_total < 2min
-  → AÇêO: Nem leu direito
-  → Follow-up: "Joêo, conseguiu dar uma olhada? Preparei um resumo em vídeo de 2min se ajudar"
+→ AÇão: Nem leu direito
+→ Follow-up: "João, conseguiu dar uma olhada? Preparei um resumo em vídeo de 2min se ajudar"
 
 SE abriu E focou_muito_em_secao_preco
-  → AÇêO: Objeçêo de preço
-  → Ligar focando em ROI, nêo em custo
+→ AÇão: Objeção de preço
+→ Ligar focando em ROI, não em custo
 ```
 
 ---
@@ -969,7 +1000,7 @@ A proposta foi enviada. Agora começa o jogo do follow-up.
 [Sistema envia proposta via PandaDoc]
 [E-mail automático:]
 
-"Oi Joêo,
+"Oi João,
 
 Acabei de enviar a proposta personalizada para TechCorp.
 
@@ -981,28 +1012,28 @@ Abs,
 {{Nome}}"
 ```
 
-**HORA 4 (se nêo abriu):**
+**HORA 4 (se não abriu):**
 ```
-[Verifica: abriu proposta? NêO]
+[Verifica: abriu proposta? Não]
 [WhatsApp automático:]
 
-"Joêo, enviei a proposta por e-mail há pouco.
+"João, enviei a proposta por e-mail há pouco.
 
 Chegou tudo certo aí?
 
 Às vezes cai em spam 😅"
 ```
 
-**DIA 1 (se abriu mas nêo assinou):**
+**DIA 1 (se abriu mas não assinou):**
 ```
-[Verifica: abriu? SIM. Assinou? NêO]
+[Verifica: abriu? SIM. Assinou? Não]
 [E-mail automático:]
 
-"Oi Joêo,
+"Oi João,
 
 Vi que você deu uma olhada na proposta. Espero que tenha gostado!
 
-Fiquei com receio de nêo ter ficado claro algo. Tem alguma dúvida?
+Fiquei com receio de não ter ficado claro algo. Tem alguma dúvida?
 
 Preparei um resumo em vídeo de 90 segundos explicando os pontos principais:
 [Link do Loom explicando proposta]
@@ -1019,33 +1050,33 @@ Qual funciona melhor?
 Abs!"
 ```
 
-**DIA 2 (se ainda nêo respondeu):**
+**DIA 2 (se ainda não respondeu):**
 ```
-[Call telefônica do vendedor (nêo automática)]
+[Call telefônica do vendedor (não automática)]
 
-"Oi Joêo, conseguiu olhar a proposta? Tem alguma dúvida que eu possa esclarecer?"
+"Oi João, conseguiu olhar a proposta? Tem alguma dúvida que eu possa esclarecer?"
 
 [Anota objeções/dúvidas no CRM]
 [Sistema ajusta próximos follow-ups baseado nas objeções]
 ```
 
-**DIA 3 (se objeçêo foi preço):**
+**DIA 3 (se objeção foi preço):**
 ```
 [E-mail com case de ROI:]
 
-"Joêo,
+"João,
 
 Sobre o investimento que você mencionou, deixa eu te mostrar algo:
 
-Nosso cliente {{Nome Empresa Similar}} tinha exatamente a mesma preocupaçêo.
+Nosso cliente {{Nome Empresa Similar}} tinha exatamente a mesma preocupação.
 
 Eles investiram R$ X e recuperaram em Y dias. Hoje, depois de 6 meses, o ROI está em Z%.
 
 [PDF do case completo]
 
-Posso preparar uma projeçêo de ROI específica para TechCorp?
+Posso preparar uma projeção de ROI específica para TechCorp?
 
-Leva 15min para eu montar e pode ajudar na decisêo.
+Leva 15min para eu montar e pode ajudar na decisão.
 
 Topa?"
 ```
@@ -1054,7 +1085,7 @@ Topa?"
 ```
 [E-mail + WhatsApp:]
 
-"Joêo,
+"João,
 
 Esse é meu último follow-up sobre a proposta (sei que você está cheio de coisas!).
 
@@ -1064,46 +1095,46 @@ Só queria deixar claro:
 ✓ Se fechar até sexta, consigo manter os preços atuais (próxima semana tem reajuste)
 ✓ Estou disponível para qualquer dúvida
 
-Se nêo fizer sentido agora, sem problema! Fico por aqui quando for a hora certa.
+Se não fizer sentido agora, sem problema! Fico por aqui quando for a hora certa.
 
 Abraço!"
 ```
 
-**DIA 7 (se nêo converteu):**
+**DIA 7 (se não converteu):**
 ```
 [Move deal no CRM para "Perdido"]
-[Adiciona em sequência de nutriçêo de longo prazo]
+[Adiciona em sequência de nutrição de longo prazo]
 [Envia conteúdo de valor mensal]
 [Retoma abordagem ativa em 90 dias]
 ```
 
-### Automaçêo do "Sim"
+### Automação do "Sim"
 
 **Quando cliente assina:**
 
 ```
 [PandaDoc detecta assinatura]
-    ↓
-[Webhook dispara automaçêo]
-    ↓
-AÇêO 1: Atualizar CRM para "Fechado-Ganho"
-AÇêO 2: Notificar vendedor (Slack + E-mail + WhatsApp)
-AÇêO 3: Enviar e-mail de boas-vindas para cliente
-AÇêO 4: Criar projeto no sistema de gestêo (Asana/ClickUp/Monday)
-AÇêO 5: Agendar kickoff automaticamente (Calendly link)
-AÇêO 6: Criar pasta no Google Drive com nome do cliente
-AÇêO 7: Enviar NF/Boleto automaticamente
-AÇêO 8: Adicionar cliente em lista de onboarding
-AÇêO 9: Enviar para time de CS (Customer Success)
-AÇêO 10: Registrar no dashboard de vendas
+↓
+[Webhook dispara automação]
+↓
+AÇão 1: Atualizar CRM para "Fechado-Ganho"
+AÇão 2: Notificar vendedor (Slack + E-mail + WhatsApp)
+AÇão 3: Enviar e-mail de boas-vindas para cliente
+AÇão 4: Criar projeto no sistema de gestão (Asana/ClickUp/Monday)
+AÇão 5: Agendar kickoff automaticamente (Calendly link)
+AÇão 6: Criar pasta no Google Drive com nome do cliente
+AÇão 7: Enviar NF/Boleto automaticamente
+AÇão 8: Adicionar cliente em lista de onboarding
+AÇão 9: Enviar para time de CS (Customer Success)
+AÇão 10: Registrar no dashboard de vendas
 ```
 
 **E-mail de boas-vindas (automático):**
 
 ```
-Assunto: Bem-vindo à [Sua Empresa], Joêo! 🎉
+Assunto: Bem-vindo à [Sua Empresa], João! 🎉
 
-Olá Joêo,
+Olá João,
 
 PARABÉNS! Sua proposta foi aprovada e já estamos começando.
 
@@ -1112,7 +1143,7 @@ PRÓXIMOS PASSOS (tudo automatizado, relaxa!):
 ✅ DIA 1 (hoje): Você recebe acessos e cronograma detalhado
 ✅ DIA 2: Agendamos kickoff (já enviamos link Calendly - escolha melhor horário)
 ✅ DIA 3-7: Setup inicial
-✅ DIA 8-14: Implementaçêo
+✅ DIA 8-14: Implementação
 ✅ DIA 15+: Treinamento e go-live
 
 Seu gerente de projeto: {{Nome PM}}
@@ -1148,22 +1179,22 @@ Agência fechava 12-15 clientes/mês. Processo de proposta demorava 3-5 dias.
 
 **Antes:**
 ```
-Dia 1: Reuniêo com cliente
-Dia 2: Designer monta apresentaçêo customizada (4-6h)
-Dia 3: Revisar e ajustar apresentaçêo
+Dia 1: Reunião com cliente
+Dia 2: Designer monta apresentação customizada (4-6h)
+Dia 3: Revisar e ajustar apresentação
 Dia 4: Enviar PDF por e-mail
 Dia 5-7: Cliente imprime, assina, escaneia, envia
 Dia 8: Recebe assinado, envia NF
 Dia 9: Cliente paga
 Dia 10: Começa projeto
 
-TOTAL: 10 dias da reuniêo até início do projeto
+TOTAL: 10 dias da reunião até início do projeto
 ```
 
-**Depois (com automaçêo):**
+**Depois (com automação):**
 ```
-10h00: Reuniêo com cliente
-10h45: Reuniêo termina
+10h00: Reunião com cliente
+10h45: Reunião termina
 10h47: Vendedor clica "Gerar Proposta" no CRM
 10h48: Sistema gera proposta personalizada (PandaDoc)
 10h48: Cliente recebe e-mail com proposta
@@ -1171,15 +1202,15 @@ TOTAL: 10 dias da reuniêo até início do projeto
 11h38: Cliente assina digitalmente
 11h39: Sistema envia NF automática
 11h40: Sistema agenda kickoff
-11h45: Cliente paga via cartêo (link automático)
-12h00: Time recebe notificaçêo para começar projeto
+11h45: Cliente paga via cartão (link automático)
+12h00: Time recebe notificação para começar projeto
 
-TOTAL: 2 horas da reuniêo até início do projeto
+TOTAL: 2 horas da reunião até início do projeto
 ```
 
 **Resultado em 90 dias:**
 - Tempo médio de fechamento: 10 dias → 0,5 dia
-- Taxa de conversêo: 32% → 58% (cliente nêo esfria)
+- Taxa de conversão: 32% → 58% (cliente não esfria)
 - Novos clientes/mês: 12-15 → 28-32
 - Horas economizadas/mês: 120h de trabalho manual
 
@@ -1193,81 +1224,81 @@ TOTAL: 2 horas da reuniêo até início do projeto
 ### CASE 2: Consultoria B2B - Proposta Inteligente com IA
 
 **Contexto:**
-Consultor vendia projetos de R$ 20k-80k. Cada proposta levava 6-8h para preparar (customizaçêo extrema).
+Consultor vendia projetos de R$ 20k-80k. Cada proposta levava 6-8h para preparar (customização extrema).
 
 **Problema:**
 - Cada cliente é único, impossível ter template genérico
 - Precisava de análise profunda, cases específicos, ROI calculado
-- Só conseguia enviar 2-3 propostas/semana (limitaçêo de tempo)
+- Só conseguia enviar 2-3 propostas/semana (limitação de tempo)
 
-**Soluçêo com IA:**
+**Solução com IA:**
 
 **Setup:**
-1. Criou questionário detalhado (20 perguntas) que cliente preenche antes da reuniêo
-2. Durante reuniêo, faz anotações em campo texto livre no CRM
-3. Após reuniêo, clica "Gerar Proposta"
+1. Criou questionário detalhado (20 perguntas) que cliente preenche antes da reunião
+2. Durante reunião, faz anotações em campo texto livre no CRM
+3. Após reunião, clica "Gerar Proposta"
 
 **Sistema:**
 ```
-[Pega dados do questionário + anotações da reuniêo]
-    ↓
+[Pega dados do questionário + anotações da reunião]
+↓
 [Envia para ChatGPT API com prompt estruturado:]
 
-"Você é consultor sênior de transformaçêo digital em {{setor}}.
+"Você é consultor sênior de transformação digital em {{setor}}.
 
 DADOS DO CLIENTE:
 {{todos_os_dados_do_questionario}}
 
-ANOTAÇÕES DA REUNIêO:
+ANOTAÇÕES DA REUNIão:
 {{notas_texto_livre}}
 
 GERE:
 
 1. RESUMO EXECUTIVO (200 palavras)
-   - Situaçêo atual do cliente
-   - Principais desafios identificados
-   - Oportunidade de melhoria
+- Situação atual do cliente
+- Principais desafios identificados
+- Oportunidade de melhoria
 
 2. DIAGNÓSTICO DETALHADO (400 palavras)
-   - Análise de cada desafio mencionado
-   - Causas raiz
-   - Impacto no negócio
+- Análise de cada desafio mencionado
+- Causas raiz
+- Impacto no negócio
 
-3. PROPOSTA DE SOLUÇêO (500 palavras)
-   - Metodologia aplicada
-   - 4-6 fases de implementaçêo
-   - Entregáveis de cada fase
-   - Diferenciais da abordagem
+3. PROPOSTA DE SOLUÇão (500 palavras)
+- Metodologia aplicada
+- 4-6 fases de implementação
+- Entregáveis de cada fase
+- Diferenciais da abordagem
 
 4. CRONOGRAMA (lista de marcos)
 
 5. INVESTIMENTO & ROI (300 palavras)
-   - Baseado em: {{valor_orcamento_cliente}}
-   - Calcular ROI usando: {{metricas_atuais_cliente}}
-   - Projeçêo conservadora e otimista
+- Baseado em: {{valor_orcamento_cliente}}
+- Calcular ROI usando: {{metricas_atuais_cliente}}
+- Projeção conservadora e otimista
 
 6. CASES SIMILARES (200 palavras)
-   - Buscar em: {{base_de_cases}}
-   - Filtrar por setor e tamanho similar
-   - Destacar resultados quantitativos
+- Buscar em: {{base_de_cases}}
+- Filtrar por setor e tamanho similar
+- Destacar resultados quantitativos
 
-Tom: executivo, data-driven, confiante mas nêo arrogante
+Tom: executivo, data-driven, confiante mas não arrogante
 Formato: markdown com estrutura clara"
-    ↓
+↓
 [IA gera conteúdo em 30 segundos]
-    ↓
+↓
 [Sistema insere em template PandaDoc]
-    ↓
+↓
 [Consultor revisa (5-10min) e ajusta se necessário]
-    ↓
+↓
 [Envia]
 ```
 
 **Resultado:**
-- Tempo de criaçêo: 6-8h → 15-20min
+- Tempo de criação: 6-8h → 15-20min
 - Propostas enviadas/semana: 2-3 → 12-15
-- Qualidade: Mantida (com revisêo humana)
-- Taxa de conversêo: 40% → 52% (rapidez impressiona)
+- Qualidade: Mantida (com revisão humana)
+- Taxa de conversão: 40% → 52% (rapidez impressiona)
 - Receita mensal: +280%
 
 ---
@@ -1303,7 +1334,7 @@ Esta proposta foi preparada especificamente para {{empresa}} considerando:
 
 ---
 
-## 2. SITUAÇêO ATUAL
+## 2. SITUAÇão ATUAL
 
 Com base no que você compartilhou, entendi que {{empresa}} hoje:
 
@@ -1317,11 +1348,11 @@ Com base no que você compartilhou, entendi que {{empresa}} hoje:
 
 ---
 
-## 3. SOLUÇêO PROPOSTA
+## 3. SOLUÇão PROPOSTA
 
 Para endereçar esses desafios, propomos:
 
-### 3.1 {{Nome Soluçêo 1}}
+### 3.1 {{Nome Solução 1}}
 **O que é:** {{descricao_1_linha}}
 
 **Como funciona:**
@@ -1331,22 +1362,22 @@ Para endereçar esses desafios, propomos:
 
 **Resultado esperado:** {{metrica_resultado_1}}
 
-### 3.2 {{Nome Soluçêo 2}}
+### 3.2 {{Nome Solução 2}}
 [Repetir estrutura]
 
-### 3.3 {{Nome Soluçêo 3}}
+### 3.3 {{Nome Solução 3}}
 [Repetir estrutura]
 
 ---
 
-## 4. CRONOGRAMA DE IMPLEMENTAÇêO
+## 4. CRONOGRAMA DE IMPLEMENTAÇão
 
 **FASE 1 - Setup (Semana 1-2)**
 - ✓ {{atividade_1}}
 - ✓ {{atividade_2}}
 - ✓ {{atividade_3}}
 
-**FASE 2 - Implementaçêo (Semana 3-4)**
+**FASE 2 - Implementação (Semana 3-4)**
 - ✓ {{atividade_1}}
 - ✓ {{atividade_2}}
 
@@ -1412,14 +1443,14 @@ Baseado em {{fonte_dados}}:
 
 ## 8. PRÓXIMOS PASSOS
 
-**OPÇêO 1 - Começar agora (Recomendado)**
+**OPÇão 1 - Começar agora (Recomendado)**
 → [ASSINAR DIGITALMENTE] ← Clique aqui
 → Kickoff agendado para: {{data_kickoff_sugerida}}
 
-**OPÇêO 2 - Ainda tem dúvidas?**
+**OPÇão 2 - Ainda tem dúvidas?**
 → [AGENDAR CALL] ← Esclareço tudo em 15min
 
-**OPÇêO 3 - Quer versêo executiva?**
+**OPÇão 3 - Quer versão executiva?**
 → [SOLICITAR] ← Envio resumo de 1 página
 
 ---
@@ -1475,7 +1506,7 @@ Obrigado pela confiança, {{nome_lead}}!
 - [ ] Criar sequência de follow-up (4 mensagens)
 
 **DIA 5:**
-- [ ] Configurar automaçêo pós-assinatura (boas-vindas, NF, etc)
+- [ ] Configurar automação pós-assinatura (boas-vindas, NF, etc)
 - [ ] Documentar processo para equipe
 
 **DIA 6-7:**
@@ -1492,11 +1523,11 @@ Você já sabe:
 - Automatizar WhatsApp e redes sociais (Módulo 7)
 - Gerar e fechar propostas instantaneamente (Módulo 8)
 
-No **Módulo 9**, vamos mergulhar no **Framework ACA** (Acknowledge, Compliment, Ask) - a metodologia de comunicaçêo que transforma conversas em conversões.
+No **Módulo 9**, vamos mergulhar no **Framework ACA** (Acknowledge, Compliment, Ask) - a metodologia de comunicação que transforma conversas em conversões.
 
 Você vai aprender a estrutura exata de mensagens que fazem leads responderem, engajarem e comprarem.
 
-Prepare-se para elevar suas habilidades de comunicaçêo a um nível que 99% dos empreendedores nunca chegam.
+Prepare-se para elevar suas habilidades de comunicação a um nível que 99% dos empreendedores nunca chegam.
 
 Nos vemos lá! 🚀
 
@@ -1504,7 +1535,7 @@ Nos vemos lá! 🚀
 
 **RESUMO MÓDULO 8:**
 
-✅ Template de proposta de alta conversêo (7 seções essenciais)
+✅ Template de proposta de alta conversão (7 seções essenciais)
 ✅ Auto-preenchimento com CRM (3 opções de ferramentas)
 ✅ IA para gerar seções personalizadas automaticamente
 ✅ Assinaturas digitais (6 ferramentas comparadas)
@@ -1512,6 +1543,6 @@ Nos vemos lá! 🚀
 ✅ 2 cases reais com ROI de 5.000%+
 ✅ Template pronto para copiar e adaptar
 
-**Palavra-chave:** VELOCIDADE = CONVERSêO
+**Palavra-chave:** VELOCIDADE = CONVERSão
 
 Quanto mais rápido você move o lead do interesse ao contrato assinado, maior a chance de fechar.

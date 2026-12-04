@@ -1,107 +1,138 @@
-<style>
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><style>
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
-</style>
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style>
 # MÓDULO 10: Sistema de Vendas Completo - PROJETO FINAL
 
 ## A Jornada Até Aqui: De Caos a Sistema
 
-Parabéns por chegar ao módulo final! Vamos recapitular rapidamente sua evoluçêo:
+Parabéns por chegar ao módulo final! Vamos recapitular rapidamente sua evolução:
 
-**MÓDULO 6** - Aprendeu a personalizar mensagens em escala usando templates inteligentes e segmentaçêo automática.
+**MÓDULO 6** - Aprendeu a personalizar mensagens em escala usando templates inteligentes e segmentação automática.
 
-**MÓDULO 7** - Dominou automaçêo de WhatsApp, LinkedIn e Instagram, criando presença multi-canal coordenada.
+**MÓDULO 7** - Dominou automação de WhatsApp, LinkedIn e Instagram, criando presença multi-canal coordenada.
 
 **MÓDULO 8** - Implementou propostas e contratos instantâneos, reduzindo ciclo de vendas de dias para minutos.
 
-**MÓDULO 9** - Masterizou o Framework ACA (Acknowledge, Compliment, Ask) para comunicaçêo que converte.
+**MÓDULO 9** - Masterizou o Framework ACA (Acknowledge, Compliment, Ask) para comunicação que converte.
 
 Agora chegou a hora da verdade: **integrar tudo em um sistema funcionando 24/7**.
 
-Este nêo é um módulo teórico. É um **PROJETO DE IMPLEMENTAÇêO**. No final, você terá uma máquina de vendas rodando, testada e validada.
+Este não é um módulo teórico. É um **PROJETO DE IMPLEMENTAÇão**. No final, você terá uma máquina de vendas rodando, testada e validada.
 
 ---
 
 ## PROJETO: Máquina de Vendas 24/7 - Arquitetura Completa
 
-### Visêo Geral do Sistema
+### Visão Geral do Sistema
 
 Seu sistema terá 5 componentes principais integrados:
 
 ```
 1. CAPTURA DE LEADS (Multi-Canal)
-   ↓
+↓
 2. CRM CENTRALIZADO (Único ponto de verdade)
-   ↓
-3. AUTOMAÇêO DE COMUNICAÇêO (Follow-up inteligente)
-   ↓
-4. GERAÇêO DE PROPOSTAS (Instantânea)
-   ↓
+↓
+3. AUTOMAÇão DE COMUNICAÇão (Follow-up inteligente)
+↓
+4. GERAÇão DE PROPOSTAS (Instantânea)
+↓
 5. DASHBOARD DE MÉTRICAS (Visibilidade total)
 ```
 
-**Objetivo:** Lead entra → qualificado → nutrido → convertido → onboarding **SEM INTERVENÇêO MANUAL** até momento crítico de venda.
+**Objetivo:** Lead entra → qualificado → nutrido → convertido → onboarding **SEM INTERVENÇão MANUAL** até momento crítico de venda.
 
 ### Stack de Ferramentas (3 Opções de Orçamento)
 
-**OPÇêO 1: INICIANTE (Quase gratuito - até R$ 300/mês)**
+**OPÇão 1: INICIANTE (Quase gratuito - até R$ 300/mês)**
 - **CRM:** HubSpot Free ou Agendor Free
 - **E-mail:** Mailchimp Free (até 500 contatos)
 - **WhatsApp:** Twilio (pay-as-you-go) + Typebot (open source)
-- **Automaçêo:** Zapier Free (100 tasks/mês)
+- **Automação:** Zapier Free (100 tasks/mês)
 - **Propostas:** Google Docs + HelloSign Free
 - **Forms:** Google Forms ou Typeform Free
 - **Total:** R$ 0-150/mês
 
-**OPÇêO 2: INTERMEDIÁRIO (Profissional - R$ 500-1.200/mês)**
+**OPÇão 2: INTERMEDIÁRIO (Profissional - R$ 500-1.200/mês)**
 - **CRM:** Pipedrive (R$ 70/mês) ou HubSpot Starter (R$ 200/mês)
 - **E-mail:** ActiveCampaign (R$ 150/mês)
 - **WhatsApp:** Zenvia (R$ 300/mês) ou Botmaker (R$ 250/mês)
-- **Automaçêo:** Make.com (R$ 45/mês)
+- **Automação:** Make.com (R$ 45/mês)
 - **Propostas:** PandaDoc (R$ 100/mês)
 - **Forms:** Typeform (R$ 50/mês)
 - **Total:** R$ 600-900/mês
 
-**OPÇêO 3: AVANÇADO (Enterprise - R$ 2.000-4.000/mês)**
+**OPÇão 3: AVANÇADO (Enterprise - R$ 2.000-4.000/mês)**
 - **CRM:** HubSpot Professional (R$ 1.800/mês)
 - **E-mail:** Incluído no HubSpot
 - **WhatsApp:** API oficial via Twilio (R$ 300-600/mês)
-- **Automaçêo:** Incluído no HubSpot
+- **Automação:** Incluído no HubSpot
 - **Propostas:** PandaDoc (R$ 200/mês)
 - **BI:** Google Data Studio (grátis) ou Metabase
 - **Total:** R$ 2.300-3.000/mês
 
-**Para este projeto, vamos construir com OPÇêO 2 (melhor custo-benefício), mas você pode adaptar.**
+**Para este projeto, vamos construir com OPÇão 2 (melhor custo-benefício), mas você pode adaptar.**
 
 ---
 
 ## FASE 1: SETUP DO CRM (SEMANA 1)
 
-O CRM é o coraçêo do sistema. Tudo passa por ele.
+O CRM é o coração do sistema. Tudo passa por ele.
 
 ### Passo 1.1: Escolher e Configurar CRM
 
@@ -110,105 +141,105 @@ O CRM é o coraçêo do sistema. Tudo passa por ele.
 **Dia 1 - Setup Inicial:**
 
 1. **Criar conta Pipedrive**
-   - Acesse pipedrive.com
-   - Trial de 14 dias grátis
-   - Escolha regiêo: Brasil
+- Acesse pipedrive.com
+- Trial de 14 dias grátis
+- Escolha região: Brasil
 
 2. **Configurar pipeline de vendas**
 
-   **Stages sugeridos:**
-   ```
-   1. Lead Novo (recém capturado)
-   2. Qualificado (respondeu, tem fit)
-   3. Reuniêo Agendada
-   4. Proposta Enviada
-   5. Negociaçêo
-   6. Fechado-Ganho ✅
-   7. Fechado-Perdido ❌
-   ```
+**Stages sugeridos:**
+```
+1. Lead Novo (recém capturado)
+2. Qualificado (respondeu, tem fit)
+3. Reunião Agendada
+4. Proposta Enviada
+5. Negociação
+6. Fechado-Ganho ✅
+7. Fechado-Perdido ❌
+```
 
 3. **Criar campos customizados**
 
-   **Pessoa (Lead):**
-   - Telefone (WhatsApp)
-   - LinkedIn URL
-   - Fonte do Lead (dropdown: LinkedIn, Google, Instagram, Indicaçêo, Evento)
-   - Problema Principal (texto longo)
-   - Orçamento Disponível (número)
-   - Tamanho da Empresa (dropdown: 1-10, 11-50, 51-200, 200+)
-   - Score de Interesse (número 0-100, calculado automaticamente)
+**Pessoa (Lead):**
+- Telefone (WhatsApp)
+- LinkedIn URL
+- Fonte do Lead (dropdown: LinkedIn, Google, Instagram, Indicação, Evento)
+- Problema Principal (texto longo)
+- Orçamento Disponível (número)
+- Tamanho da Empresa (dropdown: 1-10, 11-50, 51-200, 200+)
+- Score de Interesse (número 0-100, calculado automaticamente)
 
-   **Organizaçêo (Empresa):**
-   - Setor (dropdown: personalizar com seus setores)
-   - Faturamento Anual (número)
-   - Website
-   - Número de Funcionários
+**Organização (Empresa):**
+- Setor (dropdown: personalizar com seus setores)
+- Faturamento Anual (número)
+- Website
+- Número de Funcionários
 
 4. **Configurar produtos/serviços**
-   - Liste seus produtos com preços
-   - Isso permite calcular valor do deal automaticamente
+- Liste seus produtos com preços
+- Isso permite calcular valor do deal automaticamente
 
 ### Passo 1.2: Importar Base Existente
 
 Se você já tem leads em planilha, WhatsApp, e-mail:
 
 1. **Exportar todos para CSV**
-   - Mínimo: Nome, E-mail, Telefone, Empresa
-   - Ideal: + Fonte, Data primeiro contato, Status
+- Mínimo: Nome, E-mail, Telefone, Empresa
+- Ideal: + Fonte, Data primeiro contato, Status
 
 2. **Limpar dados**
-   - Remover duplicados
-   - Padronizar telefones (formato +55 11 99999-9999)
-   - Validar e-mails (use [verifier.email](http://verifier.email))
+- Remover duplicados
+- Padronizar telefones (formato +55 11 99999-9999)
+- Validar e-mails (use [verifier.email](http://verifier.email))
 
 3. **Importar no Pipedrive**
-   - Organizações primeiro (empresas únicas)
-   - Depois pessoas (vinculadas às organizações)
-   - Depois deals (se tiver)
+- Organizações primeiro (empresas únicas)
+- Depois pessoas (vinculadas às organizações)
+- Depois deals (se tiver)
 
 4. **Criar campos faltantes**
-   - Para leads sem "Fonte", marque como "Base Histórica"
-   - Para leads sem "Problema", coloque "A identificar"
+- Para leads sem "Fonte", marque como "Base Histórica"
+- Para leads sem "Problema", coloque "A identificar"
 
 ### Passo 1.3: Configurar Automações Básicas do CRM
 
-**Automaçêo 1: Lead Novo → Criar Deal Automaticamente**
+**Automação 1: Lead Novo → Criar Deal Automaticamente**
 ```
 TRIGGER: Pessoa criada
-CONDIÇêO: Fonte != "Base Histórica"
-AÇêO:
+CONDIÇão: Fonte != "Base Histórica"
+AÇão:
 - Criar deal com título "{{nome_pessoa}} - {{empresa}}"
 - Stage: Lead Novo
 - Valor: R$ 0 (será preenchido depois)
 - Atribuir para: {{vendedor_responsavel}}
 ```
 
-**Automaçêo 2: Deal em "Proposta Enviada" → Tarefa de Follow-up**
+**Automação 2: Deal em "Proposta Enviada" → Tarefa de Follow-up**
 ```
 TRIGGER: Deal movido para "Proposta Enviada"
-AÇêO:
+AÇão:
 - Criar tarefa "Follow-up proposta" para 2 dias depois
-- Enviar notificaçêo para vendedor
+- Enviar notificação para vendedor
 ```
 
-**Automaçêo 3: Deal parado há 7 dias → Alerta**
+**Automação 3: Deal parado há 7 dias → Alerta**
 ```
 TRIGGER: Deal sem atividade por 7 dias
-CONDIÇêO: Stage != "Fechado-Ganho" E Stage != "Fechado-Perdido"
-AÇêO:
+CONDIÇão: Stage != "Fechado-Ganho" E Stage != "Fechado-Perdido"
+AÇão:
 - Notificar vendedor
 - Marcar deal como "Stalled"
 ```
 
-### Passo 1.4: Integraçêo com E-mail
+### Passo 1.4: Integração com E-mail
 
 **Conectar sua caixa de e-mail ao Pipedrive:**
 
 1. Vá em Settings → Email Integration
 2. Conecte Gmail ou Outlook
-3. Configure sincronizaçêo bidirecional:
-   - E-mails enviados para leads sêo registrados no CRM
-   - E-mails recebidos de leads sêo vinculados ao deal
+3. Configure sincronização bidirecional:
+- E-mails enviados para leads são registrados no CRM
+- E-mails recebidos de leads são vinculados ao deal
 
 **Teste:**
 - Envie e-mail para um lead de teste
@@ -230,68 +261,68 @@ Agora vamos criar pontos de entrada para leads chegarem no sistema.
 BEM-VINDO! Vamos entender como podemos ajudar você 😊
 
 1. Qual seu nome?
-   [campo texto]
+[campo texto]
 
 2. E-mail profissional?
-   [campo e-mail]
+[campo e-mail]
 
 3. WhatsApp (com DDD)?
-   [campo telefone]
+[campo telefone]
 
 4. Empresa/Negócio?
-   [campo texto]
+[campo texto]
 
 5. Quantas pessoas trabalham aí?
-   ( ) Só eu
-   ( ) 2-10
-   ( ) 11-50
-   ( ) 50+
+( ) Só eu
+( ) 2-10
+( ) 11-50
+( ) 50+
 
 6. Qual o principal desafio hoje?
-   ( ) Gerar mais leads
-   ( ) Converter melhor
-   ( ) Organizar processo de vendas
-   ( ) Outro: [campo texto]
+( ) Gerar mais leads
+( ) Converter melhor
+( ) Organizar processo de vendas
+( ) Outro: [campo texto]
 
 7. Como conheceu a gente?
-   ( ) LinkedIn
-   ( ) Instagram
-   ( ) Google
-   ( ) Indicaçêo de: [campo texto]
-   ( ) Outro
+( ) LinkedIn
+( ) Instagram
+( ) Google
+( ) Indicação de: [campo texto]
+( ) Outro
 
 8. Tem orçamento separado para investir em melhorias?
-   ( ) Sim, até R$ 5.000
-   ( ) Sim, R$ 5.000 - R$ 15.000
-   ( ) Sim, acima de R$ 15.000
-   ( ) Nêo tenho orçamento definido
+( ) Sim, até R$ 5.000
+( ) Sim, R$ 5.000 - R$ 15.000
+( ) Sim, acima de R$ 15.000
+( ) Não tenho orçamento definido
 
 OBRIGADO! Vamos entrar em contato em até 5 minutos.
 ```
 
-**Integraçêo com Pipedrive via Zapier:**
+**Integração com Pipedrive via Zapier:**
 
 ```
 Zap: Typeform → Pipedrive
 
 TRIGGER: Nova resposta no Typeform
-    ↓
-AÇêO 1: Buscar se pessoa já existe no Pipedrive (por e-mail)
-    SE existe → Atualizar dados
-    SE nêo existe → Criar nova pessoa
-    ↓
-AÇêO 2: Criar organizaçêo (empresa) se nêo existir
-    ↓
-AÇêO 3: Criar deal
-    Título: "{{nome}} - {{empresa}}"
-    Stage: Lead Novo
-    Campos customizados:
-    - Fonte: {{pergunta_7}}
-    - Problema: {{pergunta_6}}
-    - Orçamento: {{pergunta_8}}
-    - Tamanho empresa: {{pergunta_5}}
-    ↓
-AÇêO 4: Adicionar nota ao deal com todas as respostas
+↓
+AÇão 1: Buscar se pessoa já existe no Pipedrive (por e-mail)
+SE existe → Atualizar dados
+SE não existe → Criar nova pessoa
+↓
+AÇão 2: Criar organização (empresa) se não existir
+↓
+AÇão 3: Criar deal
+Título: "{{nome}} - {{empresa}}"
+Stage: Lead Novo
+Campos customizados:
+- Fonte: {{pergunta_7}}
+- Problema: {{pergunta_6}}
+- Orçamento: {{pergunta_8}}
+- Tamanho empresa: {{pergunta_5}}
+↓
+AÇão 4: Adicionar nota ao deal com todas as respostas
 ```
 
 **Teste:**
@@ -304,14 +335,14 @@ AÇêO 4: Adicionar nota ao deal com todas as respostas
 **Setup via Typebot (Open Source):**
 
 1. **Instalar Typebot**
-   - Self-hosted (grátis): typebot.io/docs/self-host
-   - Ou cloud (R$ 150/mês): typebot.io/pricing
+- Self-hosted (grátis): typebot.io/docs/self-host
+- Ou cloud (R$ 150/mês): typebot.io/pricing
 
-2. **Criar fluxo de qualificaçêo**
+2. **Criar fluxo de qualificação**
 
 ```
 [Mensagem recebida no WhatsApp]
-    ↓
+↓
 Bot: Oi! Tudo bem? 👋
 
 Sou o assistente virtual da [Sua Empresa].
@@ -322,30 +353,30 @@ Vi que você mandou mensagem! Como posso ajudar?
 2️⃣ Falar com atendente
 3️⃣ Enviar material gratuito
 
-Responde o número da opçêo!
+Responde o número da opção!
 
 [Se escolher 1]
-    ↓
+↓
 Bot: Legal! Qual seu nome?
 
 [Lead responde]
-    ↓
+↓
 Bot: Prazer, {{nome}}!
 
 E qual o nome da sua empresa/negócio?
 
 [Lead responde]
-    ↓
+↓
 Bot: Entendi! Vocês trabalham com o quê?
 
 [Lead responde]
-    ↓
+↓
 Bot: Perfeito.
 
 Qual o principal desafio aí na {{empresa}} hoje?
 
 [Lead responde]
-    ↓
+↓
 Bot: Anotado!
 
 Deixa eu passar isso para nosso time.
@@ -359,85 +390,85 @@ Enquanto isso, mando um material sobre {{desafio_mencionado}}.
 Valeu! 😊
 ```
 
-3. **Integraçêo Typebot → Pipedrive**
+3. **Integração Typebot → Pipedrive**
 
 Via webhook do Typebot:
 - Ao final do fluxo, Typebot envia dados via webhook
 - Make.com ou Zapier captura
 - Cria pessoa + deal no Pipedrive
 
-### Ponto de Entrada 3: LinkedIn (Manual + Semi-Automaçêo)
+### Ponto de Entrada 3: LinkedIn (Manual + Semi-Automação)
 
 **Setup:**
 
 1. **LinkedIn Sales Navigator** (opcional, $79/mês, mas vale a pena)
-   - Filtros avançados para encontrar ICPs
-   - Salvar listas
-   - Alerts de mudanças
+- Filtros avançados para encontrar ICPs
+- Salvar listas
+- Alerts de mudanças
 
-2. **Conexêo + Primeira Mensagem (Manual)**
+2. **Conexão + Primeira Mensagem (Manual)**
 
-   Template ACA:
-   ```
-   "Oi {{nome}}, vi que você também atua com {{area}}.
+Template ACA:
+```
+"Oi {{nome}}, vi que você também atua com {{area}}.
 
-   Adorei seu post sobre {{topico_recente}} - especialmente o ponto sobre {{detalhe_especifico}}.
+Adorei seu post sobre {{topico_recente}} - especialmente o ponto sobre {{detalhe_especifico}}.
 
-   Vamos conectar?"
-   ```
+Vamos conectar?"
+```
 
-3. **Após aceitar conexêo → Zapier automatiza**
+3. **Após aceitar conexão → Zapier automatiza**
 
-   ```
-   Trigger: Nova conexêo aceita no LinkedIn (via webhook ou Phantombuster)
-       ↓
-   Açêo 1: Criar pessoa no Pipedrive
-       Nome: [do LinkedIn]
-       LinkedIn URL: [perfil]
-       Cargo: [do LinkedIn]
-       Empresa: [do LinkedIn]
-       Fonte: LinkedIn
-       ↓
-   Açêo 2: Criar deal
-       Stage: Lead Novo
-       ↓
-   Açêo 3: Criar tarefa "Enviar mensagem de follow-up" para amanhê
-   ```
+```
+Trigger: Nova conexão aceita no LinkedIn (via webhook ou Phantombuster)
+↓
+Ação 1: Criar pessoa no Pipedrive
+Nome: [do LinkedIn]
+LinkedIn URL: [perfil]
+Cargo: [do LinkedIn]
+Empresa: [do LinkedIn]
+Fonte: LinkedIn
+↓
+Ação 2: Criar deal
+Stage: Lead Novo
+↓
+Ação 3: Criar tarefa "Enviar mensagem de follow-up" para amanhê
+```
 
 4. **Vendedor envia follow-up manual (usando template ACA)**
 
 ### Ponto de Entrada 4: Instagram (Lead Ads ou Link na Bio)
 
-**Opçêo A: Instagram Lead Ads**
+**Opção A: Instagram Lead Ads**
 - Cria anúncio no Instagram/Facebook
-- Formulário dentro do Instagram (usuário nêo sai do app)
-- Integraçêo direta com Pipedrive via Zapier
+- Formulário dentro do Instagram (usuário não sai do app)
+- Integração direta com Pipedrive via Zapier
 
-**Opçêo B: Link na Bio → Landing Page → Formulário**
+**Opção B: Link na Bio → Landing Page → Formulário**
 - Bio: "Quer automatizar vendas? Link abaixo 👇"
 - Link: seu formulário Typeform
 - Segue fluxo normal de formulário → Pipedrive
 
 ---
 
-## FASE 3: AUTOMAÇêO DE FOLLOW-UP (SEMANA 2)
+## FASE 3: AUTOMAÇão DE FOLLOW-UP (SEMANA 2)
 
 Leads captados. Agora precisam ser nutridos automaticamente.
 
-### Sequência de Follow-up Padrêo (Modelo Base)
+### Sequência de Follow-up Padrão (Modelo Base)
 
-**Para lead que preencheu formulário mas nêo respondeu:**
+**Para lead que preencheu formulário mas não respondeu:**
 
 **Momento 0 (Imediato após preencher):**
 ```
 CANAL: E-mail + WhatsApp
 
 E-mail:
-Assunto: {{nome}}, recebemos sua solicitaçêo!
+Assunto: {{nome}}, recebemos sua solicitação!
 
 Oi {{nome}},
 
-Acabamos de receber sua solicitaçêo sobre {{problema_principal}}.
+Acabamos de receber sua solicitação sobre {{problema_principal}}.
 
 Nossa equipe vai analisar e entrar em contato em até 30 minutos (horário comercial).
 
@@ -458,7 +489,7 @@ Vou analisar aqui e te retorno em breve!
 Se tiver urgência, pode chamar aqui mesmo 😊
 ```
 
-**Dia 1 (se nêo respondeu):**
+**Dia 1 (se não respondeu):**
 ```
 CANAL: WhatsApp
 
@@ -471,7 +502,7 @@ Posso mandar?
 É 1 página, leitura de 3min.
 ```
 
-**Dia 3 (se ainda nêo respondeu):**
+**Dia 3 (se ainda não respondeu):**
 ```
 CANAL: E-mail (mais formal)
 
@@ -504,12 +535,12 @@ Sei que inbox vive lotado e minha mensagem pode ter se perdido.
 
 Se ainda faz sentido conversar sobre {{problema}}, me avisa!
 
-Se nêo for prioridade agora, sem problema - te coloco em lista de conteúdo mensal (1x/mês, sempre útil, zero pressêo de venda).
+Se não for prioridade agora, sem problema - te coloco em lista de conteúdo mensal (1x/mês, sempre útil, zero pressão de venda).
 
 Topa?
 
 [ ] Sim, quero conteúdo mensal
-[ ] Nêo, pode remover
+[ ] Não, pode remover
 ```
 
 **Dia 14+ (se escolheu conteúdo mensal):**
@@ -523,48 +554,48 @@ Entra em lista de newsletter mensal com:
 Objetivo: manter relacionamento até timing ser certo.
 ```
 
-### Automaçêo da Sequência no Make.com
+### Automação da Sequência no Make.com
 
 **Cenário completo:**
 
 ```
 MODULE 1: TRIGGER
 Trigger: Novo deal criado no Pipedrive com stage "Lead Novo"
-    ↓
+↓
 
 MODULE 2: ENVIO IMEDIATO (E-mail)
 Tool: Gmail / ActiveCampaign
 Template: Boas-vindas (visto acima)
 Variáveis: {{nome}}, {{problema_principal}}, {{tema_relevante}}
-    ↓
+↓
 
 MODULE 3: ESPERA 5 MINUTOS
 Delay: 5 minutes
-    ↓
+↓
 
 MODULE 4: ENVIO WHATSAPP
 Tool: Twilio / Zenvia
-Template: Confirmaçêo WhatsApp
-    ↓
+Template: Confirmação WhatsApp
+↓
 
 MODULE 5: ESPERA 24 HORAS
 Delay: 24 hours
-    ↓
+↓
 
 MODULE 6: VERIFICA STATUS DO DEAL
 Action: Get deal from Pipedrive
-Condition: Se deal ainda está em "Lead Novo" (nêo moveu para "Qualificado")
-    ↓ SIM (nêo respondeu)
+Condition: Se deal ainda está em "Lead Novo" (não moveu para "Qualificado")
+↓ SIM (não respondeu)
 
 MODULE 7: ENVIO DIA 1
 WhatsApp: Follow-up com material
-    ↓
+↓
 
 [Repetir estrutura para Dia 3, 7, 14...]
 
 MODULE FINAL: ATUALIZA CRM
 Adiciona nota: "Sequência de follow-up concluída em [data]"
-Tag: "Nutrido-Nêo-Convertido" ou "Nutrido-Em-Newsletter"
+Tag: "Nutrido-Não-Convertido" ou "Nutrido-Em-Newsletter"
 ```
 
 **Como configurar no Make.com:**
@@ -582,23 +613,23 @@ Tag: "Nutrido-Nêo-Convertido" ou "Nutrido-Em-Newsletter"
 **Lead do LinkedIn (mais profissional):**
 - Tom formal
 - Foco em conteúdo estratégico
-- Menciona conexêo/contexto LinkedIn
+- Menciona conexão/contexto LinkedIn
 
 **Lead do Instagram (mais casual):**
 - Tom descontraído
 - Usa emojis
 - Visual (envia imagens, vídeos curtos)
 
-**Lead de indicaçêo (mais quente):**
+**Lead de indicação (mais quente):**
 - Menciona quem indicou logo de cara
 - Aproveita confiança transferida
-- Menos "educaçêo", mais "vamos resolver"
+- Menos "educação", mais "vamos resolver"
 
 ---
 
-## FASE 4: GERAÇêO AUTOMÁTICA DE PROPOSTAS (SEMANA 3)
+## FASE 4: GERAÇão AUTOMÁTICA DE PROPOSTAS (SEMANA 3)
 
-Quando lead está qualificado e teve reuniêo, hora da proposta instantânea.
+Quando lead está qualificado e teve reunião, hora da proposta instantânea.
 
 ### Setup PandaDoc + Pipedrive
 
@@ -607,95 +638,95 @@ Quando lead está qualificado e teve reuniêo, hora da proposta instantânea.
 1. **Acesse PandaDoc → Templates → Create New**
 
 2. **Use estrutura do Módulo 8:**
-   ```
-   1. Introduçêo Personalizada
-   2. Resumo do Problema (do lead)
-   3. Soluçêo Proposta
-   4. Cronograma
-   5. Investimento & ROI
-   6. Próximos Passos
-   7. Assinatura Digital
-   ```
+```
+1. Introdução Personalizada
+2. Resumo do Problema (do lead)
+3. Solução Proposta
+4. Cronograma
+5. Investimento & ROI
+6. Próximos Passos
+7. Assinatura Digital
+```
 
 3. **Adicione variáveis Pipedrive:**
-   ```
-   {{contact.name}} → Nome do lead
-   {{organization.name}} → Nome da empresa
-   {{deal.title}} → Título do deal
-   {{deal.value}} → Valor do deal
-   {{deal.custom_field_problema}} → Problema mencionado
-   {{deal.custom_field_orcamento}} → Orçamento disponível
-   ```
+```
+{{contact.name}} → Nome do lead
+{{organization.name}} → Nome da empresa
+{{deal.title}} → Título do deal
+{{deal.value}} → Valor do deal
+{{deal.custom_field_problema}} → Problema mencionado
+{{deal.custom_field_orcamento}} → Orçamento disponível
+```
 
 4. **Configure Pricing Table**
-   - Produtos vêm do Pipedrive
-   - Cálculo automático de total
-   - Cliente pode ajustar quantidade (se permitir)
+- Produtos vêm do Pipedrive
+- Cálculo automático de total
+- Cliente pode ajustar quantidade (se permitir)
 
 5. **Adicione campos de assinatura**
-   - Assinatura do cliente
-   - Data (automática)
-   - Nome completo (tipado)
+- Assinatura do cliente
+- Data (automática)
+- Nome completo (tipado)
 
-**Passo 4.2: Integraçêo Pipedrive → PandaDoc**
+**Passo 4.2: Integração Pipedrive → PandaDoc**
 
 **Nativo (se Pipedrive Pro):**
 - Instala app PandaDoc no Pipedrive
-- Botêo "Criar Proposta" aparece em cada deal
+- Botão "Criar Proposta" aparece em cada deal
 - Clica → Escolhe template → Preenche automaticamente → Envia
 
 **Via Zapier/Make (se Pipedrive básico):**
 ```
 Trigger: Deal movido para stage "Proposta"
-    ↓
-Açêo 1: Criar documento PandaDoc do template
-    Preencher com dados do Pipedrive:
-    - Nome, empresa, problema, valor, etc.
-    ↓
-Açêo 2: Enviar documento para e-mail do lead
-    Subject: "Proposta Personalizada - {{empresa}}"
-    Mensagem: [template de e-mail]
-    ↓
-Açêo 3: Adicionar nota no Pipedrive
-    "Proposta enviada via PandaDoc em [data hora]"
-    ↓
-Açêo 4: Criar tarefa de follow-up para 48h depois
+↓
+Ação 1: Criar documento PandaDoc do template
+Preencher com dados do Pipedrive:
+- Nome, empresa, problema, valor, etc.
+↓
+Ação 2: Enviar documento para e-mail do lead
+Subject: "Proposta Personalizada - {{empresa}}"
+Mensagem: [template de e-mail]
+↓
+Ação 3: Adicionar nota no Pipedrive
+"Proposta enviada via PandaDoc em [data hora]"
+↓
+Ação 4: Criar tarefa de follow-up para 48h depois
 ```
 
-**Passo 4.3: Automaçêo Pós-Assinatura**
+**Passo 4.3: Automação Pós-Assinatura**
 
 ```
 Trigger: Documento assinado no PandaDoc
-    ↓
-Açêo 1: Mover deal para "Fechado-Ganho" no Pipedrive
-    ↓
-Açêo 2: Enviar e-mail de boas-vindas
-    Template: Onboarding
-    Anexos: Próximos passos, cronograma, acesso
-    ↓
-Açêo 3: Criar projeto no Asana/ClickUp
-    Título: "Implementaçêo - {{empresa}}"
-    Atribuir: time de CS
-    ↓
-Açêo 4: Enviar NF/Boleto
-    Via sistema de faturamento
-    ↓
-Açêo 5: Notificar time
-    Slack: "🎉 {{vendedor}} fechou {{empresa}} - R$ {{valor}}"
-    ↓
-Açêo 6: Adicionar cliente em lista de onboarding
-    Remove de listas de prospecçêo
+↓
+Ação 1: Mover deal para "Fechado-Ganho" no Pipedrive
+↓
+Ação 2: Enviar e-mail de boas-vindas
+Template: Onboarding
+Anexos: Próximos passos, cronograma, acesso
+↓
+Ação 3: Criar projeto no Asana/ClickUp
+Título: "Implementação - {{empresa}}"
+Atribuir: time de CS
+↓
+Ação 4: Enviar NF/Boleto
+Via sistema de faturamento
+↓
+Ação 5: Notificar time
+Slack: "🎉 {{vendedor}} fechou {{empresa}} - R$ {{valor}}"
+↓
+Ação 6: Adicionar cliente em lista de onboarding
+Remove de listas de prospecção
 ```
 
 ### Exemplo de Proposta Gerada Automaticamente
 
-**Antes da automaçêo:**
+**Antes da automação:**
 - Vendedor levava 2-4 horas montando proposta
-- Erros de digitaçêo em valores
+- Erros de digitação em valores
 - Esquecia de personalizar seções
 - Cliente esperava 1-3 dias
 
-**Depois da automaçêo:**
+**Depois da automação:**
 - 2 cliques: (1) Move deal para "Proposta", (2) Revisa e envia
 - Tempo: 3-5 minutos
 - Zero erros (dados vêm do CRM)
@@ -705,14 +736,14 @@ Açêo 6: Adicionar cliente em lista de onboarding
 **Fluxo real:**
 
 ```
-15h00 - Reuniêo de vendas termina
+15h00 - Reunião de vendas termina
 15h02 - Vendedor atualiza campos no Pipedrive:
-        - Problema: "Perdem 40% dos leads por follow-up lento"
-        - Soluçêo proposta: "Automaçêo completa"
-        - Valor: R$ 12.000 setup + R$ 890/mês
-        - Prazo: 30 dias
+- Problema: "Perdem 40% dos leads por follow-up lento"
+- Solução proposta: "Automação completa"
+- Valor: R$ 12.000 setup + R$ 890/mês
+- Prazo: 30 dias
 15h03 - Vendedor move deal para stage "Proposta"
-15h03 - Automaçêo dispara
+15h03 - Automação dispara
 15h04 - PandaDoc gera proposta preenchida
 15h05 - Cliente recebe e-mail com proposta
 15h20 - Cliente abre (PandaDoc notifica vendedor)
@@ -722,29 +753,29 @@ Açêo 6: Adicionar cliente em lista de onboarding
 15h37 - Projeto criado no Asana
 15h37 - Time notificado no Slack
 
-TOTAL: 37 minutos da reuniêo até fechamento confirmado.
+TOTAL: 37 minutos da reunião até fechamento confirmado.
 ```
 
 ---
 
 ## FASE 5: DASHBOARD DE MÉTRICAS (SEMANA 3-4)
 
-Você nêo gerencia o que nêo mede. Vamos criar visibilidade total.
+Você não gerencia o que não mede. Vamos criar visibilidade total.
 
 ### KPIs Essenciais para Acompanhar
 
-**TOPO DE FUNIL (Atraçêo):**
+**TOPO DE FUNIL (Atração):**
 - Leads novos por dia/semana/mês
 - Leads por fonte (LinkedIn, Instagram, Formulário, etc)
 - Custo por lead (se tem anúncios)
-- Taxa de qualificaçêo (% que passa para próximo stage)
+- Taxa de qualificação (% que passa para próximo stage)
 
-**MEIO DE FUNIL (Conversêo):**
+**MEIO DE FUNIL (Conversão):**
 - Reuniões agendadas
 - Taxa de show-up (% que comparece)
 - Propostas enviadas
 - Tempo médio: Lead → Proposta
-- Taxa de conversêo: Proposta → Fechamento
+- Taxa de conversão: Proposta → Fechamento
 
 **FUNDO DE FUNIL (Fechamento):**
 - Deals fechados (quantidade)
@@ -755,7 +786,7 @@ Você nêo gerencia o que nêo mede. Vamos criar visibilidade total.
 
 **PÓS-VENDA:**
 - Churn rate (% que cancela)
-- NPS (satisfaçêo)
+- NPS (satisfação)
 - Upsell/Cross-sell
 - LTV (lifetime value)
 
@@ -766,9 +797,9 @@ Você nêo gerencia o que nêo mede. Vamos criar visibilidade total.
 1. **Acesse datastudio.google.com**
 2. **Criar novo relatório**
 3. **Adicionar fontes:**
-   - Pipedrive (via conector nativo ou Supermetrics)
-   - Google Sheets (para dados complementares)
-   - Google Analytics (se tem site)
+- Pipedrive (via conector nativo ou Supermetrics)
+- Google Sheets (para dados complementares)
+- Google Analytics (se tem site)
 
 **Passo 5.2: Criar Visualizações**
 
@@ -788,7 +819,7 @@ Você nêo gerencia o que nêo mede. Vamos criar visibilidade total.
 └─────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────┐
-│  FUNIL DE CONVERSêO                     │
+│  FUNIL DE CONVERSão                     │
 │                                          │
 │  342 Leads ────────────────┐            │
 │                             ↓            │
@@ -810,20 +841,20 @@ Você nêo gerencia o que nêo mede. Vamos criar visibilidade total.
 │  LinkedIn:     142 (42%)  ████████████  │
 │  Formulário:    98 (29%)  ████████      │
 │  Instagram:     67 (20%)  ██████        │
-│  Indicaçêo:     35 (10%)  ███           │
+│  Indicação:     35 (10%)  ███           │
 └─────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────┐
-│  TAXA DE CONVERSêO POR FONTE            │
+│  TAXA DE CONVERSão POR FONTE            │
 │                                          │
-│  Indicaçêo:     28% ████████████████    │
+│  Indicação:     28% ████████████████    │
 │  LinkedIn:       8% ████                │
 │  Formulário:     4% ██                  │
 │  Instagram:      2% █                   │
 └─────────────────────────────────────────┘
 
 INSIGHT: Indicações convertem 14x mais que Instagram.
-AÇêO: Criar programa de indicaçêo.
+AÇão: Criar programa de indicação.
 ```
 
 **Página 3 - Performance Individual (se tem equipe):**
@@ -833,15 +864,15 @@ AÇêO: Criar programa de indicaçêo.
 │                                                          │
 │  Nome         │Leads│Reuniões│Propostas│Fechados│Receita│
 │  ────────────│─────│────────│─────────│────────│───────│
-│  Joêo Silva  │ 120 │   45   │   22    │   8    │ 78k  │
+│  João Silva  │ 120 │   45   │   22    │   8    │ 78k  │
 │  Maria Costa │  98 │   38   │   18    │   6    │ 54k  │
 │  Carlos Souza│  87 │   32   │   14    │   4    │ 38k  │
 └─────────────────────────────────────────────────────────┘
 
 MELHOR EM:
-- Conversêo Lead→Reuniêo: Joêo (37%)
-- Conversêo Proposta→Fechamento: Maria (33%)
-- Ticket Médio: Joêo (R$ 9.750)
+- Conversão Lead→Reunião: João (37%)
+- Conversão Proposta→Fechamento: Maria (33%)
+- Ticket Médio: João (R$ 9.750)
 ```
 
 **Passo 5.3: Configurar Alertas Automáticos**
@@ -849,27 +880,27 @@ MELHOR EM:
 **Via Zapier + Slack/E-mail:**
 
 ```
-Alerta 1: Meta diária de leads nêo batida
+Alerta 1: Meta diária de leads não batida
 Trigger: Planilha Google Sheets atualizada diariamente com contagem
-Condiçêo: Se leads_hoje < meta_diaria
-Açêo: Enviar mensagem Slack: "⚠️ Apenas X leads hoje. Meta: Y"
+Condição: Se leads_hoje < meta_diaria
+Ação: Enviar mensagem Slack: "⚠️ Apenas X leads hoje. Meta: Y"
 
 Alerta 2: Deal grande parado
 Trigger: Pipedrive deal valor > R$ 20k sem atividade por 3 dias
-Açêo: Enviar e-mail para gerente: "Deal de {{empresa}} (R$ {{valor}}) está parado"
+Ação: Enviar e-mail para gerente: "Deal de {{empresa}} (R$ {{valor}}) está parado"
 
-Alerta 3: Proposta nêo respondida em 5 dias
+Alerta 3: Proposta não respondida em 5 dias
 Trigger: Deal em "Proposta Enviada" há > 5 dias
-Açêo: Criar tarefa urgente para vendedor fazer follow-up
+Ação: Criar tarefa urgente para vendedor fazer follow-up
 
 Alerta 4: Meta mensal atingida
 Trigger: Soma de deals fechados no mês >= meta
-Açêo: Enviar mensagem Slack: "🎉 META BATIDA! {{valor_total}} em {{qtd}} deals"
+Ação: Enviar mensagem Slack: "🎉 META BATIDA! {{valor_total}} em {{qtd}} deals"
 ```
 
-### Dashboard Mobile (Visualizaçêo no Celular)
+### Dashboard Mobile (Visualização no Celular)
 
-**Configure visualizaçêo mobile no Data Studio:**
+**Configure visualização mobile no Data Studio:**
 - Layout responsivo
 - Métricas principais visíveis sem scroll
 - Gráficos simplificados
@@ -881,7 +912,7 @@ Açêo: Enviar mensagem Slack: "🎉 META BATIDA! {{valor_total}} em {{qtd}} dea
 
 ---
 
-## INTEGRAÇêO COMPLETA: PASSO A PASSO DETALHADO
+## INTEGRAÇão COMPLETA: PASSO A PASSO DETALHADO
 
 Agora vamos juntar TUDO. Este é o momento de conectar todos os pontos.
 
@@ -890,152 +921,152 @@ Agora vamos juntar TUDO. Este é o momento de conectar todos os pontos.
 **HORA 0 - Lead entra pelo formulário:**
 
 ```
-10h00: Joêo preenche formulário no site
-    ↓
+10h00: João preenche formulário no site
+↓
 10h00:05: Typeform envia dados para Zapier
-    ↓
-10h00:10: Zapier cria Joêo no Pipedrive
-    - Pessoa: Joêo Silva
-    - Organizaçêo: TechCommerce
-    - Deal: "Joêo Silva - TechCommerce"
-    - Stage: Lead Novo
-    - Fonte: Formulário Site
-    - Problema: Gerar mais leads
-    - Orçamento: R$ 5k-15k
-    - Score: 65/100 (calculado por fit)
-    ↓
-10h00:15: Automaçêo Pipedrive cria tarefa para vendedor
-    "Qualificar lead: Joêo Silva"
-    ↓
+↓
+10h00:10: Zapier cria João no Pipedrive
+- Pessoa: João Silva
+- Organização: TechCommerce
+- Deal: "João Silva - TechCommerce"
+- Stage: Lead Novo
+- Fonte: Formulário Site
+- Problema: Gerar mais leads
+- Orçamento: R$ 5k-15k
+- Score: 65/100 (calculado por fit)
+↓
+10h00:15: Automação Pipedrive cria tarefa para vendedor
+"Qualificar lead: João Silva"
+↓
 10h00:20: ActiveCampaign envia e-mail de boas-vindas
-    "Joêo, recebemos sua solicitaçêo!"
-    ↓
+"João, recebemos sua solicitação!"
+↓
 10h05:00: Typebot envia WhatsApp
-    "Oi Joêo! Aqui é o Carlos da [Empresa]..."
-    ↓
-10h30:00: Joêo responde WhatsApp
-    "Oi Carlos, quero saber mais sobre automaçêo"
-    ↓
+"Oi João! Aqui é o Carlos da [Empresa]..."
+↓
+10h30:00: João responde WhatsApp
+"Oi Carlos, quero saber mais sobre automação"
+↓
 10h30:05: WhatsApp integrado com Pipedrive registra mensagem
-    ↓
-10h31:00: Vendedor Carlos vê notificaçêo
-    ↓
+↓
+10h31:00: Vendedor Carlos vê notificação
+↓
 10h32:00: Carlos responde (manual)
-    Usa template ACA preparado
-    "Joêo, vi que vocês na TechCommerce estêo buscando gerar mais leads..."
-    ↓
-10h45:00: Joêo responde positivamente
-    "Sim! Podemos conversar?"
-    ↓
+Usa template ACA preparado
+"João, vi que vocês na TechCommerce estão buscando gerar mais leads..."
+↓
+10h45:00: João responde positivamente
+"Sim! Podemos conversar?"
+↓
 10h46:00: Carlos envia link Calendly
-    ↓
-10h50:00: Joêo agenda reuniêo para 14h hoje
-    ↓
+↓
+10h50:00: João agenda reunião para 14h hoje
+↓
 10h50:05: Calendly cria evento no Google Calendar de Carlos
-    ↓
+↓
 10h50:10: Zapier atualiza Pipedrive
-    - Move deal para "Reuniêo Agendada"
-    - Adiciona data/hora da reuniêo
-    ↓
-10h50:15: E-mail de confirmaçêo enviado para Joêo
-    Com link Google Meet, agenda, preparaçêo
+- Move deal para "Reunião Agendada"
+- Adiciona data/hora da reunião
+↓
+10h50:15: E-mail de confirmação enviado para João
+Com link Google Meet, agenda, preparação
 ```
 
-**HORA 4 - Reuniêo acontece:**
+**HORA 4 - Reunião acontece:**
 
 ```
-14h00: Reuniêo via Google Meet
-    Carlos apresenta soluçêo
-    Joêo menciona: "Precisamos trabalhar 200 leads/mês, hoje só conseguimos 50"
-    ↓
-14h30: Reuniêo termina, Joêo interessado
-    ↓
-14h31: Durante reuniêo, Carlos anotou no Pipedrive:
-    - Problema detalhado: "Time de 3 vendedores, 200 leads/mês, só 50 trabalhados"
-    - Soluçêo: "Automaçêo de follow-up + CRM"
-    - Valor estimado: R$ 12.000 setup + R$ 890/mês
-    - Prazo: 30 dias
-    - Próximo passo: Proposta hoje mesmo
-    ↓
+14h00: Reunião via Google Meet
+Carlos apresenta solução
+João menciona: "Precisamos trabalhar 200 leads/mês, hoje só conseguimos 50"
+↓
+14h30: Reunião termina, João interessado
+↓
+14h31: Durante reunião, Carlos anotou no Pipedrive:
+- Problema detalhado: "Time de 3 vendedores, 200 leads/mês, só 50 trabalhados"
+- Solução: "Automação de follow-up + CRM"
+- Valor estimado: R$ 12.000 setup + R$ 890/mês
+- Prazo: 30 dias
+- Próximo passo: Proposta hoje mesmo
+↓
 14h32: Carlos move deal para "Proposta"
-    ↓
-14h33: Automaçêo dispara:
-    - PandaDoc gera proposta preenchendo:
-      → Nome: Joêo Silva
-      → Empresa: TechCommerce
-      → Problema: "Time de 3 vendedores nêo consegue trabalhar 200 leads/mês"
-      → Soluçêo: "Automaçêo completa de follow-up multi-canal"
-      → Investimento: R$ 12.000 + R$ 890/mês
-      → ROI estimado: "Com automaçêo, conseguirêo trabalhar 200 leads mantendo time de 3. Isso significa 150 leads a mais/mês. Se converterem apenas 10%, sêo 15 vendas extras. A R$ 4.500 ticket médio = R$ 67.500/mês. ROI em 6 dias."
-      → Cronograma: 30 dias (breakdown semanal)
-    ↓
-14h35: E-mail enviado para Joêo
-    Assunto: "Joêo - Proposta Personalizada TechCommerce"
-    Corpo: [Template ACA]
-    Anexo: Link PandaDoc para revisar e assinar
-    ↓
-14h42: Joêo abre e-mail (PandaDoc notifica Carlos via Slack)
-    ↓
-14h50: Joêo passa 8 minutos lendo proposta
-    (PandaDoc mostra: leu seçêo de problema 2min, investimento 3min, ROI 2min)
-    ↓
-15h05: Joêo nêo assinou ainda
-    ↓
+↓
+14h33: Automação dispara:
+- PandaDoc gera proposta preenchendo:
+→ Nome: João Silva
+→ Empresa: TechCommerce
+→ Problema: "Time de 3 vendedores não consegue trabalhar 200 leads/mês"
+→ Solução: "Automação completa de follow-up multi-canal"
+→ Investimento: R$ 12.000 + R$ 890/mês
+→ ROI estimado: "Com automação, conseguirão trabalhar 200 leads mantendo time de 3. Isso significa 150 leads a mais/mês. Se converterem apenas 10%, são 15 vendas extras. A R$ 4.500 ticket médio = R$ 67.500/mês. ROI em 6 dias."
+→ Cronograma: 30 dias (breakdown semanal)
+↓
+14h35: E-mail enviado para João
+Assunto: "João - Proposta Personalizada TechCommerce"
+Corpo: [Template ACA]
+Anexo: Link PandaDoc para revisar e assinar
+↓
+14h42: João abre e-mail (PandaDoc notifica Carlos via Slack)
+↓
+14h50: João passa 8 minutos lendo proposta
+(PandaDoc mostra: leu seção de problema 2min, investimento 3min, ROI 2min)
+↓
+15h05: João não assinou ainda
+↓
 15h06: Carlos envia WhatsApp (manual)
-    "Joêo, conseguiu dar uma olhada na proposta? Ficou alguma dúvida?"
-    ↓
-15h08: Joêo responde
-    "Carlos, faz sentido! Só preciso alinhar com sócio. Posso dar retorno até amanhê?"
-    ↓
+"João, conseguiu dar uma olhada na proposta? Ficou alguma dúvida?"
+↓
+15h08: João responde
+"Carlos, faz sentido! Só preciso alinhar com sócio. Posso dar retorno até amanhê?"
+↓
 15h09: Carlos
-    "Claro! Se quiser, posso fazer call rápida com vocês dois amanhê para esclarecer dúvidas. Que horário funciona?"
-    ↓
-15h12: Joêo
-    "Amanhê 10h?"
-    ↓
+"Claro! Se quiser, posso fazer call rápida com vocês dois amanhê para esclarecer dúvidas. Que horário funciona?"
+↓
+15h12: João
+"Amanhê 10h?"
+↓
 15h13: Carlos agenda no Calendly
-    Convida Joêo + sócio
-    ↓
+Convida João + sócio
+↓
 15h13:10: Zapier adiciona nota no Pipedrive
-    "Reuniêo agendada com Joêo + sócio para alinhamento final"
+"Reunião agendada com João + sócio para alinhamento final"
 ```
 
 **DIA SEGUINTE - Fechamento:**
 
 ```
-10h00: Call com Joêo + sócio
-    Esclarecimentos finais sobre implementaçêo
-    ↓
+10h00: Call com João + sócio
+Esclarecimentos finais sobre implementação
+↓
 10h20: Sócio: "Vamos fechar! Como é o processo?"
-    ↓
+↓
 10h21: Carlos: "Vocês recebem o link da proposta por e-mail. É só assinar digitalmente. Leva 30 segundos."
-    ↓
-10h25: Joêo assina pelo celular
-    ↓
-10h25:10: Webhook PandaDoc → Automaçêo dispara:
+↓
+10h25: João assina pelo celular
+↓
+10h25:10: Webhook PandaDoc → Automação dispara:
 
-    ✅ Pipedrive: Deal movido para "Fechado-Ganho"
-    ✅ E-mail boas-vindas enviado para Joêo:
-       - Acesso ao sistema (login/senha)
-       - Cronograma detalhado
-       - Documentos importantes
-       - Contato do gerente de projeto
-    ✅ WhatsApp enviado:
-       "Joêo, parabéns! 🎉 Você já tem acesso ao sistema. Link e senha foram enviados por e-mail. Qualquer dúvida, estou aqui!"
-    ✅ NF gerada e enviada automaticamente
-    ✅ Projeto criado no Asana:
-       - Título: "Implementaçêo - TechCommerce"
-       - Atribuído: Time de CS
-       - Tasks automáticas criadas (kickoff, setup, treinamento, go-live)
-    ✅ Slack notificado:
-       "🎉 Carlos fechou TechCommerce - R$ 12.000 + R$ 890/mês!"
-    ✅ Dashboard atualizado:
-       - +1 deal fechado no mês
-       - +R$ 12.000 em receita
-       - Ciclo de vendas: 1 dia (da reuniêo ao fechamento)
-    ↓
+✅ Pipedrive: Deal movido para "Fechado-Ganho"
+✅ E-mail boas-vindas enviado para João:
+- Acesso ao sistema (login/senha)
+- Cronograma detalhado
+- Documentos importantes
+- Contato do gerente de projeto
+✅ WhatsApp enviado:
+"João, parabéns! 🎉 Você já tem acesso ao sistema. Link e senha foram enviados por e-mail. Qualquer dúvida, estou aqui!"
+✅ NF gerada e enviada automaticamente
+✅ Projeto criado no Asana:
+- Título: "Implementação - TechCommerce"
+- Atribuído: Time de CS
+- Tasks automáticas criadas (kickoff, setup, treinamento, go-live)
+✅ Slack notificado:
+"🎉 Carlos fechou TechCommerce - R$ 12.000 + R$ 890/mês!"
+✅ Dashboard atualizado:
+- +1 deal fechado no mês
+- +R$ 12.000 em receita
+- Ciclo de vendas: 1 dia (da reunião ao fechamento)
+↓
 10h26: Carlos responde Slack
-    "Valeu, time! Esse foi rápido 😎"
+"Valeu, time! Esse foi rápido 😎"
 ```
 
 **TOTAL: 24 horas e 26 minutos do lead inicial até fechamento completo.**
@@ -1044,7 +1075,7 @@ Agora vamos juntar TUDO. Este é o momento de conectar todos os pontos.
 
 ---
 
-## CHECKLIST DE VALIDAÇêO: Sistema Funcionando 100%
+## CHECKLIST DE VALIDAÇão: Sistema Funcionando 100%
 
 Use este checklist para validar que TUDO está rodando:
 
@@ -1053,14 +1084,14 @@ Use este checklist para validar que TUDO está rodando:
 **Formulário:**
 - [ ] Formulário publicado e acessível
 - [ ] Testado em desktop e mobile
-- [ ] Integraçêo com CRM funcionando (testado com lead fictício)
-- [ ] E-mail de confirmaçêo sendo enviado
+- [ ] Integração com CRM funcionando (testado com lead fictício)
+- [ ] E-mail de confirmação sendo enviado
 - [ ] WhatsApp de boas-vindas sendo enviado
 
 **WhatsApp:**
 - [ ] Número WhatsApp Business ativo
 - [ ] Chatbot respondendo automaticamente
-- [ ] Integraçêo com CRM criando deals
+- [ ] Integração com CRM criando deals
 - [ ] Transferência para humano funcionando
 
 **LinkedIn:**
@@ -1080,10 +1111,10 @@ Use este checklist para validar que TUDO está rodando:
 - [ ] Base existente importada
 - [ ] Duplicados removidos
 - [ ] Automações internas do CRM ativas (tarefa, notificações)
-- [ ] Integraçêo com e-mail funcionando (e-mails sendo registrados)
+- [ ] Integração com e-mail funcionando (e-mails sendo registrados)
 - [ ] App mobile instalado e funcionando
 
-### ✅ AUTOMAÇêO DE FOLLOW-UP
+### ✅ AUTOMAÇão DE FOLLOW-UP
 
 - [ ] Sequência de e-mails criada (Dia 0, 1, 3, 7, 14)
 - [ ] Sequência de WhatsApp criada
@@ -1099,22 +1130,22 @@ Use este checklist para validar que TUDO está rodando:
 - [ ] Variáveis conectadas ao CRM
 - [ ] Pricing table calculando automaticamente
 - [ ] Campos de assinatura posicionados
-- [ ] Integraçêo CRM → PandaDoc funcionando
-- [ ] Testado: geraçêo de proposta em menos de 2min
+- [ ] Integração CRM → PandaDoc funcionando
+- [ ] Testado: geração de proposta em menos de 2min
 - [ ] E-mail de envio personalizado
-- [ ] Automaçêo pós-assinatura ativa (boas-vindas, projeto, NF)
+- [ ] Automação pós-assinatura ativa (boas-vindas, projeto, NF)
 
 ### ✅ DASHBOARD & MÉTRICAS
 
 - [ ] Dashboard criado (Data Studio ou similar)
 - [ ] Conectado às fontes de dados (CRM, Google Analytics)
 - [ ] KPIs principais visíveis:
-  - [ ] Leads por dia/semana/mês
-  - [ ] Taxa de conversêo por stage
-  - [ ] Receita fechada
-  - [ ] Ciclo de vendas médio
-- [ ] Atualizaçêo automática (tempo real ou diária)
-- [ ] Versêo mobile acessível
+- [ ] Leads por dia/semana/mês
+- [ ] Taxa de conversão por stage
+- [ ] Receita fechada
+- [ ] Ciclo de vendas médio
+- [ ] Atualização automática (tempo real ou diária)
+- [ ] Versão mobile acessível
 - [ ] Alertas configurados (metas, deals parados)
 
 ### ✅ INTEGRAÇÕES
@@ -1124,7 +1155,7 @@ Use este checklist para validar que TUDO está rodando:
 - [ ] Zaps/Scenarios testados individualmente
 - [ ] Testado fluxo completo de ponta a ponta
 - [ ] Logs de erro sendo monitorados
-- [ ] Documentaçêo de cada integraçêo salva
+- [ ] Documentação de cada integração salva
 
 ### ✅ TESTES DE STRESS
 
@@ -1149,17 +1180,17 @@ Antes de ir ao ar, faça:
 
 ---
 
-## PLANO DE 90 DIAS PÓS-IMPLEMENTAÇêO
+## PLANO DE 90 DIAS PÓS-IMPLEMENTAÇão
 
 Sistema implementado. Agora é hora de otimizar e escalar.
 
-### DIAS 1-30: VALIDAÇêO & AJUSTES FINOS
+### DIAS 1-30: VALIDAÇão & AJUSTES FINOS
 
 **Semana 1:**
-- [ ] Monitorar diariamente: todos os zaps estêo rodando?
+- [ ] Monitorar diariamente: todos os zaps estão rodando?
 - [ ] Coletar feedback da equipe: o que está confuso?
 - [ ] Ajustar templates de mensagem baseado em respostas
-- [ ] Corrigir pequenos bugs de integraçêo
+- [ ] Corrigir pequenos bugs de integração
 
 **Semana 2:**
 - [ ] Analisar taxa de abertura/resposta dos e-mails
@@ -1168,17 +1199,17 @@ Sistema implementado. Agora é hora de otimizar e escalar.
 - [ ] Revisar campos do CRM: algum faltando?
 
 **Semana 3:**
-- [ ] Primeira análise de conversêo por fonte
-  - Qual canal traz mais leads?
-  - Qual converte melhor?
-  - Qual tem melhor LTV?
+- [ ] Primeira análise de conversão por fonte
+- Qual canal traz mais leads?
+- Qual converte melhor?
+- Qual tem melhor LTV?
 - [ ] Dobrar investimento no canal vencedor
 - [ ] Ajustar ou pausar canal perdedor
 
 **Semana 4:**
 - [ ] Medir tempo médio de cada stage do funil
 - [ ] Identificar gargalos (onde leads ficam presos?)
-- [ ] Criar plano de açêo para cada gargalo
+- [ ] Criar plano de ação para cada gargalo
 
 **Meta Mês 1:**
 - Sistema rodando estável
@@ -1186,69 +1217,69 @@ Sistema implementado. Agora é hora de otimizar e escalar.
 - Equipe confortável com ferramentas
 - Primeiras otimizações implementadas
 
-### DIAS 31-60: OTIMIZAÇêO & ESCALA
+### DIAS 31-60: OTIMIZAÇão & ESCALA
 
 **Semana 5:**
 - [ ] Implementar lead scoring avançado
-  - Pontos por açêo (visitou preços +10, abriu email +5, etc)
-  - Auto-priorizaçêo de leads quentes
+- Pontos por ação (visitou preços +10, abriu email +5, etc)
+- Auto-priorização de leads quentes
 - [ ] Criar segmento "Leads Quentes" (score >70)
-  - Follow-up mais agressivo
-  - Vendedor senior atribuído
+- Follow-up mais agressivo
+- Vendedor senior atribuído
 
 **Semana 6:**
 - [ ] Expandir automações:
-  - Adicionar LinkedIn ao follow-up multi-canal
-  - Criar sequência de reativaçêo (leads 60+ dias sem contato)
-  - Automatizar agendamento de reuniões (Calendly integrado)
+- Adicionar LinkedIn ao follow-up multi-canal
+- Criar sequência de reativação (leads 60+ dias sem contato)
+- Automatizar agendamento de reuniões (Calendly integrado)
 
 **Semana 7:**
 - [ ] Implementar nurture de longo prazo
-  - Newsletter mensal para leads frios
-  - Conteúdo educativo sem pitch
-  - Objetivo: manter relacionamento
+- Newsletter mensal para leads frios
+- Conteúdo educativo sem pitch
+- Objetivo: manter relacionamento
 
 **Semana 8:**
-- [ ] Analisar propostas nêo aceitas
-  - Quais objeções aparecem mais?
-  - Criar FAQs com respostas prontas
-  - Ajustar template de proposta
+- [ ] Analisar propostas não aceitas
+- Quais objeções aparecem mais?
+- Criar FAQs com respostas prontas
+- Ajustar template de proposta
 
 **Meta Mês 2:**
-- Aumento de 30-50% em conversêo vs mês 1
+- Aumento de 30-50% em conversão vs mês 1
 - Ciclo de vendas 20-30% mais rápido
-- Leads trabalhados: 3-5x mais que antes da automaçêo
+- Leads trabalhados: 3-5x mais que antes da automação
 
 ### DIAS 61-90: REFINAMENTO & PREVISIBILIDADE
 
 **Semana 9:**
 - [ ] Análise profunda de cohorts
-  - Leads de Janeiro: quanto converteram em 30, 60, 90 dias?
-  - Identificar padrêo de conversêo por tempo
-- [ ] Criar modelo de previsêo
-  - Se entrarem X leads este mês, fechamos Y em 30 dias
+- Leads de Janeiro: quanto converteram em 30, 60, 90 dias?
+- Identificar padrão de conversão por tempo
+- [ ] Criar modelo de previsão
+- Se entrarem X leads este mês, fechamos Y em 30 dias
 
 **Semana 10:**
 - [ ] Implementar ICP Score
-  - Definir cliente ideal baseado em dados reais
-  - Criar filtro: lead match ICP? Priorizar.
-- [ ] Treinar IA para qualificaçêo automática
-  - ChatGPT lê respostas do formulário
-  - Sugere prioridade alta/média/baixa
+- Definir cliente ideal baseado em dados reais
+- Criar filtro: lead match ICP? Priorizar.
+- [ ] Treinar IA para qualificação automática
+- ChatGPT lê respostas do formulário
+- Sugere prioridade alta/média/baixa
 
 **Semana 11:**
 - [ ] Criar playbooks documentados
-  - "Como lidar com objeçêo X"
-  - "Como fazer follow-up de proposta"
-  - "Como reativar lead frio"
+- "Como lidar com objeção X"
+- "Como fazer follow-up de proposta"
+- "Como reativar lead frio"
 - [ ] Treinar novos membros da equipe (se expandir)
 
 **Semana 12:**
-- [ ] Revisêo trimestral completa:
-  - ROI do sistema: investimento vs retorno
-  - Tempo economizado vs antes
-  - Satisfaçêo da equipe (survey interno)
-  - Satisfaçêo dos leads/clientes (NPS)
+- [ ] Revisão trimestral completa:
+- ROI do sistema: investimento vs retorno
+- Tempo economizado vs antes
+- Satisfação da equipe (survey interno)
+- Satisfação dos leads/clientes (NPS)
 
 **Meta Mês 3:**
 - Sistema otimizado e previsível
@@ -1257,7 +1288,7 @@ Sistema implementado. Agora é hora de otimizar e escalar.
 
 ---
 
-## EVOLUÇêO CONTÍNUA: Próximos Níveis
+## EVOLUÇão CONTÍNUA: Próximos Níveis
 
 Depois dos 90 dias, para onde ir?
 
@@ -1266,25 +1297,25 @@ Depois dos 90 dias, para onde ir?
 **Implementar:**
 - ChatGPT API para gerar seções de proposta automaticamente
 - Análise de sentimento em conversas (lead frustrado? Priorizar)
-- Sugestêo automática de próximo melhor passo
+- Sugestão automática de próximo melhor passo
 
-**ROI esperado:** +20-30% em conversêo, -40% em tempo de vendedores
+**ROI esperado:** +20-30% em conversão, -40% em tempo de vendedores
 
 ### NÍVEL 3: Predictive Lead Scoring
 
 **Implementar:**
 - Machine learning para prever qual lead vai fechar (probabilidade)
 - Modelo treinado com histórico de deals ganhos/perdidos
-- Auto-atribuiçêo: lead com 80% probabilidade vai para vendedor senior
+- Auto-atribuição: lead com 80% probabilidade vai para vendedor senior
 
-**ROI esperado:** +25% em conversêo, melhor uso de tempo do time
+**ROI esperado:** +25% em conversão, melhor uso de tempo do time
 
 ### NÍVEL 4: Expansion Multi-Produto
 
 **Implementar:**
 - Upsell automático para clientes atuais
 - Cross-sell baseado em uso
-- Comunicaçêo pós-venda automatizada (onboarding, feature adoption, renewal)
+- Comunicação pós-venda automatizada (onboarding, feature adoption, renewal)
 
 **ROI esperado:** +40-60% em LTV
 
@@ -1301,29 +1332,29 @@ Depois dos 90 dias, para onde ir?
 
 ## TROUBLESHOOTING: Problemas Comuns e Soluções
 
-### PROBLEMA 1: "Meus zaps nêo estêo disparando"
+### PROBLEMA 1: "Meus zaps não estão disparando"
 
 **Diagnóstico:**
 - [ ] Zap está ativado? (toggle On)
 - [ ] Créditos do Zapier acabaram?
-- [ ] Conexêo com ferramenta expirou? (reautorizar)
+- [ ] Conexão com ferramenta expirou? (reautorizar)
 - [ ] Filtro muito restritivo? (nenhum dado passa)
 
-**Soluçêo:**
+**Solução:**
 - Vá em "Zap History"
 - Veja últimas execuções
 - Identifique onde falhou
 - Teste cada step individualmente
 
-### PROBLEMA 2: "Leads nêo estêo respondendo mensagens"
+### PROBLEMA 2: "Leads não estão respondendo mensagens"
 
 **Diagnóstico:**
 - [ ] Taxa de abertura ok mas taxa de resposta baixa?
-  → Problema é no conteúdo/CTA
+→ Problema é no conteúdo/CTA
 - [ ] Taxa de abertura baixa também?
-  → Problema é no assunto/horário
+→ Problema é no assunto/horário
 
-**Soluçêo:**
+**Solução:**
 - A/B test assuntos de e-mail
 - Teste diferentes horários de envio
 - Revise CTA (muito vago? muito agressivo?)
@@ -1335,39 +1366,39 @@ Depois dos 90 dias, para onde ir?
 - Qual fonte traz leads ruins?
 - Formulário está filtrando ou qualquer um preenche?
 
-**Soluçêo:**
+**Solução:**
 - Adicione perguntas qualificadoras no formulário
 - Implemente lead scoring (filtra automaticamente)
 - Pause/ajuste fontes de baixa qualidade
 
-### PROBLEMA 4: "Propostas enviadas mas nêo assinadas"
+### PROBLEMA 4: "Propostas enviadas mas não assinadas"
 
 **Diagnóstico:**
 - Taxa de abertura da proposta?
-  - Baixa: problema no e-mail de envio
-  - Alta mas nêo assina: problema na proposta
-- Analytics PandaDoc: qual seçêo ele leu mais?
-  - Preço? Objeçêo de investimento
-  - Cronograma? Objeçêo de prazo
+- Baixa: problema no e-mail de envio
+- Alta mas não assina: problema na proposta
+- Analytics PandaDoc: qual seção ele leu mais?
+- Preço? Objeção de investimento
+- Cronograma? Objeção de prazo
 
-**Soluçêo:**
-- Follow-up focado na objeçêo específica
+**Solução:**
+- Follow-up focado na objeção específica
 - Call para esclarecer dúvidas
 - Oferecer alternativa (proposta simplificada, piloto, etc)
 
-### PROBLEMA 5: "Automaçêo está enviando mensagem errada"
+### PROBLEMA 5: "Automação está enviando mensagem errada"
 
 **Diagnóstico:**
-- Variável nêo preencheu corretamente?
+- Variável não preencheu corretamente?
 - Condicional errada?
 
-**Soluçêo:**
+**Solução:**
 - Revise mapeamento de variáveis ({{campo_certo}}?)
 - Teste com lead fictício
 - Adicione "fallback" para variáveis vazias:
-  ```
-  {{SE nome != vazio}}Olá {{nome}}{{SENAO}}Olá{{FIM}}
-  ```
+```
+{{SE nome != vazio}}Olá {{nome}}{{SENAO}}Olá{{FIM}}
+```
 
 ---
 
@@ -1377,7 +1408,7 @@ Depois dos 90 dias, para onde ir?
 **SETOR:** Serviços B2B
 **TAMANHO:** 8 pessoas, faturamento R$ 80k/mês
 
-### ANTES DA AUTOMAÇêO (Janeiro):
+### ANTES DA AUTOMAÇão (Janeiro):
 
 **Processo:**
 - Leads entravam por formulário site, LinkedIn, Instagram
@@ -1396,27 +1427,27 @@ Depois dos 90 dias, para onde ir?
 - Tempo gasto em vendas: 120h/mês (3 pessoas)
 
 **Dores:**
-- 75% dos leads nêo recebiam follow-up
+- 75% dos leads não recebiam follow-up
 - Tempo de resposta: 4-24h
 - Propostas demoravam 3-5 dias para sair
 - Zero visibilidade de pipeline
-- Vendedor nêo sabia quem priorizar
+- Vendedor não sabia quem priorizar
 
-### IMPLEMENTAÇêO (Fevereiro-Março):
+### IMPLEMENTAÇão (Fevereiro-Março):
 
 **Semana 1-2:** Setup CRM + Captura de Leads
 - Implementou Pipedrive
 - Conectou formulário → Pipedrive via Zapier
 - Configurou WhatsApp Business API
 
-**Semana 3-4:** Automaçêo de Follow-up
+**Semana 3-4:** Automação de Follow-up
 - Criou sequência e-mail + WhatsApp
 - Templates com Framework ACA
 - Configurou no ActiveCampaign + Typebot
 
 **Semana 5-6:** Propostas Automáticas
 - Template no PandaDoc
-- Integraçêo Pipedrive → PandaDoc
+- Integração Pipedrive → PandaDoc
 - Assinatura digital ativa
 
 **Semana 7-8:** Dashboard & Ajustes
@@ -1428,13 +1459,13 @@ Depois dos 90 dias, para onde ir?
 - Ferramentas: R$ 900/mês
 - Setup (consultoria/tempo): R$ 8.000 (one-time)
 
-### DEPOIS DA AUTOMAÇêO (Abril-Junho):
+### DEPOIS DA AUTOMAÇão (Abril-Junho):
 
 **Processo:**
 - Leads entram → CRM automaticamente
 - Follow-up automático em <5min (e-mail + WhatsApp)
 - Vendedor só pega leads que responderam (qualificados)
-- Reuniêo → Proposta gerada em 3min
+- Reunião → Proposta gerada em 3min
 - Cliente assina digitalmente em média 2h depois
 
 **Números (média Abril-Junho):**
@@ -1450,7 +1481,7 @@ Depois dos 90 dias, para onde ir?
 - Taxa de resposta de leads: 8% → 42%
 - Tempo médio de resposta: 12h → 4min
 - Ciclo de vendas: 18 dias → 6 dias
-- Taxa de conversêo: 2% → 4,2%
+- Taxa de conversão: 2% → 4,2%
 - Produtividade vendedor: 3x
 
 **ROI:**
@@ -1463,13 +1494,13 @@ Depois dos 90 dias, para onde ir?
 
 ### DEPOIMENTO DO FUNDADOR:
 
-> "Eu achava que precisava contratar mais vendedores para crescer. Nêo precisava. Precisava de sistema. Hoje com o mesmo time de 3 vendedores, fazemos mais que o dobro de antes. E o melhor: eles trabalham menos horas, porque o sistema faz o trabalho pesado. Melhor investimento que já fizemos."
+> "Eu achava que precisava contratar mais vendedores para crescer. Não precisava. Precisava de sistema. Hoje com o mesmo time de 3 vendedores, fazemos mais que o dobro de antes. E o melhor: eles trabalham menos horas, porque o sistema faz o trabalho pesado. Melhor investimento que já fizemos."
 
 ---
 
 ## RECURSOS FINAIS: Templates, Planilhas e Checklists
 
-### 📄 TEMPLATE: Planejamento de Implementaçêo
+### 📄 TEMPLATE: Planejamento de Implementação
 
 ```
 # PROJETO: Sistema de Vendas 24/7
@@ -1479,7 +1510,7 @@ Depois dos 90 dias, para onde ir?
 # PRAZO: 8 semanas
 
 ## SEMANA 1: CRM
-- [ ] Escolher CRM (decisêo até: [data])
+- [ ] Escolher CRM (decisão até: [data])
 - [ ] Criar conta e configurar
 - [ ] Criar pipeline
 - [ ] Criar campos customizados
@@ -1504,20 +1535,20 @@ Depois dos 90 dias, para onde ir?
 
 ## MÉTRICAS DE SUCESSO (90 dias)
 - Leads/mês: aumentar de [X] para [Y]
-- Taxa de conversêo: aumentar de [X]% para [Y]%
+- Taxa de conversão: aumentar de [X]% para [Y]%
 - Ciclo de vendas: reduzir de [X] dias para [Y] dias
 - Receita/mês: aumentar de R$ [X] para R$ [Y]
 
 ## RISCOS E MITIGAÇÕES
-- Risco 1: [descriçêo]
-  Mitigaçêo: [açêo]
-- Risco 2: [descriçêo]
-  Mitigaçêo: [açêo]
+- Risco 1: [descrição]
+Mitigação: [ação]
+- Risco 2: [descrição]
+Mitigação: [ação]
 ```
 
-### 📊 PLANILHA: Comparaçêo de Ferramentas
+### 📊 PLANILHA: Comparação de Ferramentas
 
-[Google Sheets com todas as opções de CRM, automaçêo, propostas, etc. Compare preços, features, prós/contras]
+[Google Sheets com todas as opções de CRM, automação, propostas, etc. Compare preços, features, prós/contras]
 
 ### ✅ CHECKLIST: Go-Live do Sistema
 
@@ -1527,7 +1558,7 @@ ANTES DE ATIVAR O SISTEMA, VALIDAR:
 TÉCNICO:
 - [ ] Todos os Zaps testados individualmente
 - [ ] Fluxo completo testado com lead fictício
-- [ ] E-mails nêo estêo indo para spam (testar com 3+ provedores)
+- [ ] E-mails não estão indo para spam (testar com 3+ provedores)
 - [ ] WhatsApp Business verificado e ativo
 - [ ] Propostas gerando corretamente
 - [ ] Assinaturas digitais funcionando
@@ -1538,7 +1569,7 @@ EQUIPE:
 - [ ] Time treinado em cada ferramenta
 - [ ] Playbooks escritos e compartilhados
 - [ ] Papéis e responsabilidades claros
-- [ ] Processo de escalaçêo definido (se algo quebrar)
+- [ ] Processo de escalação definido (se algo quebrar)
 
 NEGÓCIO:
 - [ ] Metas claras definidas (próximos 30/60/90 dias)
@@ -1546,7 +1577,7 @@ NEGÓCIO:
 - [ ] Stakeholders alinhados
 - [ ] Plano B se sistema falhar
 
-COMUNICAÇêO:
+COMUNICAÇão:
 - [ ] Templates revisados e aprovados
 - [ ] Tom de voz alinhado com marca
 - [ ] Compliance validado (LGPD, opt-out, etc)
@@ -1557,7 +1588,7 @@ COMUNICAÇêO:
 
 ---
 
-## CONCLUSêO: Sua Nova Realidade
+## CONCLUSão: Sua Nova Realidade
 
 Se você implementou tudo que foi ensinado neste módulo (e nos anteriores), você agora tem:
 
@@ -1571,7 +1602,7 @@ Se você implementou tudo que foi ensinado neste módulo (e nos anteriores), voc
 **Isso significa:**
 
 🚀 Você pode atender 3-10x mais leads com a mesma equipe
-🚀 Taxa de conversêo aumenta 50-200%
+🚀 Taxa de conversão aumenta 50-200%
 🚀 Ciclo de vendas reduz 40-70%
 🚀 Você tem previsibilidade de receita
 🚀 Seu negócio pode crescer sem depender 100% de você
@@ -1579,7 +1610,7 @@ Se você implementou tudo que foi ensinado neste módulo (e nos anteriores), voc
 **Você saiu de:**
 - Caos → Sistema
 - Reativo → Proativo
-- Improvisaçêo → Estrutura
+- Improvisação → Estrutura
 - Limitado → Escalável
 
 **Parabéns!** Você chegou ao fim da Trilha 2: Comunicador Estratégico.

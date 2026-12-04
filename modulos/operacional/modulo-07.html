@@ -1,197 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MÓDULO 7: Documentaçêo e Arquivos Automáticos</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-            color: #333;
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
         }
-        h1 {
-            color: #2c3e50;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 10px;
-        }
-        h2 {
-            color: #2980b9;
-            margin-top: 30px;
-            border-bottom: 2px solid #ecf0f1;
-            padding-bottom: 8px;
-        }
-        h3 {
-            color: #34495e;
-            margin-top: 20px;
-        }
-        h4 {
-            color: #555;
-        }
-        code {
-            background-color: #ecf0f1;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-family: 'Courier New', Courier, monospace;
-            color: #c7254e;
-        }
-        pre {
-            background-color: #2c3e50;
-            color: #ecf0f1;
-            padding: 15px;
-            border-radius: 5px;
-            overflow-x: auto;
-        }
-        pre code {
-            background-color: transparent;
-            color: #ecf0f1;
-            padding: 0;
-        }
-        blockquote {
-            border-left: 4px solid #3498db;
-            padding-left: 20px;
-            margin-left: 0;
-            color: #555;
-            font-style: italic;
-            background-color: #ecf0f1;
-            padding: 10px 20px;
-            border-radius: 0 5px 5px 0;
-        }
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin: 20px 0;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: left;
-        }
-        th {
-            background-color: #3498db;
-            color: white;
-        }
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
-        }
-        ul, ol {
-            padding-left: 30px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        strong {
-            color: #2c3e50;
-        }
-        a {
-            color: #3498db;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .container {
-            background-color: white;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        hr {
-            border: none;
-            border-top: 2px solid #ecf0f1;
-            margin: 30px 0;
-        }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body>
-    <div class="container">
-        <h1>MÓDULO 7: Documentaçêo e Arquivos Automáticos</h1>
-<p><strong>Objetivo:</strong> Gerar documentos, relatórios e apresentações automaticamente</p>
-<hr />
-<h2>1. O Problema da Documentaçêo Manual (E Como Ele Está Matando Sua Produtividade)</h2>
-<h3>A Verdade Dolorosa</h3>
-<p>Quantas horas você perdeu ESTA SEMANA:
-- Criando relatórios semanais/mensais com os mesmos formatos?
-- Copiando dados de uma planilha para um documento Word?
-- Ajustando formataçêo de apresentações?
-- Procurando aquele arquivo "versêo_final_final_AGORA_VAI.docx"?</p>
-<p><strong>Estatística chocante:</strong> Profissionais gastam em média <strong>4-6 horas por semana</strong> apenas criando documentaçêo repetitiva.</p>
-<p>Sêo <strong>200-300 horas por ano</strong>. Quase <strong>2 MESES de trabalho</strong> fazendo coisas que poderiam ser automatizadas.</p>
-<h3>Os 3 Pecados Capitais da Documentaçêo Manual</h3>
-<p><strong>1. Erro Humano</strong>
-- Copiar dado errado da planilha
-- Esquecer de atualizar um número
-- Trocar nome de cliente/projeto
-- Resultado: Apresentaçêo com dados de outubro quando era para ser novembro</p>
-<p><strong>2. Falta de Padronizaçêo</strong>
-- Cada pessoa formata de um jeito
-- Logos em lugares diferentes
-- Fontes e tamanhos aleatórios
-- Resultado: Empresa parece amadora</p>
-<p><strong>3. Desperdício de Tempo</strong>
-- Fazer a mesma coisa toda semana/mês
-- "Ah, só vou copiar o documento do mês passado e alterar os números"
-- 40 minutos depois você ainda está ajustando formataçêo
-- Resultado: Tempo que poderia estar fazendo trabalho estratégico</p>
-<h3>O Que Vamos Resolver HOJE</h3>
-<p>Neste módulo você vai aprender:</p>
-<ol>
-<li><strong>Templates inteligentes</strong> que se preenchem sozinhos</li>
-<li><strong>IA para gerar documentos complexos</strong> em 30 segundos</li>
-<li><strong>Automaçêo de relatórios</strong> 100% automáticos</li>
-<li><strong>Organizaçêo automática</strong> de arquivos no Drive</li>
-<li><strong>Versionamento</strong> que funciona (nunca mais "final_v8.docx")</li>
-</ol>
-<p><strong>Meta realista:</strong> Reduzir de 4-6h/semana para 30min-1h/semana em documentaçêo.</p>
-<p>Sêo <strong>3-5 horas economizadas por semana = Meio dia de trabalho!</strong></p>
-<hr />
-<h2>2. Templates Inteligentes (Copy, Paste, Repeat... NUNCA MAIS!)</h2>
-<h3>A Regra de Ouro dos Templates</h3>
-<p><strong>Se você criou o mesmo tipo de documento 3+ vezes, você PRECISA de um template.</strong></p>
-<p>Exemplos comuns:
-- Relatório semanal/mensal
-- Ata de reuniêo
-- Proposta comercial
-- Contrato padrêo
-- Procedimento operacional
-- Apresentaçêo de resultados</p>
-<h3>Google Docs com Variáveis (Tutorial Completo)</h3>
-<p><strong>Conceito:</strong> Criar documento modelo com "placeholders" que sêo substituídos automaticamente.</p>
-<p><strong>Exemplo:</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="x">Relatório Semanal - </span><span class="cp">{{</span><span class="nv">SEMANA</span><span class="cp">}}</span>
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>MÓDULO 7: Documentação e Arquivos Automáticos</title> <style>body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;max-width:900px;margin:0 auto;padding:20px;background-color:#f5f5f5;color:#333}h1{color:#2c3e50;border-bottom:3px solid #3498db;padding-bottom:10px}h2{color:#2980b9;margin-top:30px;border-bottom:2px solid #ecf0f1;padding-bottom:8px}h3{color:#34495e;margin-top:20px}h4{color:#555}code{background-color:#ecf0f1;padding:2px 6px;border-radius:3px;font-family:'Courier New',Courier,monospace;color:#c7254e}pre{background-color:#2c3e50;color:#ecf0f1;padding:15px;border-radius:5px;overflow-x:auto}pre code{background-color:transparent;color:#ecf0f1;padding:0}blockquote{border-left:4px solid #3498db;padding-left:20px;margin-left:0;color:#555;font-style:italic;background-color:#ecf0f1;padding:10px 20px;border-radius:0 5px 5px 0}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #ddd;padding:12px;text-align:left}th{background-color:#3498db;color:#fff}tr:nth-child(2n){background-color:#f2f2f2}ol,ul{padding-left:30px}li{margin-bottom:8px}strong{color:#2c3e50}a{color:#3498db;text-decoration:none}a:hover{text-decoration:underline}.container{background-color:#fff;padding:40px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.1)}hr{border:none;border-top:2px solid #ecf0f1;margin:30px 0}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="container"> <h1>MÓDULO 7: Documentação e Arquivos Automáticos</h1> <p><strong>Objetivo:</strong> Gerar documentos, relatórios e apresentações automaticamente</p> <hr> <h2>1. O Problema da Documentação Manual (E Como Ele Está Matando Sua Produtividade)</h2> <h3>A Verdade Dolorosa</h3> <p>Quantas horas você perdeu ESTA SEMANA: - Criando relatórios semanais/mensais com os mesmos formatos? - Copiando dados de uma planilha para um documento Word? - Ajustando formatação de apresentações? - Procurando aquele arquivo "versão_final_final_AGORA_VAI.docx"?</p> <p><strong>Estatística chocante:</strong> Profissionais gastam em média <strong>4-6 horas por semana</strong> apenas criando documentação repetitiva.</p> <p>São <strong>200-300 horas por ano</strong>. Quase <strong>2 MESES de trabalho</strong> fazendo coisas que poderiam ser automatizadas.</p> <h3>Os 3 Pecados Capitais da Documentação Manual</h3> <p><strong>1. Erro Humano</strong> - Copiar dado errado da planilha - Esquecer de atualizar um número - Trocar nome de cliente/projeto - Resultado: Apresentação com dados de outubro quando era para ser novembro</p> <p><strong>2. Falta de Padronização</strong> - Cada pessoa formata de um jeito - Logos em lugares diferentes - Fontes e tamanhos aleatórios - Resultado: Empresa parece amadora</p> <p><strong>3. Desperdício de Tempo</strong> - Fazer a mesma coisa toda semana/mês - "Ah, só vou copiar o documento do mês passado e alterar os números" - 40 minutos depois você ainda está ajustando formatação - Resultado: Tempo que poderia estar fazendo trabalho estratégico</p> <h3>O Que Vamos Resolver HOJE</h3> <p>Neste módulo você vai aprender:</p> <ol> <li><strong>Templates inteligentes</strong> que se preenchem sozinhos</li> <li><strong>IA para gerar documentos complexos</strong> em 30 segundos</li> <li><strong>Automação de relatórios</strong> 100% automáticos</li> <li><strong>Organização automática</strong> de arquivos no Drive</li> <li><strong>Versionamento</strong> que funciona (nunca mais "final_v8.docx")</li> </ol> <p><strong>Meta realista:</strong> Reduzir de 4-6h/semana para 30min-1h/semana em documentação.</p> <p>São <strong>3-5 horas economizadas por semana = Meio dia de trabalho!</strong></p> <hr> <h2>2. Templates Inteligentes (Copy, Paste, Repeat... NUNCA MAIS!)</h2> <h3>A Regra de Ouro dos Templates</h3> <p><strong>Se você criou o mesmo tipo de documento 3+ vezes, você PRECISA de um template.</strong></p> <p>Exemplos comuns: - Relatório semanal/mensal - Ata de reunião - Proposta comercial - Contrato padrão - Procedimento operacional - Apresentação de resultados</p> <h3>Google Docs com Variáveis (Tutorial Completo)</h3> <p><strong>Conceito:</strong> Criar documento modelo com "placeholders" que são substituídos automaticamente.</p> <p><strong>Exemplo:</strong></p> <div class="codehilite"><pre><span></span><code><span class="x">Relatório Semanal - </span><span class="cp">{{</span><span class="nv">SEMANA</span><span class="cp">}}</span>
 
 <span class="x">Cliente: </span><span class="cp">{{</span><span class="nv">NOME_CLIENTE</span><span class="cp">}}</span>
 <span class="x">Período: </span><span class="cp">{{</span><span class="nv">DATA_INICIO</span><span class="cp">}}</span><span class="x"> a </span><span class="cp">{{</span><span class="nv">DATA_FIM</span><span class="cp">}}</span>
@@ -203,16 +41,7 @@
 
 <span class="x">Observações:</span>
 <span class="cp">{{</span><span class="nv">OBSERVACOES</span><span class="cp">}}</span>
-</code></pre></div>
-
-<p><strong>Como funciona:</strong></p>
-<p><strong>Opçêo 1: Manual (rápido)</strong>
-1. Crie template com {{VARIÁVEIS}}
-2. Ctrl+H (Localizar e Substituir)
-3. Substitua {{VARIÁVEL}} pelo valor real
-4. Salve como novo documento</p>
-<p><strong>Opçêo 2: Apps Script (automático - melhor)</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">gerarRelatorio</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <p><strong>Como funciona:</strong></p> <p><strong>Opção 1: Manual (rápido)</strong> 1. Crie template com {{VARIÁVEIS}} 2. Ctrl+H (Localizar e Substituir) 3. Substitua {{VARIÁVEL}} pelo valor real 4. Salve como novo documento</p> <p><strong>Opção 2: Apps Script (automático - melhor)</strong></p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">gerarRelatorio</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="c1">// 1. Abrir template</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">templateId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ID_DO_SEU_TEMPLATE&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// Copie da URL do template</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DriveApp</span><span class="p">.</span><span class="nx">getFileById</span><span class="p">(</span><span class="nx">templateId</span><span class="p">);</span>
@@ -241,12 +70,7 @@
 <span class="w">  </span><span class="c1">// 6. Retornar link</span>
 <span class="w">  </span><span class="nx">Logger</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Relatório gerado: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">copia</span><span class="p">.</span><span class="nx">getUrl</span><span class="p">());</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<p><strong>Resultado:</strong> Aperta botêo → Relatório pronto em 5 segundos.</p>
-<h3>10 Templates Operacionais Prontos para Usar</h3>
-<h4>1. Relatório Semanal</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">RELATÓRIO</span><span class="w"> </span><span class="s">SEMANAL</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">SEMANA</span><span class="w"> </span><span class="p">{{</span><span class="n">NUMERO_SEMANA</span><span class="p">}}</span><span class="o">/</span><span class="p">{{</span><span class="n">ANO</span><span class="p">}}</span>
+</code></pre></div> <p><strong>Resultado:</strong> Aperta botão → Relatório pronto em 5 segundos.</p> <h3>10 Templates Operacionais Prontos para Usar</h3> <h4>1. Relatório Semanal</h4> <div class="codehilite"><pre><span></span><code><span class="n">RELATÓRIO</span><span class="w"> </span><span class="s">SEMANAL</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">SEMANA</span><span class="w"> </span><span class="p">{{</span><span class="n">NUMERO_SEMANA</span><span class="p">}}</span><span class="o">/</span><span class="p">{{</span><span class="n">ANO</span><span class="p">}}</span>
 
 <span class="n">Cliente</span><span class="o">/</span><span class="n">Projeto</span><span class="p">:</span><span class="w"> </span><span class="p">{{</span><span class="n">NOME_PROJETO</span><span class="p">}}</span>
 <span class="n">Responsável</span><span class="p">:</span><span class="w"> </span><span class="p">{{</span><span class="n">NOME_RESPONSAVEL</span><span class="p">}}</span>
@@ -257,7 +81,7 @@
 <span class="n">Entregas</span><span class="w"> </span><span class="s">Realizadas:</span><span class="w"> </span><span class="s">{{QTD_ENTREGAS}}</span>
 <span class="n">Tarefas</span><span class="w"> </span><span class="s">Concluídas:</span><span class="w"> </span><span class="s">{{QTD_TAREFAS_CONCLUIDAS}}</span>
 <span class="n">Tarefas</span><span class="w"> </span><span class="s">Pendentes:</span><span class="w"> </span><span class="s">{{QTD_TAREFAS_PENDENTES}}</span>
-<span class="c">% de Conclusêo: {{PERCENTUAL_CONCLUSAO}}%</span>
+<span class="c">% de Conclusão: {{PERCENTUAL_CONCLUSAO}}%</span>
 
 ✅<span class="w"> </span><span class="n">PRINCIPAIS</span><span class="w"> </span><span class="n">REALIZAÇÕES</span>
 
@@ -275,10 +99,7 @@
 
 <span class="o">---</span>
 <span class="n">Gerado</span><span class="w"> </span><span class="s">automaticamente</span><span class="w"> </span><span class="s">em</span><span class="w"> </span><span class="s">{{DATA_GERACAO}}</span>
-</code></pre></div>
-
-<h4>2. Ata de Reuniêo</h4>
-<div class="codehilite"><pre><span></span><code><span class="x">ATA DE REUNIêO</span>
+</code></pre></div> <h4>2. Ata de Reunião</h4> <div class="codehilite"><pre><span></span><code><span class="x">ATA DE REUNIão</span>
 
 <span class="x">Data: </span><span class="cp">{{</span><span class="nv">DATA_REUNIAO</span><span class="cp">}}</span>
 <span class="x">Horário: </span><span class="cp">{{</span><span class="nv">HORA_INICIO</span><span class="cp">}}</span><span class="x"> às </span><span class="cp">{{</span><span class="nv">HORA_FIM</span><span class="cp">}}</span>
@@ -300,15 +121,12 @@
 <span class="x">⏳ </span><span class="cp">{{</span><span class="nv">ACAO_2</span><span class="cp">}}</span><span class="x"> - Responsável: </span><span class="cp">{{</span><span class="nv">RESPONSAVEL_2</span><span class="cp">}}</span><span class="x"> - Prazo: </span><span class="cp">{{</span><span class="nv">PRAZO_2</span><span class="cp">}}</span>
 <span class="x">⏳ </span><span class="cp">{{</span><span class="nv">ACAO_3</span><span class="cp">}}</span><span class="x"> - Responsável: </span><span class="cp">{{</span><span class="nv">RESPONSAVEL_3</span><span class="cp">}}</span><span class="x"> - Prazo: </span><span class="cp">{{</span><span class="nv">PRAZO_3</span><span class="cp">}}</span>
 
-<span class="x">Próxima Reuniêo:</span>
+<span class="x">Próxima Reunião:</span>
 <span class="x">📅 </span><span class="cp">{{</span><span class="nv">DATA_PROXIMA_REUNIAO</span><span class="cp">}}</span>
 
 <span class="x">---</span>
 <span class="x">Ata gerada por: </span><span class="cp">{{</span><span class="nv">AUTOR</span><span class="cp">}}</span>
-</code></pre></div>
-
-<h4>3. Proposta Comercial</h4>
-<div class="codehilite"><pre><span></span><code><span class="x">PROPOSTA COMERCIAL</span>
+</code></pre></div> <h4>3. Proposta Comercial</h4> <div class="codehilite"><pre><span></span><code><span class="x">PROPOSTA COMERCIAL</span>
 
 <span class="x">Para: </span><span class="cp">{{</span><span class="nv">NOME_CLIENTE</span><span class="cp">}}</span>
 <span class="x">CNPJ: </span><span class="cp">{{</span><span class="nv">CNPJ_CLIENTE</span><span class="cp">}}</span>
@@ -342,18 +160,15 @@
 <span class="cp">{{</span><span class="nv">NOME_VENDEDOR</span><span class="cp">}}</span>
 <span class="cp">{{</span><span class="nv">CARGO_VENDEDOR</span><span class="cp">}}</span>
 <span class="cp">{{</span><span class="nv">CONTATO_VENDEDOR</span><span class="cp">}}</span>
-</code></pre></div>
-
-<h4>4. Contrato Padrêo (Estrutura Base)</h4>
-<div class="codehilite"><pre><span></span><code><span class="x">CONTRATO DE PRESTAÇêO DE SERVIÇOS</span>
+</code></pre></div> <h4>4. Contrato Padrão (Estrutura Base)</h4> <div class="codehilite"><pre><span></span><code><span class="x">CONTRATO DE PRESTAÇão DE SERVIÇOS</span>
 
 <span class="x">CONTRATANTE:</span>
-<span class="x">Nome/Razêo Social: </span><span class="cp">{{</span><span class="nv">NOME_CONTRATANTE</span><span class="cp">}}</span>
+<span class="x">Nome/Razão Social: </span><span class="cp">{{</span><span class="nv">NOME_CONTRATANTE</span><span class="cp">}}</span>
 <span class="x">CNPJ/CPF: </span><span class="cp">{{</span><span class="nv">DOC_CONTRATANTE</span><span class="cp">}}</span>
 <span class="x">Endereço: </span><span class="cp">{{</span><span class="nv">ENDERECO_CONTRATANTE</span><span class="cp">}}</span>
 
 <span class="x">CONTRATADA:</span>
-<span class="x">Nome/Razêo Social: </span><span class="cp">{{</span><span class="nv">NOME_CONTRATADA</span><span class="cp">}}</span>
+<span class="x">Nome/Razão Social: </span><span class="cp">{{</span><span class="nv">NOME_CONTRATADA</span><span class="cp">}}</span>
 <span class="x">CNPJ/CPF: </span><span class="cp">{{</span><span class="nv">DOC_CONTRATADA</span><span class="cp">}}</span>
 <span class="x">Endereço: </span><span class="cp">{{</span><span class="nv">ENDERECO_CONTRATADA</span><span class="cp">}}</span>
 
@@ -381,10 +196,7 @@
 
 <span class="x">________________________</span>
 <span class="cp">{{</span><span class="nv">NOME_CONTRATADA</span><span class="cp">}}</span>
-</code></pre></div>
-
-<h4>5. Checklist de Processo</h4>
-<div class="codehilite"><pre><span></span><code><span class="x">CHECKLIST - </span><span class="cp">{{</span><span class="nv">NOME_PROCESSO</span><span class="cp">}}</span>
+</code></pre></div> <h4>5. Checklist de Processo</h4> <div class="codehilite"><pre><span></span><code><span class="x">CHECKLIST - </span><span class="cp">{{</span><span class="nv">NOME_PROCESSO</span><span class="cp">}}</span>
 
 <span class="x">Responsável: </span><span class="cp">{{</span><span class="nv">RESPONSAVEL</span><span class="cp">}}</span>
 <span class="x">Data: </span><span class="cp">{{</span><span class="nv">DATA</span><span class="cp">}}</span>
@@ -407,26 +219,23 @@
 <span class="x">OBSERVAÇÕES:</span>
 <span class="cp">{{</span><span class="nv">OBSERVACOES</span><span class="cp">}}</span>
 
-<span class="x">APROVAÇêO:</span>
+<span class="x">APROVAÇão:</span>
 <span class="x">☐ Processo concluído</span>
-<span class="x">Data de conclusêo: ___/___/___</span>
+<span class="x">Data de conclusão: ___/___/___</span>
 <span class="x">Responsável: _______________</span>
-</code></pre></div>
-
-<h4>6. Procedimento Operacional Padrêo (POP)</h4>
-<div class="codehilite"><pre><span></span><code><span class="k">PROC</span><span class="nv">EDIMENTO</span><span class="w"> </span><span class="nv">OPERACIONAL</span><span class="w"> </span><span class="nv">PADRêO</span>
+</code></pre></div> <h4>6. Procedimento Operacional Padrão (POP)</h4> <div class="codehilite"><pre><span></span><code><span class="k">PROC</span><span class="nv">EDIMENTO</span><span class="w"> </span><span class="nv">OPERACIONAL</span><span class="w"> </span><span class="nv">PADRão</span>
 
 <span class="nl">Código:</span><span class="w"> </span><span class="err">{{</span><span class="nf">CODIGO_POP</span><span class="err">}}</span>
-<span class="nl">Versêo:</span><span class="w"> </span><span class="err">{{</span><span class="nf">VERSAO</span><span class="err">}}</span>
-<span class="nf">Data</span><span class="w"> </span><span class="nv">de</span><span class="w"> </span><span class="nv">criaçêo</span><span class="p">:</span><span class="w"> </span><span class="err">{{</span><span class="nv">DATA_CRIACAO</span><span class="err">}}</span>
-<span class="err">Ú</span><span class="nf">ltima</span><span class="w"> </span><span class="nv">revisêo</span><span class="p">:</span><span class="w"> </span><span class="err">{{</span><span class="nv">DATA_REVISAO</span><span class="err">}}</span>
+<span class="nl">Versão:</span><span class="w"> </span><span class="err">{{</span><span class="nf">VERSAO</span><span class="err">}}</span>
+<span class="nf">Data</span><span class="w"> </span><span class="nv">de</span><span class="w"> </span><span class="nv">criação</span><span class="p">:</span><span class="w"> </span><span class="err">{{</span><span class="nv">DATA_CRIACAO</span><span class="err">}}</span>
+<span class="err">Ú</span><span class="nf">ltima</span><span class="w"> </span><span class="nv">revisão</span><span class="p">:</span><span class="w"> </span><span class="err">{{</span><span class="nv">DATA_REVISAO</span><span class="err">}}</span>
 
 <span class="nl">Título:</span><span class="w"> </span><span class="err">{{</span><span class="nf">TITULO_POP</span><span class="err">}}</span>
 
 <span class="err">1</span><span class="nf">.</span><span class="w"> </span><span class="nv">OBJETIVO</span>
 <span class="err">{{</span><span class="nf">OBJETIVO</span><span class="err">}}</span>
 
-<span class="err">2</span><span class="nf">.</span><span class="w"> </span><span class="nv">APLICAÇêO</span>
+<span class="err">2</span><span class="nf">.</span><span class="w"> </span><span class="nv">APLICAÇão</span>
 <span class="err">{{</span><span class="nf">APLICACAO</span><span class="err">}}</span>
 
 <span class="err">3</span><span class="nf">.</span><span class="w"> </span><span class="nv">RESPONSABILIDADES</span>
@@ -451,10 +260,7 @@
 
 <span class="nf">Elaborado</span><span class="w"> </span><span class="nv">por</span><span class="p">:</span><span class="w"> </span><span class="err">{{</span><span class="nv">ELABORADOR</span><span class="err">}}</span>
 <span class="nf">Aprovado</span><span class="w"> </span><span class="nv">por</span><span class="p">:</span><span class="w"> </span><span class="err">{{</span><span class="nv">APROVADOR</span><span class="err">}}</span>
-</code></pre></div>
-
-<h4>7. Apresentaçêo de Resultados</h4>
-<div class="codehilite"><pre><span></span><code><span class="x">APRESENTAÇêO DE RESULTADOS - </span><span class="cp">{{</span><span class="nv">PERIODO</span><span class="cp">}}</span>
+</code></pre></div> <h4>7. Apresentação de Resultados</h4> <div class="codehilite"><pre><span></span><code><span class="x">APRESENTAÇão DE RESULTADOS - </span><span class="cp">{{</span><span class="nv">PERIODO</span><span class="cp">}}</span>
 
 <span class="cp">{{</span><span class="nv">LOGO_EMPRESA</span><span class="cp">}}</span>
 
@@ -476,18 +282,15 @@
 <span class="x">⚠️ </span><span class="cp">{{</span><span class="nv">DESAFIO_1</span><span class="cp">}}</span>
 <span class="x">⚠️ </span><span class="cp">{{</span><span class="nv">DESAFIO_2</span><span class="cp">}}</span>
 
-<span class="x">Plano de Açêo:</span>
+<span class="x">Plano de Ação:</span>
 
 <span class="x">→ </span><span class="cp">{{</span><span class="nv">ACAO_1</span><span class="cp">}}</span>
 <span class="x">→ </span><span class="cp">{{</span><span class="nv">ACAO_2</span><span class="cp">}}</span>
 <span class="x">→ </span><span class="cp">{{</span><span class="nv">ACAO_3</span><span class="cp">}}</span>
 
-<span class="x">Projeçêo para </span><span class="cp">{{</span><span class="nv">PROXIMO_PERIODO</span><span class="cp">}}</span><span class="x">:</span>
+<span class="x">Projeção para </span><span class="cp">{{</span><span class="nv">PROXIMO_PERIODO</span><span class="cp">}}</span><span class="x">:</span>
 <span class="cp">{{</span><span class="nv">PROJECAO</span><span class="cp">}}</span>
-</code></pre></div>
-
-<h4>8. Email Formal de Envio</h4>
-<div class="codehilite"><pre><span></span><code><span class="x">Assunto: </span><span class="cp">{{</span><span class="nv">ASSUNTO</span><span class="cp">}}</span>
+</code></pre></div> <h4>8. Email Formal de Envio</h4> <div class="codehilite"><pre><span></span><code><span class="x">Assunto: </span><span class="cp">{{</span><span class="nv">ASSUNTO</span><span class="cp">}}</span>
 
 <span class="x">Prezado(a) </span><span class="cp">{{</span><span class="nv">NOME_DESTINATARIO</span><span class="cp">}}</span><span class="x">,</span>
 
@@ -504,7 +307,7 @@
 
 <span class="x">Prazo: </span><span class="cp">{{</span><span class="nv">PRAZO</span><span class="cp">}}</span>
 
-<span class="x">Qualquer dúvida, estou à disposiçêo.</span>
+<span class="x">Qualquer dúvida, estou à disposição.</span>
 
 <span class="x">Atenciosamente,</span>
 
@@ -512,16 +315,13 @@
 <span class="cp">{{</span><span class="nv">CARGO_REMETENTE</span><span class="cp">}}</span>
 <span class="cp">{{</span><span class="nv">TELEFONE_REMETENTE</span><span class="cp">}}</span>
 <span class="cp">{{</span><span class="nv">EMAIL_REMETENTE</span><span class="cp">}}</span>
-</code></pre></div>
-
-<h4>9. Relatório de Incidente</h4>
-<div class="codehilite"><pre><span></span><code><span class="x">RELATÓRIO DE INCIDENTE</span>
+</code></pre></div> <h4>9. Relatório de Incidente</h4> <div class="codehilite"><pre><span></span><code><span class="x">RELATÓRIO DE INCIDENTE</span>
 
 <span class="x">ID: </span><span class="cp">{{</span><span class="nv">ID_INCIDENTE</span><span class="cp">}}</span>
 <span class="x">Data/Hora: </span><span class="cp">{{</span><span class="nv">DATA_HORA_INCIDENTE</span><span class="cp">}}</span>
 <span class="x">Reportado por: </span><span class="cp">{{</span><span class="nv">REPORTADOR</span><span class="cp">}}</span>
 
-<span class="x">DESCRIÇêO DO INCIDENTE:</span>
+<span class="x">DESCRIÇão DO INCIDENTE:</span>
 <span class="cp">{{</span><span class="nv">DESCRICAO</span><span class="cp">}}</span>
 
 <span class="x">IMPACTO:</span>
@@ -535,18 +335,15 @@
 <span class="x">AÇÕES IMEDIATAS:</span>
 <span class="cp">{{</span><span class="nv">ACOES_IMEDIATAS</span><span class="cp">}}</span>
 
-<span class="x">RESOLUÇêO:</span>
+<span class="x">RESOLUÇão:</span>
 <span class="cp">{{</span><span class="nv">RESOLUCAO</span><span class="cp">}}</span>
-<span class="x">Data/Hora de Resoluçêo: </span><span class="cp">{{</span><span class="nv">DATA_HORA_RESOLUCAO</span><span class="cp">}}</span>
+<span class="x">Data/Hora de Resolução: </span><span class="cp">{{</span><span class="nv">DATA_HORA_RESOLUCAO</span><span class="cp">}}</span>
 
 <span class="x">AÇÕES PREVENTIVAS:</span>
 <span class="cp">{{</span><span class="nv">ACOES_PREVENTIVAS</span><span class="cp">}}</span>
 
 <span class="x">Responsável pela Análise: </span><span class="cp">{{</span><span class="nv">RESPONSAVEL_ANALISE</span><span class="cp">}}</span>
-</code></pre></div>
-
-<h4>10. Feedback de Desempenho</h4>
-<div class="codehilite"><pre><span></span><code><span class="x">FEEDBACK DE DESEMPENHO</span>
+</code></pre></div> <h4>10. Feedback de Desempenho</h4> <div class="codehilite"><pre><span></span><code><span class="x">FEEDBACK DE DESEMPENHO</span>
 
 <span class="x">Colaborador: </span><span class="cp">{{</span><span class="nv">NOME_COLABORADOR</span><span class="cp">}}</span>
 <span class="x">Cargo: </span><span class="cp">{{</span><span class="nv">CARGO</span><span class="cp">}}</span>
@@ -563,10 +360,10 @@
 <span class="x">ÁREAS DE MELHORIA:</span>
 
 <span class="x">📍 </span><span class="cp">{{</span><span class="nv">AREA_MELHORIA_1</span><span class="cp">}}</span>
-<span class="x">   Sugestêo: </span><span class="cp">{{</span><span class="nv">SUGESTAO_1</span><span class="cp">}}</span>
+<span class="x">   Sugestão: </span><span class="cp">{{</span><span class="nv">SUGESTAO_1</span><span class="cp">}}</span>
 
 <span class="x">📍 </span><span class="cp">{{</span><span class="nv">AREA_MELHORIA_2</span><span class="cp">}}</span>
-<span class="x">   Sugestêo: </span><span class="cp">{{</span><span class="nv">SUGESTAO_2</span><span class="cp">}}</span>
+<span class="x">   Sugestão: </span><span class="cp">{{</span><span class="nv">SUGESTAO_2</span><span class="cp">}}</span>
 
 <span class="x">METAS PARA PRÓXIMO PERÍODO:</span>
 
@@ -584,47 +381,7 @@
 
 <span class="x">________________________</span>
 <span class="x">Assinatura do Colaborador</span>
-</code></pre></div>
-
-<h3>Como Criar Seus Próprios Templates</h3>
-<p><strong>Passo 1: Identifique documentos repetitivos</strong> (1 semana observando)
-- Quais documentos você cria mais de 1x por mês?
-- Anote modelo e frequência</p>
-<p><strong>Passo 2: Extraia estrutura comum</strong> (30min por template)
-- Abra 3-5 versões antigas do mesmo tipo de documento
-- Destaque o que SEMPRE repete
-- Destaque o que VARIA (serêo suas variáveis)</p>
-<p><strong>Passo 3: Crie template genérico</strong> (20min)
-- Google Docs novo
-- Cole estrutura comum
-- Substitua partes variáveis por {{NOME_VARIAVEL}}
-- Use nomes descritivos: {{VALOR_TOTAL}} nêo {{X}}</p>
-<p><strong>Passo 4: Teste</strong> (10min)
-- Faça uma cópia
-- Preencha variáveis manualmente (Ctrl+H)
-- Veja se ficou bom
-- Ajuste formataçêo</p>
-<p><strong>Passo 5: Automatize (opcional mas recomendado)</strong> (1-2h - uma vez só)
-- Use Apps Script (código acima)
-- Conecte com Google Sheets (dados ficam lá)
-- Crie botêo "Gerar Documento"</p>
-<hr />
-<h2>3. IA para Gerar Documentos (Seu Escritor Profissional 24/7)</h2>
-<h3>O Poder da IA para Documentaçêo</h3>
-<p><strong>Cenário real:</strong> Você precisa criar manual de procedimento de 10 páginas para novo processo.</p>
-<p><strong>Antigamente:</strong>
-- 4-6 horas escrevendo
-- Mais 2 horas formatando
-- Mais 1 hora revisando
-- Total: <strong>7-9 horas</strong></p>
-<p><strong>Com IA:</strong>
-- 5 minutos descrevendo processo para IA
-- 30 segundos gerando documento
-- 20 minutos revisando e ajustando
-- Total: <strong>25-30 minutos</strong></p>
-<p><strong>Economia: 6-8 horas</strong> (quase 1 dia de trabalho!).</p>
-<h3>Estrutura de Prompt para Documentos</h3>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">documento</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="n">Relatório</span><span class="o">/</span><span class="n">Manual</span><span class="o">/</span><span class="n">Procedimento</span><span class="o">/</span><span class="n">Apresentaçêo</span><span class="o">/</span><span class="n">etc</span><span class="p">]</span>
+</code></pre></div> <h3>Como Criar Seus Próprios Templates</h3> <p><strong>Passo 1: Identifique documentos repetitivos</strong> (1 semana observando) - Quais documentos você cria mais de 1x por mês? - Anote modelo e frequência</p> <p><strong>Passo 2: Extraia estrutura comum</strong> (30min por template) - Abra 3-5 versões antigas do mesmo tipo de documento - Destaque o que SEMPRE repete - Destaque o que VARIA (serão suas variáveis)</p> <p><strong>Passo 3: Crie template genérico</strong> (20min) - Google Docs novo - Cole estrutura comum - Substitua partes variáveis por {{NOME_VARIAVEL}} - Use nomes descritivos: {{VALOR_TOTAL}} não {{X}}</p> <p><strong>Passo 4: Teste</strong> (10min) - Faça uma cópia - Preencha variáveis manualmente (Ctrl+H) - Veja se ficou bom - Ajuste formatação</p> <p><strong>Passo 5: Automatize (opcional mas recomendado)</strong> (1-2h - uma vez só) - Use Apps Script (código acima) - Conecte com Google Sheets (dados ficam lá) - Crie botão "Gerar Documento"</p> <hr> <h2>3. IA para Gerar Documentos (Seu Escritor Profissional 24/7)</h2> <h3>O Poder da IA para Documentação</h3> <p><strong>Cenário real:</strong> Você precisa criar manual de procedimento de 10 páginas para novo processo.</p> <p><strong>Antigamente:</strong> - 4-6 horas escrevendo - Mais 2 horas formatando - Mais 1 hora revisando - Total: <strong>7-9 horas</strong></p> <p><strong>Com IA:</strong> - 5 minutos descrevendo processo para IA - 30 segundos gerando documento - 20 minutos revisando e ajustando - Total: <strong>25-30 minutos</strong></p> <p><strong>Economia: 6-8 horas</strong> (quase 1 dia de trabalho!).</p> <h3>Estrutura de Prompt para Documentos</h3> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">documento</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="n">Relatório</span><span class="o">/</span><span class="n">Manual</span><span class="o">/</span><span class="n">Procedimento</span><span class="o">/</span><span class="n">Apresentação</span><span class="o">/</span><span class="n">etc</span><span class="p">]</span>
 <span class="n">Público</span><span class="o">-</span><span class="n">alvo</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="n">Quem</span><span class="w"> </span><span class="n">vai</span><span class="w"> </span><span class="n">ler</span><span class="o">?</span><span class="w"> </span><span class="n">Técnico</span><span class="o">?</span><span class="w"> </span><span class="n">Executivo</span><span class="o">?</span><span class="w"> </span><span class="n">Cliente</span><span class="o">?</span><span class="p">]</span>
 <span class="nl">Objetivo</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Informar</span><span class="o">/</span><span class="n">Convencer</span><span class="o">/</span><span class="n">Instruir</span><span class="o">/</span><span class="n">Documentar</span><span class="p">]</span>
 <span class="nl">Tom</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Formal</span><span class="o">/</span><span class="n">Técnico</span><span class="o">/</span><span class="n">Acessível</span><span class="o">/</span><span class="n">Persuasivo</span><span class="p">]</span>
@@ -632,13 +389,9 @@
 <span class="n">Estrutura</span><span class="w"> </span><span class="n">desejada</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="n">Tópicos</span><span class="w"> </span><span class="n">principais</span><span class="p">]</span>
 <span class="n">Informações</span><span class="o">-</span><span class="n">chave</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="n">Dados</span><span class="w"> </span><span class="n">específicos</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">incluir</span><span class="p">]</span>
 <span class="n">Formato</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">saída</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="n">Markdown</span><span class="o">/</span><span class="n">Google</span><span class="w"> </span><span class="n">Docs</span><span class="o">/</span><span class="n">Lista</span><span class="o">/</span><span class="n">Prosa</span><span class="p">]</span>
-</code></pre></div>
-
-<h3>10 Prompts para Diferentes Tipos de Documentos</h3>
-<h4>1. Relatório Executivo</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Relatório</span><span class="w"> </span><span class="n">Executivo</span>
+</code></pre></div> <h3>10 Prompts para Diferentes Tipos de Documentos</h3> <h4>1. Relatório Executivo</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Relatório</span><span class="w"> </span><span class="n">Executivo</span>
 <span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Diretoria</span>
-<span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Apresentar</span><span class="w"> </span><span class="n">resultados</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">trimestre</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">solicitar</span><span class="w"> </span><span class="n">aprovaçêo</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">budget</span>
+<span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Apresentar</span><span class="w"> </span><span class="n">resultados</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">trimestre</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">solicitar</span><span class="w"> </span><span class="n">aprovação</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">budget</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Formal</span><span class="o">,</span><span class="w"> </span><span class="n">objetivo</span><span class="o">,</span><span class="w"> </span><span class="n">baseado</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">dados</span>
 <span class="n">Tamanho</span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="o">-</span><span class="mi">3</span><span class="w"> </span><span class="n">páginas</span>
 <span class="n">Estrutura</span><span class="o">:</span>
@@ -646,7 +399,7 @@
 <span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="n">Principais</span><span class="w"> </span><span class="n">Métricas</span><span class="w"> </span><span class="o">(</span><span class="n">bullet</span><span class="w"> </span><span class="n">points</span><span class="w"> </span><span class="n">com</span><span class="w"> </span><span class="n">números</span><span class="o">)</span>
 <span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="n">Destaques</span><span class="w"> </span><span class="n">Positivos</span>
 <span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="n">Desafios</span><span class="w"> </span><span class="n">Enfrentados</span>
-<span class="mi">5</span><span class="o">.</span><span class="w"> </span><span class="n">Solicitaçêo</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Budget</span><span class="w"> </span><span class="o">(</span><span class="n">R$</span><span class="w"> </span><span class="mf">50.000</span><span class="w"> </span><span class="n">para</span><span class="w"> </span><span class="n">expansêo</span><span class="o">)</span>
+<span class="mi">5</span><span class="o">.</span><span class="w"> </span><span class="n">Solicitação</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Budget</span><span class="w"> </span><span class="o">(</span><span class="n">R$</span><span class="w"> </span><span class="mf">50.000</span><span class="w"> </span><span class="n">para</span><span class="w"> </span><span class="n">expansão</span><span class="o">)</span>
 <span class="mi">6</span><span class="o">.</span><span class="w"> </span><span class="n">Próximos</span><span class="w"> </span><span class="n">Passos</span>
 
 <span class="n">Informações</span><span class="o">:</span>
@@ -657,10 +410,7 @@
 <span class="o">-</span><span class="w"> </span><span class="n">Budget</span><span class="w"> </span><span class="n">solicitado</span><span class="w"> </span><span class="n">para</span><span class="o">:</span><span class="w"> </span><span class="n">contratar</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">vendedores</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">campanha</span><span class="w"> </span><span class="n">marketing</span>
 
 <span class="n">Gere</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="n">relatório</span><span class="w"> </span><span class="n">completo</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">português</span><span class="o">,</span><span class="w"> </span><span class="n">pronto</span><span class="w"> </span><span class="n">para</span><span class="w"> </span><span class="n">apresentar</span><span class="o">.</span>
-</code></pre></div>
-
-<h4>2. Manual de Processo</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Manual</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Procedimento</span><span class="w"> </span><span class="n">Operacional</span>
+</code></pre></div> <h4>2. Manual de Processo</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Manual</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Procedimento</span><span class="w"> </span><span class="n">Operacional</span>
 <span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Equipe</span><span class="w"> </span><span class="n">operacional</span><span class="w"> </span><span class="o">(</span><span class="n">nível</span><span class="w"> </span><span class="n">técnico</span><span class="w"> </span><span class="n">médio</span><span class="o">)</span>
 <span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Instruir</span><span class="w"> </span><span class="n">passo</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">passo</span><span class="w"> </span><span class="n">como</span><span class="w"> </span><span class="n">realizar</span><span class="w"> </span><span class="n">processo</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">onboarding</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">cliente</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Claro</span><span class="o">,</span><span class="w"> </span><span class="n">didático</span><span class="o">,</span><span class="w"> </span><span class="n">objetivo</span>
@@ -670,25 +420,22 @@
 <span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="n">Pré</span><span class="o">-</span><span class="n">requisitos</span>
 <span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="n">Materiais</span><span class="w"> </span><span class="n">Necessários</span>
 <span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="n">Passo</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">Passo</span><span class="w"> </span><span class="n">Detalhado</span><span class="w"> </span><span class="o">(</span><span class="n">mínimo</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="n">passos</span><span class="o">)</span>
-<span class="mi">5</span><span class="o">.</span><span class="w"> </span><span class="n">Pontos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Atençêo</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Cuidados</span>
+<span class="mi">5</span><span class="o">.</span><span class="w"> </span><span class="n">Pontos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Atenção</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Cuidados</span>
 <span class="mi">6</span><span class="o">.</span><span class="w"> </span><span class="n">O</span><span class="w"> </span><span class="n">Que</span><span class="w"> </span><span class="n">Fazer</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">Caso</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Erro</span>
-<span class="mi">7</span><span class="o">.</span><span class="w"> </span><span class="n">Checklist</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Validaçêo</span>
+<span class="mi">7</span><span class="o">.</span><span class="w"> </span><span class="n">Checklist</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Validação</span>
 
 <span class="n">Contexto</span><span class="o">:</span>
-<span class="n">Onboarding</span><span class="w"> </span><span class="n">inclui</span><span class="o">:</span><span class="w"> </span><span class="n">criaçêo</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">conta</span><span class="o">,</span><span class="w"> </span><span class="n">envio</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">documentos</span><span class="o">,</span><span class="w"> </span><span class="n">configuraçêo</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">acesso</span><span class="o">,</span><span class="w"> </span><span class="n">treinamento</span><span class="w"> </span><span class="n">inicial</span><span class="o">.</span>
+<span class="n">Onboarding</span><span class="w"> </span><span class="n">inclui</span><span class="o">:</span><span class="w"> </span><span class="n">criação</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">conta</span><span class="o">,</span><span class="w"> </span><span class="n">envio</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">documentos</span><span class="o">,</span><span class="w"> </span><span class="n">configuração</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">acesso</span><span class="o">,</span><span class="w"> </span><span class="n">treinamento</span><span class="w"> </span><span class="n">inicial</span><span class="o">.</span>
 
 <span class="n">Gere</span><span class="w"> </span><span class="n">manual</span><span class="w"> </span><span class="n">completo</span><span class="o">,</span><span class="w"> </span><span class="n">detalhado</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">prático</span><span class="o">.</span>
-</code></pre></div>
-
-<h4>3. Procedimento Operacional Padrêo (POP)</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Procedimento</span><span class="w"> </span><span class="n">Operacional</span><span class="w"> </span><span class="n">Padrêo</span><span class="w"> </span><span class="o">(</span><span class="n">POP</span><span class="o">)</span>
-<span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Operadores</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">produçêo</span>
+</code></pre></div> <h4>3. Procedimento Operacional Padrão (POP)</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Procedimento</span><span class="w"> </span><span class="n">Operacional</span><span class="w"> </span><span class="n">Padrão</span><span class="w"> </span><span class="o">(</span><span class="n">POP</span><span class="o">)</span>
+<span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Operadores</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">produção</span>
 <span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Padronizar</span><span class="w"> </span><span class="n">processo</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">controle</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">qualidade</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Técnico</span><span class="o">,</span><span class="w"> </span><span class="n">normativo</span><span class="o">,</span><span class="w"> </span><span class="n">preciso</span>
 <span class="n">Tamanho</span><span class="o">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="n">páginas</span>
 <span class="n">Estrutura</span><span class="w"> </span><span class="o">(</span><span class="n">formato</span><span class="w"> </span><span class="n">POP</span><span class="w"> </span><span class="n">oficial</span><span class="o">):</span>
 <span class="mi">1</span><span class="o">.</span><span class="w"> </span><span class="n">Objetivo</span>
-<span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="n">Aplicaçêo</span>
+<span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="n">Aplicação</span>
 <span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="n">Documentos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Referência</span>
 <span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="n">Definições</span>
 <span class="mi">5</span><span class="o">.</span><span class="w"> </span><span class="n">Responsabilidades</span>
@@ -696,13 +443,10 @@
 <span class="mi">7</span><span class="o">.</span><span class="w"> </span><span class="n">Registros</span>
 <span class="mi">8</span><span class="o">.</span><span class="w"> </span><span class="n">Anexos</span>
 
-<span class="n">Processo</span><span class="o">:</span><span class="w"> </span><span class="n">Inspeçêo</span><span class="w"> </span><span class="n">visual</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">peças</span><span class="w"> </span><span class="n">metálicas</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="n">pontos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">verificaçêo</span><span class="o">:</span><span class="w"> </span><span class="n">dimensêo</span><span class="o">,</span><span class="w"> </span><span class="n">acabamento</span><span class="o">,</span><span class="w"> </span><span class="n">marcaçêo</span><span class="o">)</span>
+<span class="n">Processo</span><span class="o">:</span><span class="w"> </span><span class="n">Inspeção</span><span class="w"> </span><span class="n">visual</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">peças</span><span class="w"> </span><span class="n">metálicas</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="n">pontos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">verificação</span><span class="o">:</span><span class="w"> </span><span class="n">dimensão</span><span class="o">,</span><span class="w"> </span><span class="n">acabamento</span><span class="o">,</span><span class="w"> </span><span class="n">marcação</span><span class="o">)</span>
 
 <span class="n">Gere</span><span class="w"> </span><span class="n">POP</span><span class="w"> </span><span class="n">profissional</span><span class="w"> </span><span class="n">seguindo</span><span class="w"> </span><span class="n">normas</span><span class="w"> </span><span class="n">ISO</span><span class="w"> </span><span class="n">se</span><span class="w"> </span><span class="n">possível</span><span class="o">.</span>
-</code></pre></div>
-
-<h4>4. Análise de Dados</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Análise</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Dados</span>
+</code></pre></div> <h4>4. Análise de Dados</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Análise</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Dados</span>
 <span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Gerência</span>
 <span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Analisar</span><span class="w"> </span><span class="n">queda</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="mi">12</span><span class="o">%</span><span class="w"> </span><span class="n">nas</span><span class="w"> </span><span class="n">vendas</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">outubro</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">propor</span><span class="w"> </span><span class="n">ações</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Analítico</span><span class="o">,</span><span class="w"> </span><span class="n">propositivo</span>
@@ -713,22 +457,19 @@
 <span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="n">Principais</span><span class="w"> </span><span class="n">Hipóteses</span><span class="w"> </span><span class="o">(</span><span class="n">mínimo</span><span class="w"> </span><span class="mi">4</span><span class="o">)</span>
 <span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="n">Análise</span><span class="w"> </span><span class="n">Detalhada</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Cada</span><span class="w"> </span><span class="n">Hipótese</span>
 <span class="mi">5</span><span class="o">.</span><span class="w"> </span><span class="n">Conclusões</span>
-<span class="mi">6</span><span class="o">.</span><span class="w"> </span><span class="n">Recomendações</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Açêo</span><span class="w"> </span><span class="o">(</span><span class="n">pelo</span><span class="w"> </span><span class="n">menos</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="n">ações</span><span class="w"> </span><span class="n">concretas</span><span class="o">)</span>
+<span class="mi">6</span><span class="o">.</span><span class="w"> </span><span class="n">Recomendações</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Ação</span><span class="w"> </span><span class="o">(</span><span class="n">pelo</span><span class="w"> </span><span class="n">menos</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="n">ações</span><span class="w"> </span><span class="n">concretas</span><span class="o">)</span>
 
 <span class="n">Dados</span><span class="o">:</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Vendas</span><span class="w"> </span><span class="kd">set</span><span class="o">:</span><span class="w"> </span><span class="n">R$</span><span class="w"> </span><span class="mi">450</span><span class="n">k</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Vendas</span><span class="w"> </span><span class="n">out</span><span class="o">:</span><span class="w"> </span><span class="n">R$</span><span class="w"> </span><span class="mi">396</span><span class="n">k</span><span class="w"> </span><span class="o">(-</span><span class="mi">12</span><span class="o">%)</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Tráfego</span><span class="w"> </span><span class="n">site</span><span class="o">:</span><span class="w"> </span><span class="o">-</span><span class="mi">5</span><span class="o">%</span>
-<span class="o">-</span><span class="w"> </span><span class="n">Taxa</span><span class="w"> </span><span class="n">conversêo</span><span class="o">:</span><span class="w"> </span><span class="o">-</span><span class="mi">8</span><span class="o">%</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Taxa</span><span class="w"> </span><span class="n">conversão</span><span class="o">:</span><span class="w"> </span><span class="o">-</span><span class="mi">8</span><span class="o">%</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Ticket</span><span class="w"> </span><span class="n">médio</span><span class="o">:</span><span class="w"> </span><span class="o">+</span><span class="mi">2</span><span class="o">%</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Principais</span><span class="w"> </span><span class="n">produtos</span><span class="w"> </span><span class="n">afetados</span><span class="o">:</span><span class="w"> </span><span class="n">Categoria</span><span class="w"> </span><span class="n">Premium</span><span class="w"> </span><span class="o">(-</span><span class="mi">25</span><span class="o">%)</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Categoria</span><span class="w"> </span><span class="n">Econômica</span><span class="w"> </span><span class="n">cresceu</span><span class="w"> </span><span class="o">+</span><span class="mi">5</span><span class="o">%</span>
 
 <span class="n">Gere</span><span class="w"> </span><span class="n">análise</span><span class="w"> </span><span class="n">profissional</span><span class="w"> </span><span class="n">com</span><span class="w"> </span><span class="n">insights</span><span class="w"> </span><span class="n">acionáveis</span><span class="o">.</span>
-</code></pre></div>
-
-<h4>5. Apresentaçêo de Resultados</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Apresentaçêo</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">Slides</span><span class="w"> </span><span class="o">(</span><span class="n">roteiro</span><span class="o">)</span>
+</code></pre></div> <h4>5. Apresentação de Resultados</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Apresentação</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">Slides</span><span class="w"> </span><span class="o">(</span><span class="n">roteiro</span><span class="o">)</span>
 <span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="n">comercial</span>
 <span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Motivar</span><span class="w"> </span><span class="n">equipe</span><span class="w"> </span><span class="n">mostrando</span><span class="w"> </span><span class="n">resultados</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lançar</span><span class="w"> </span><span class="n">desafio</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">próximo</span><span class="w"> </span><span class="n">mês</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Inspirador</span><span class="o">,</span><span class="w"> </span><span class="n">energético</span><span class="o">,</span><span class="w"> </span><span class="n">celebratório</span>
@@ -740,41 +481,35 @@
 <span class="n">Slide</span><span class="w"> </span><span class="mi">5</span><span class="o">:</span><span class="w"> </span><span class="n">Cases</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Sucesso</span>
 <span class="n">Slide</span><span class="w"> </span><span class="mi">6</span><span class="o">:</span><span class="w"> </span><span class="n">Lições</span><span class="w"> </span><span class="n">Aprendidas</span>
 <span class="n">Slide</span><span class="w"> </span><span class="mi">7</span><span class="o">:</span><span class="w"> </span><span class="n">Desafios</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">Próximo</span><span class="w"> </span><span class="n">Mês</span>
-<span class="n">Slides</span><span class="w"> </span><span class="mi">8</span><span class="o">-</span><span class="mi">9</span><span class="o">:</span><span class="w"> </span><span class="n">Plano</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Açêo</span>
+<span class="n">Slides</span><span class="w"> </span><span class="mi">8</span><span class="o">-</span><span class="mi">9</span><span class="o">:</span><span class="w"> </span><span class="n">Plano</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Ação</span>
 <span class="n">Slide</span><span class="w"> </span><span class="mi">10</span><span class="o">:</span><span class="w"> </span><span class="n">Meta</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">Mês</span><span class="w"> </span><span class="o">(</span><span class="n">grande</span><span class="o">,</span><span class="w"> </span><span class="n">ousada</span><span class="o">)</span>
 <span class="n">Slide</span><span class="w"> </span><span class="mi">11</span><span class="o">-</span><span class="mi">12</span><span class="o">:</span><span class="w"> </span><span class="n">Mensagem</span><span class="w"> </span><span class="n">Motivacional</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Agradecimento</span>
 
 <span class="n">Dados</span><span class="o">:</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Vendas</span><span class="w"> </span><span class="n">totais</span><span class="o">:</span><span class="w"> </span><span class="n">R$</span><span class="w"> </span><span class="mi">580</span><span class="n">k</span><span class="w"> </span><span class="o">(</span><span class="n">superamos</span><span class="w"> </span><span class="n">meta</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">R$</span><span class="w"> </span><span class="mi">500</span><span class="n">k</span><span class="o">!)</span>
-<span class="o">-</span><span class="w"> </span><span class="n">Top</span><span class="w"> </span><span class="n">vendedor</span><span class="o">:</span><span class="w"> </span><span class="n">Joêo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">R$</span><span class="w"> </span><span class="mi">95</span><span class="n">k</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Top</span><span class="w"> </span><span class="n">vendedor</span><span class="o">:</span><span class="w"> </span><span class="n">João</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">R$</span><span class="w"> </span><span class="mi">95</span><span class="n">k</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Maior</span><span class="w"> </span><span class="n">contrato</span><span class="w"> </span><span class="n">fechado</span><span class="o">:</span><span class="w"> </span><span class="n">R$</span><span class="w"> </span><span class="mi">120</span><span class="n">k</span><span class="w"> </span><span class="o">(</span><span class="n">Cliente</span><span class="w"> </span><span class="n">XPTO</span><span class="o">)</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Meta</span><span class="w"> </span><span class="n">próximo</span><span class="w"> </span><span class="n">mês</span><span class="o">:</span><span class="w"> </span><span class="n">R$</span><span class="w"> </span><span class="mi">650</span><span class="n">k</span>
 
 <span class="n">Gere</span><span class="w"> </span><span class="n">roteiro</span><span class="w"> </span><span class="n">completo</span><span class="w"> </span><span class="n">com</span><span class="w"> </span><span class="n">texto</span><span class="w"> </span><span class="n">sugerido</span><span class="w"> </span><span class="n">para</span><span class="w"> </span><span class="n">cada</span><span class="w"> </span><span class="n">slide</span><span class="o">.</span>
-</code></pre></div>
-
-<h4>6. Resumo Executivo</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Resumo</span><span class="w"> </span><span class="n">Executivo</span>
+</code></pre></div> <h4>6. Resumo Executivo</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Resumo</span><span class="w"> </span><span class="n">Executivo</span>
 <span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">CEO</span>
 <span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Resumir</span><span class="w"> </span><span class="n">documento</span><span class="w"> </span><span class="n">técnico</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="mi">40</span><span class="w"> </span><span class="n">páginas</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">página</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Muito</span><span class="w"> </span><span class="n">objetivo</span><span class="o">,</span><span class="w"> </span><span class="n">estratégico</span>
 <span class="n">Tamanho</span><span class="o">:</span><span class="w"> </span><span class="n">Máximo</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">página</span><span class="w"> </span><span class="o">(</span><span class="mi">300</span><span class="w"> </span><span class="n">palavras</span><span class="o">)</span>
 <span class="n">Estrutura</span><span class="o">:</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Contexto</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="n">linhas</span><span class="o">)</span>
-<span class="o">-</span><span class="w"> </span><span class="n">Principal</span><span class="w"> </span><span class="n">Conclusêo</span><span class="w"> </span><span class="o">(</span><span class="n">destaque</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Principal</span><span class="w"> </span><span class="n">Conclusão</span><span class="w"> </span><span class="o">(</span><span class="n">destaque</span><span class="o">)</span>
 <span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="o">-</span><span class="mi">4</span><span class="w"> </span><span class="n">Pontos</span><span class="w"> </span><span class="n">Críticos</span>
-<span class="o">-</span><span class="w"> </span><span class="n">Recomendaçêo</span><span class="w"> </span><span class="n">Final</span><span class="w"> </span><span class="o">(</span><span class="n">clara</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">direta</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Recomendação</span><span class="w"> </span><span class="n">Final</span><span class="w"> </span><span class="o">(</span><span class="n">clara</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">direta</span><span class="o">)</span>
 
 <span class="n">Documento</span><span class="w"> </span><span class="n">original</span><span class="o">:</span>
 <span class="o">[</span><span class="n">Cole</span><span class="w"> </span><span class="n">aqui</span><span class="w"> </span><span class="n">trecho</span><span class="w"> </span><span class="n">ou</span><span class="w"> </span><span class="n">principais</span><span class="w"> </span><span class="n">pontos</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">documento</span><span class="w"> </span><span class="n">longo</span><span class="o">]</span>
 
-<span class="n">Gere</span><span class="w"> </span><span class="n">resumo</span><span class="w"> </span><span class="n">executivo</span><span class="w"> </span><span class="n">que</span><span class="w"> </span><span class="n">CEO</span><span class="w"> </span><span class="n">possa</span><span class="w"> </span><span class="n">ler</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">minutos</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">tomar</span><span class="w"> </span><span class="n">decisêo</span><span class="o">.</span>
-</code></pre></div>
-
-<h4>7. Ata de Reuniêo</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Ata</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Reuniêo</span>
+<span class="n">Gere</span><span class="w"> </span><span class="n">resumo</span><span class="w"> </span><span class="n">executivo</span><span class="w"> </span><span class="n">que</span><span class="w"> </span><span class="n">CEO</span><span class="w"> </span><span class="n">possa</span><span class="w"> </span><span class="n">ler</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">minutos</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">tomar</span><span class="w"> </span><span class="n">decisão</span><span class="o">.</span>
+</code></pre></div> <h4>7. Ata de Reunião</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Ata</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Reunião</span>
 <span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Participantes</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">gestores</span>
-<span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Documentar</span><span class="w"> </span><span class="n">decisões</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">ações</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">reuniêo</span>
+<span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Documentar</span><span class="w"> </span><span class="n">decisões</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">ações</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">reunião</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Objetivo</span><span class="o">,</span><span class="w"> </span><span class="n">factual</span>
 <span class="n">Tamanho</span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="o">-</span><span class="mi">2</span><span class="w"> </span><span class="n">páginas</span>
 <span class="n">Estrutura</span><span class="o">:</span>
@@ -783,16 +518,13 @@
 <span class="o">-</span><span class="w"> </span><span class="n">Resumo</span><span class="w"> </span><span class="n">das</span><span class="w"> </span><span class="n">discussões</span><span class="w"> </span><span class="o">(</span><span class="n">bullet</span><span class="w"> </span><span class="n">points</span><span class="o">)</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Decisões</span><span class="w"> </span><span class="n">tomadas</span><span class="w"> </span><span class="o">(</span><span class="n">destacar</span><span class="o">)</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Ações</span><span class="w"> </span><span class="n">definidas</span><span class="w"> </span><span class="o">(</span><span class="n">responsável</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">prazo</span><span class="w"> </span><span class="n">para</span><span class="w"> </span><span class="n">cada</span><span class="o">)</span>
-<span class="o">-</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">próxima</span><span class="w"> </span><span class="n">reuniêo</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">próxima</span><span class="w"> </span><span class="n">reunião</span>
 
-<span class="n">Notas</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">reuniêo</span><span class="w"> </span><span class="o">(</span><span class="n">podem</span><span class="w"> </span><span class="n">ser</span><span class="w"> </span><span class="n">bagunçadas</span><span class="o">):</span>
-<span class="o">[</span><span class="n">Cole</span><span class="w"> </span><span class="n">aqui</span><span class="w"> </span><span class="n">suas</span><span class="w"> </span><span class="n">anotações</span><span class="o">/</span><span class="n">transcriçêo</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">reuniêo</span><span class="o">]</span>
+<span class="n">Notas</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">reunião</span><span class="w"> </span><span class="o">(</span><span class="n">podem</span><span class="w"> </span><span class="n">ser</span><span class="w"> </span><span class="n">bagunçadas</span><span class="o">):</span>
+<span class="o">[</span><span class="n">Cole</span><span class="w"> </span><span class="n">aqui</span><span class="w"> </span><span class="n">suas</span><span class="w"> </span><span class="n">anotações</span><span class="o">/</span><span class="n">transcrição</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">reunião</span><span class="o">]</span>
 
 <span class="n">Gere</span><span class="w"> </span><span class="n">ata</span><span class="w"> </span><span class="n">formal</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">organizada</span><span class="o">.</span>
-</code></pre></div>
-
-<h4>8. Proposta de Projeto</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Proposta</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Projeto</span>
+</code></pre></div> <h4>8. Proposta de Projeto</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Proposta</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Projeto</span>
 <span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Cliente</span><span class="w"> </span><span class="n">potencial</span><span class="w"> </span><span class="o">(</span><span class="n">Diretor</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">TI</span><span class="o">)</span>
 <span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Convencer</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">contratar</span><span class="w"> </span><span class="n">nosso</span><span class="w"> </span><span class="n">serviço</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">consultoria</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Profissional</span><span class="o">,</span><span class="w"> </span><span class="n">consultivo</span><span class="o">,</span><span class="w"> </span><span class="n">baseado</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="n">valor</span>
@@ -800,7 +532,7 @@
 <span class="n">Estrutura</span><span class="o">:</span>
 <span class="mi">1</span><span class="o">.</span><span class="w"> </span><span class="n">Sobre</span><span class="w"> </span><span class="n">Nós</span><span class="w"> </span><span class="o">(</span><span class="n">credibilidade</span><span class="o">)</span>
 <span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="n">Entendimento</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">Desafio</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="n">Cliente</span>
-<span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="n">Nossa</span><span class="w"> </span><span class="n">Proposta</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Soluçêo</span>
+<span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="n">Nossa</span><span class="w"> </span><span class="n">Proposta</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Solução</span>
 <span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="n">Metodologia</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Trabalho</span>
 <span class="mi">5</span><span class="o">.</span><span class="w"> </span><span class="n">Entregas</span><span class="w"> </span><span class="n">Detalhadas</span>
 <span class="mi">6</span><span class="o">.</span><span class="w"> </span><span class="n">Timeline</span>
@@ -815,10 +547,7 @@
 <span class="o">-</span><span class="w"> </span><span class="n">Budget</span><span class="w"> </span><span class="n">estimado</span><span class="o">:</span><span class="w"> </span><span class="n">R$</span><span class="w"> </span><span class="mi">80</span><span class="o">-</span><span class="mi">120</span><span class="n">k</span>
 
 <span class="n">Gere</span><span class="w"> </span><span class="n">proposta</span><span class="w"> </span><span class="n">persuasiva</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">profissional</span><span class="o">.</span>
-</code></pre></div>
-
-<h4>9. Comunicado Interno</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Comunicado</span><span class="w"> </span><span class="n">Interno</span>
+</code></pre></div> <h4>9. Comunicado Interno</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Comunicado</span><span class="w"> </span><span class="n">Interno</span>
 <span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Todos</span><span class="w"> </span><span class="n">colaboradores</span>
 <span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Anunciar</span><span class="w"> </span><span class="n">mudança</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">horário</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">funcionamento</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Institucional</span><span class="w"> </span><span class="n">mas</span><span class="w"> </span><span class="n">acessível</span><span class="o">,</span><span class="w"> </span><span class="n">transparente</span>
@@ -840,17 +569,14 @@
 <span class="o">-</span><span class="w"> </span><span class="n">Início</span><span class="o">:</span><span class="w"> </span><span class="mi">01</span><span class="o">/</span><span class="mi">12</span>
 
 <span class="n">Gere</span><span class="w"> </span><span class="n">comunicado</span><span class="w"> </span><span class="n">claro</span><span class="w"> </span><span class="n">que</span><span class="w"> </span><span class="n">minimize</span><span class="w"> </span><span class="n">resistências</span><span class="o">.</span>
-</code></pre></div>
-
-<h4>10. Documento Técnico</h4>
-<div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Documentaçêo</span><span class="w"> </span><span class="n">Técnica</span>
+</code></pre></div> <h4>10. Documento Técnico</h4> <div class="codehilite"><pre><span></span><code><span class="n">Tipo</span><span class="o">:</span><span class="w"> </span><span class="n">Documentação</span><span class="w"> </span><span class="n">Técnica</span>
 <span class="n">Público</span><span class="o">:</span><span class="w"> </span><span class="n">Desenvolvedores</span>
 <span class="n">Objetivo</span><span class="o">:</span><span class="w"> </span><span class="n">Documentar</span><span class="w"> </span><span class="n">API</span><span class="w"> </span><span class="n">REST</span>
 <span class="n">Tom</span><span class="o">:</span><span class="w"> </span><span class="n">Técnico</span><span class="o">,</span><span class="w"> </span><span class="n">preciso</span><span class="o">,</span><span class="w"> </span><span class="n">completo</span>
 <span class="n">Tamanho</span><span class="o">:</span><span class="w"> </span><span class="mi">3</span><span class="o">-</span><span class="mi">4</span><span class="w"> </span><span class="n">páginas</span>
 <span class="n">Estrutura</span><span class="o">:</span>
-<span class="mi">1</span><span class="o">.</span><span class="w"> </span><span class="n">Visêo</span><span class="w"> </span><span class="n">Geral</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">API</span>
-<span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="n">Autenticaçêo</span>
+<span class="mi">1</span><span class="o">.</span><span class="w"> </span><span class="n">Visão</span><span class="w"> </span><span class="n">Geral</span><span class="w"> </span><span class="n">da</span><span class="w"> </span><span class="n">API</span>
+<span class="mi">2</span><span class="o">.</span><span class="w"> </span><span class="n">Autenticação</span>
 <span class="mi">3</span><span class="o">.</span><span class="w"> </span><span class="n">Endpoints</span><span class="w"> </span><span class="o">(</span><span class="n">para</span><span class="w"> </span><span class="n">cada</span><span class="o">:</span><span class="w"> </span><span class="n">método</span><span class="o">,</span><span class="w"> </span><span class="n">URL</span><span class="o">,</span><span class="w"> </span><span class="n">parâmetros</span><span class="o">,</span><span class="w"> </span><span class="n">exemplo</span><span class="w"> </span><span class="n">request</span><span class="o">,</span><span class="w"> </span><span class="n">exemplo</span><span class="w"> </span><span class="n">response</span><span class="o">)</span>
 <span class="mi">4</span><span class="o">.</span><span class="w"> </span><span class="n">Códigos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Erro</span>
 <span class="mi">5</span><span class="o">.</span><span class="w"> </span><span class="n">Rate</span><span class="w"> </span><span class="n">Limiting</span>
@@ -859,129 +585,12 @@
 
 <span class="n">API</span><span class="o">:</span>
 <span class="o">-</span><span class="w"> </span><span class="n">RESTful</span>
-<span class="o">-</span><span class="w"> </span><span class="n">Autenticaçêo</span><span class="w"> </span><span class="n">via</span><span class="w"> </span><span class="n">Bearer</span><span class="w"> </span><span class="n">Token</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Autenticação</span><span class="w"> </span><span class="n">via</span><span class="w"> </span><span class="n">Bearer</span><span class="w"> </span><span class="n">Token</span>
 <span class="o">-</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="n">endpoints</span><span class="w"> </span><span class="n">principais</span><span class="o">:</span><span class="w"> </span><span class="n">listar</span><span class="w"> </span><span class="n">usuários</span><span class="o">,</span><span class="w"> </span><span class="n">criar</span><span class="w"> </span><span class="n">usuário</span><span class="o">,</span><span class="w"> </span><span class="n">atualizar</span><span class="o">,</span><span class="w"> </span><span class="n">deletar</span><span class="o">,</span><span class="w"> </span><span class="n">buscar</span><span class="w"> </span><span class="n">por</span><span class="w"> </span><span class="n">ID</span>
 <span class="o">-</span><span class="w"> </span><span class="n">Retorna</span><span class="w"> </span><span class="n">JSON</span>
 
-<span class="n">Gere</span><span class="w"> </span><span class="n">documentaçêo</span><span class="w"> </span><span class="n">completa</span><span class="w"> </span><span class="n">estilo</span><span class="w"> </span><span class="n">Swagger</span><span class="o">/</span><span class="n">OpenAPI</span><span class="o">.</span>
-</code></pre></div>
-
-<h3>Como Refinar Documentos Gerados por IA</h3>
-<p><strong>Checklist pós-geraçêo:</strong></p>
-<ol>
-<li><strong>Leia criticamente</strong></li>
-<li>IA inventou dados? (remova ou substitua)</li>
-<li>Tom está adequado?</li>
-<li>
-<p>Linguagem natural ou robótica?</p>
-</li>
-<li>
-<p><strong>Personalize</strong></p>
-</li>
-<li>Adicione exemplos específicos da sua empresa</li>
-<li>Ajuste nomes, valores, datas</li>
-<li>
-<p>Inclua jargões/termos internos</p>
-</li>
-<li>
-<p><strong>Formate</strong></p>
-</li>
-<li>Aplique template visual da empresa</li>
-<li>Adicione logo, cores corporativas</li>
-<li>
-<p>Ajuste fontes e tamanhos</p>
-</li>
-<li>
-<p><strong>Valide tecnicamente</strong></p>
-</li>
-<li>Peça para colega revisar</li>
-<li>Confira números e datas</li>
-<li>
-<p>Teste instruções (em caso de manuais)</p>
-</li>
-<li>
-<p><strong>Aprimore prompt</strong></p>
-</li>
-<li>Anote o que ficou faltando</li>
-<li>Melhore prompt para próxima vez</li>
-<li>Crie biblioteca de prompts testados</li>
-</ol>
-<hr />
-<h2>4. Automaçêo de Relatórios (100% no Piloto Automático)</h2>
-<h3>O Santo Graal: Relatório Que Se Faz Sozinho</h3>
-<p><strong>Cenário ideal:</strong>
-- Segunda-feira, 8h da manhê
-- Você abre email
-- Tem relatório semanal completo, formatado, com todos os dados atualizados
-- Você NêO FEZ NADA</p>
-<p><strong>Nêo é sonho. É totalmente possível com:</strong>
-- Google Sheets (dados)
-- Google Docs (template)
-- Apps Script (automaçêo)
-- Zapier (orquestraçêo - opcional)</p>
-<h3>Arquitetura de Relatório Automático</h3>
-<p><strong>Componentes:</strong></p>
-<ol>
-<li><strong>Fonte de Dados</strong> (Google Sheets)</li>
-<li>
-<p>Dados atualizados automaticamente (via IMPORTRANGE, API, Zapier, etc.)</p>
-</li>
-<li>
-<p><strong>Template de Documento</strong> (Google Docs)</p>
-</li>
-<li>
-<p>Estrutura pronta com {{VARIÁVEIS}}</p>
-</li>
-<li>
-<p><strong>Script de Geraçêo</strong> (Apps Script)</p>
-</li>
-<li>Busca dados do Sheets</li>
-<li>Preenche template</li>
-<li>
-<p>Gera documento final</p>
-</li>
-<li>
-<p><strong>Agendamento</strong> (Trigger do Apps Script)</p>
-</li>
-<li>
-<p>Roda automaticamente (ex: toda segunda, 7h)</p>
-</li>
-<li>
-<p><strong>Distribuiçêo</strong> (Apps Script + Gmail)</p>
-</li>
-<li>Envia por email automaticamente</li>
-</ol>
-<h3>Tutorial Completo: Relatório Semanal 100% Automático</h3>
-<h4>Passo 1: Preparar Planilha de Dados</h4>
-<p><strong>Estrutura sugerida (aba "Dados"):</strong></p>
-<table>
-<thead>
-<tr>
-<th>Semana</th>
-<th>Vendas</th>
-<th>Meta</th>
-<th>% Meta</th>
-<th>Novos Clientes</th>
-<th>Observações</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>47</td>
-<td>45000</td>
-<td>50000</td>
-<td>90%</td>
-<td>5</td>
-<td>Boa semana</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Dados podem vir de:</strong>
-- IMPORTRANGE de outras planilhas
-- Zapier (de CRM, e-commerce, etc.)
-- Apps Script (de API externa)</p>
-<h4>Passo 2: Criar Template no Docs</h4>
-<div class="codehilite"><pre><span></span><code><span class="x">RELATÓRIO SEMANAL - SEMANA </span><span class="cp">{{</span><span class="nv">SEMANA</span><span class="cp">}}</span>
+<span class="n">Gere</span><span class="w"> </span><span class="n">documentação</span><span class="w"> </span><span class="n">completa</span><span class="w"> </span><span class="n">estilo</span><span class="w"> </span><span class="n">Swagger</span><span class="o">/</span><span class="n">OpenAPI</span><span class="o">.</span>
+</code></pre></div> <h3>Como Refinar Documentos Gerados por IA</h3> <p><strong>Checklist pós-geração:</strong></p> <ol> <li><strong>Leia criticamente</strong></li> <li>IA inventou dados? (remova ou substitua)</li> <li>Tom está adequado?</li> <li> <p>Linguagem natural ou robótica?</p> </li> <li> <p><strong>Personalize</strong></p> </li> <li>Adicione exemplos específicos da sua empresa</li> <li>Ajuste nomes, valores, datas</li> <li> <p>Inclua jargões/termos internos</p> </li> <li> <p><strong>Formate</strong></p> </li> <li>Aplique template visual da empresa</li> <li>Adicione logo, cores corporativas</li> <li> <p>Ajuste fontes e tamanhos</p> </li> <li> <p><strong>Valide tecnicamente</strong></p> </li> <li>Peça para colega revisar</li> <li>Confira números e datas</li> <li> <p>Teste instruções (em caso de manuais)</p> </li> <li> <p><strong>Aprimore prompt</strong></p> </li> <li>Anote o que ficou faltando</li> <li>Melhore prompt para próxima vez</li> <li>Crie biblioteca de prompts testados</li> </ol> <hr> <h2>4. Automação de Relatórios (100% no Piloto Automático)</h2> <h3>O Santo Graal: Relatório Que Se Faz Sozinho</h3> <p><strong>Cenário ideal:</strong> - Segunda-feira, 8h da manhê - Você abre email - Tem relatório semanal completo, formatado, com todos os dados atualizados - Você Não FEZ NADA</p> <p><strong>Não é sonho. É totalmente possível com:</strong> - Google Sheets (dados) - Google Docs (template) - Apps Script (automação) - Zapier (orquestração - opcional)</p> <h3>Arquitetura de Relatório Automático</h3> <p><strong>Componentes:</strong></p> <ol> <li><strong>Fonte de Dados</strong> (Google Sheets)</li> <li> <p>Dados atualizados automaticamente (via IMPORTRANGE, API, Zapier, etc.)</p> </li> <li> <p><strong>Template de Documento</strong> (Google Docs)</p> </li> <li> <p>Estrutura pronta com {{VARIÁVEIS}}</p> </li> <li> <p><strong>Script de Geração</strong> (Apps Script)</p> </li> <li>Busca dados do Sheets</li> <li>Preenche template</li> <li> <p>Gera documento final</p> </li> <li> <p><strong>Agendamento</strong> (Trigger do Apps Script)</p> </li> <li> <p>Roda automaticamente (ex: toda segunda, 7h)</p> </li> <li> <p><strong>Distribuição</strong> (Apps Script + Gmail)</p> </li> <li>Envia por email automaticamente</li> </ol> <h3>Tutorial Completo: Relatório Semanal 100% Automático</h3> <h4>Passo 1: Preparar Planilha de Dados</h4> <p><strong>Estrutura sugerida (aba "Dados"):</strong></p> <table> <thead> <tr> <th>Semana</th> <th>Vendas</th> <th>Meta</th> <th>% Meta</th> <th>Novos Clientes</th> <th>Observações</th> </tr> </thead> <tbody> <tr> <td>47</td> <td>45000</td> <td>50000</td> <td>90%</td> <td>5</td> <td>Boa semana</td> </tr> </tbody> </table> <p><strong>Dados podem vir de:</strong> - IMPORTRANGE de outras planilhas - Zapier (de CRM, e-commerce, etc.) - Apps Script (de API externa)</p> <h4>Passo 2: Criar Template no Docs</h4> <div class="codehilite"><pre><span></span><code><span class="x">RELATÓRIO SEMANAL - SEMANA </span><span class="cp">{{</span><span class="nv">SEMANA</span><span class="cp">}}</span>
 
 <span class="x">📊 NÚMEROS DA SEMANA</span>
 
@@ -997,12 +606,7 @@
 
 <span class="x">---</span>
 <span class="x">Relatório gerado automaticamente em </span><span class="cp">{{</span><span class="nv">DATA_GERACAO</span><span class="cp">}}</span>
-</code></pre></div>
-
-<p>Salve e copie o ID da URL.</p>
-<h4>Passo 3: Script de Geraçêo</h4>
-<p>No Google Sheets, vá em <strong>Extensões → Apps Script</strong> e cole:</p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">gerarRelatorioSemanal</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <p>Salve e copie o ID da URL.</p> <h4>Passo 3: Script de Geração</h4> <p>No Google Sheets, vá em <strong>Extensões → Apps Script</strong> e cole:</p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">gerarRelatorioSemanal</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="c1">// IDs (substitua pelos seus)</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">TEMPLATE_ID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SEU_TEMPLATE_ID_AQUI&quot;</span><span class="p">;</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">PASTA_DESTINO_ID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ID_DA_PASTA_ONDE_SALVAR&quot;</span><span class="p">;</span>
@@ -1049,7 +653,7 @@
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">corpo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Olá,&lt;br&gt;&lt;br&gt;&quot;</span><span class="w"> </span><span class="o">+</span>
 <span class="w">              </span><span class="s2">&quot;Segue relatório semanal atualizado:&lt;br&gt;&lt;br&gt;&quot;</span><span class="w"> </span><span class="o">+</span>
 <span class="w">              </span><span class="s2">&quot;&lt;a href=&#39;&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">linkRelatorio</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot;&#39;&gt;📄 Clique aqui para visualizar&lt;/a&gt;&lt;br&gt;&lt;br&gt;&quot;</span><span class="w"> </span><span class="o">+</span>
-<span class="w">              </span><span class="s2">&quot;Qualquer dúvida, estou à disposiçêo.&lt;br&gt;&lt;br&gt;&quot;</span><span class="w"> </span><span class="o">+</span>
+<span class="w">              </span><span class="s2">&quot;Qualquer dúvida, estou à disposição.&lt;br&gt;&lt;br&gt;&quot;</span><span class="w"> </span><span class="o">+</span>
 <span class="w">              </span><span class="s2">&quot;Atenciosamente,&lt;br&gt;&quot;</span><span class="w"> </span><span class="o">+</span>
 <span class="w">              </span><span class="s2">&quot;Sistema Automático&quot;</span><span class="p">;</span>
 
@@ -1059,44 +663,7 @@
 <span class="w">    </span><span class="nx">htmlBody</span><span class="o">:</span><span class="w"> </span><span class="nx">corpo</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<h4>Passo 4: Agendar Execuçêo Automática</h4>
-<ol>
-<li>No Apps Script, clique no ícone do <strong>Relógio</strong> (Acionadores)</li>
-<li>"Adicionar acionador"</li>
-<li>Configurar:</li>
-<li>Funçêo: <code>gerarRelatorioSemanal</code></li>
-<li>Origem do evento: <strong>Acionado por tempo</strong></li>
-<li>Tipo: <strong>Acionador de timer semanal</strong></li>
-<li>Dia da semana: <strong>Segunda-feira</strong></li>
-<li>Hora do dia: <strong>7h às 8h</strong></li>
-<li>Salvar</li>
-</ol>
-<p><strong>Pronto!</strong> Agora toda segunda-feira, entre 7h-8h:
-1. Script busca dados da semana
-2. Gera relatório preenchido
-3. Salva no Drive
-4. Envia por email para equipe</p>
-<p><strong>Você nêo faz NADA. Automático pra sempre.</strong></p>
-<h3>Mais Exemplos de Relatórios Automáticos</h3>
-<p><strong>1. Relatório de Vendas Diário</strong>
-- Trigger: Todo dia, 18h
-- Dados: Vendas do dia (de CRM ou e-commerce)
-- Envia: Para gerente comercial</p>
-<p><strong>2. Resumo Mensal Executivo</strong>
-- Trigger: Dia 1 de cada mês, 8h
-- Dados: Consolidado do mês anterior
-- Envia: Para diretoria</p>
-<p><strong>3. Status de Projetos (Semanal)</strong>
-- Trigger: Sexta-feira, 16h
-- Dados: Tarefas concluídas/pendentes (de Trello/Asana via Zapier)
-- Envia: Para gerente de projetos</p>
-<hr />
-<h2>5. Organizaçêo e Versionamento (Nunca Mais "final_v9_AGORA_VAI_MESMO.docx")</h2>
-<h3>O Caos dos Arquivos</h3>
-<p><strong>Cenário real que você já viveu:</strong></p>
-<div class="codehilite"><pre><span></span><code>Pasta &quot;Propostas Cliente XPTO&quot;:
+</code></pre></div> <h4>Passo 4: Agendar Execução Automática</h4> <ol> <li>No Apps Script, clique no ícone do <strong>Relógio</strong> (Acionadores)</li> <li>"Adicionar acionador"</li> <li>Configurar:</li> <li>Função: <code>gerarRelatorioSemanal</code></li> <li>Origem do evento: <strong>Acionado por tempo</strong></li> <li>Tipo: <strong>Acionador de timer semanal</strong></li> <li>Dia da semana: <strong>Segunda-feira</strong></li> <li>Hora do dia: <strong>7h às 8h</strong></li> <li>Salvar</li> </ol> <p><strong>Pronto!</strong> Agora toda segunda-feira, entre 7h-8h: 1. Script busca dados da semana 2. Gera relatório preenchido 3. Salva no Drive 4. Envia por email para equipe</p> <p><strong>Você não faz NADA. Automático pra sempre.</strong></p> <h3>Mais Exemplos de Relatórios Automáticos</h3> <p><strong>1. Relatório de Vendas Diário</strong> - Trigger: Todo dia, 18h - Dados: Vendas do dia (de CRM ou e-commerce) - Envia: Para gerente comercial</p> <p><strong>2. Resumo Mensal Executivo</strong> - Trigger: Dia 1 de cada mês, 8h - Dados: Consolidado do mês anterior - Envia: Para diretoria</p> <p><strong>3. Status de Projetos (Semanal)</strong> - Trigger: Sexta-feira, 16h - Dados: Tarefas concluídas/pendentes (de Trello/Asana via Zapier) - Envia: Para gerente de projetos</p> <hr> <h2>5. Organização e Versionamento (Nunca Mais "final_v9_AGORA_VAI_MESMO.docx")</h2> <h3>O Caos dos Arquivos</h3> <p><strong>Cenário real que você já viveu:</strong></p> <div class="codehilite"><pre><span></span><code>Pasta &quot;Propostas Cliente XPTO&quot;:
 <span class="k">-</span> Proposta_XPTO.docx
 <span class="k">-</span> Proposta_XPTO_v2.docx
 <span class="k">-</span> Proposta_XPTO_final.docx
@@ -1104,39 +671,17 @@
 <span class="k">-</span> Proposta_XPTO_final_APROVADA.docx
 <span class="k">-</span> Proposta_XPTO_final_APROVADA_ajustes.docx
 <span class="k">-</span> Proposta_XPTO_ESSA_É_A_BOA.docx
-</code></pre></div>
-
-<p><strong>E você nêo lembra qual é a versêo certa.</strong></p>
-<h3>Regras de Ouro de Nomenclatura</h3>
-<p><strong>Formato padrêo:</strong></p>
-<div class="codehilite"><pre><span></span><code>TIPO_Cliente-Projeto_YYYY-MM-DD_Versao.extensao
-</code></pre></div>
-
-<p><strong>Exemplos:</strong></p>
-<div class="codehilite"><pre><span></span><code>Proposta_ACME-SitNovo_2024-11-15_v1.docx
+</code></pre></div> <p><strong>E você não lembra qual é a versão certa.</strong></p> <h3>Regras de Ouro de Nomenclatura</h3> <p><strong>Formato padrão:</strong></p> <div class="codehilite"><pre><span></span><code>TIPO_Cliente-Projeto_YYYY-MM-DD_Versao.extensao
+</code></pre></div> <p><strong>Exemplos:</strong></p> <div class="codehilite"><pre><span></span><code>Proposta_ACME-SitNovo_2024-11-15_v1.docx
 Contrato_XYZ-Consultoria_2024-11-20_Final.pdf
 Relatorio_VendasNovembro_2024-12-01_v3.docx
-</code></pre></div>
-
-<p><strong>Componentes:</strong>
-1. <strong>TIPO:</strong> Proposta, Contrato, Relatório, Apresentaçêo, etc.
-2. <strong>Cliente/Projeto:</strong> Nome curto e claro
-3. <strong>Data:</strong> Formato YYYY-MM-DD (ordena cronologicamente automaticamente)
-4. <strong>Versêo:</strong> v1, v2, v3 ou Final, Revisao, Aprovado
-5. <strong>Extensêo:</strong> .docx, .pdf, .pptx</p>
-<p><strong>Vantagens:</strong>
-- Ordem cronológica automática
-- Fácil identificar tipo e cliente
-- Versêo clara</p>
-<h3>Google Drive: Organizaçêo Automática</h3>
-<h4>Estrutura de Pastas Recomendada</h4>
-<div class="codehilite"><pre><span></span><code>📁 Drive da Empresa
+</code></pre></div> <p><strong>Componentes:</strong> 1. <strong>TIPO:</strong> Proposta, Contrato, Relatório, Apresentação, etc. 2. <strong>Cliente/Projeto:</strong> Nome curto e claro 3. <strong>Data:</strong> Formato YYYY-MM-DD (ordena cronologicamente automaticamente) 4. <strong>Versão:</strong> v1, v2, v3 ou Final, Revisao, Aprovado 5. <strong>Extensão:</strong> .docx, .pdf, .pptx</p> <p><strong>Vantagens:</strong> - Ordem cronológica automática - Fácil identificar tipo e cliente - Versão clara</p> <h3>Google Drive: Organização Automática</h3> <h4>Estrutura de Pastas Recomendada</h4> <div class="codehilite"><pre><span></span><code>📁 Drive da Empresa
 ├── 📁 01_Clientes
 │   ├── 📁 Cliente_ACME
 │   │   ├── 📁 Propostas
 │   │   ├── 📁 Contratos
 │   │   ├── 📁 Projetos
-│   │   └── 📁 Comunicaçêo
+│   │   └── 📁 Comunicação
 │   └── 📁 Cliente_XYZ
 ├── 📁 02_Projetos
 │   ├── 📁 Projeto_Alpha
@@ -1147,16 +692,7 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 │   └── 📁 Templates
 ├── 📁 04_Administrativo
 └── 📁 05_Arquivados
-</code></pre></div>
-
-<p><strong>Dicas:</strong>
-- Prefixos numéricos mantêm ordem
-- Máximo 3 níveis de profundidade
-- Nomes curtos e claros
-- Pasta "Arquivados" para projetos finalizados</p>
-<h4>Automatizar Organizaçêo com Apps Script</h4>
-<p><strong>Exemplo: Mover arquivos automaticamente</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">organizarArquivosPorTipo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <p><strong>Dicas:</strong> - Prefixos numéricos mantêm ordem - Máximo 3 níveis de profundidade - Nomes curtos e claros - Pasta "Arquivados" para projetos finalizados</p> <h4>Automatizar Organização com Apps Script</h4> <p><strong>Exemplo: Mover arquivos automaticamente</strong></p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">organizarArquivosPorTipo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">pastaOrigem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DriveApp</span><span class="p">.</span><span class="nx">getFolderById</span><span class="p">(</span><span class="s2">&quot;ID_PASTA_BAGUNÇADA&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">pastaPropostas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DriveApp</span><span class="p">.</span><span class="nx">getFolderById</span><span class="p">(</span><span class="s2">&quot;ID_PASTA_PROPOSTAS&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">pastaRelatorios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DriveApp</span><span class="p">.</span><span class="nx">getFolderById</span><span class="p">(</span><span class="s2">&quot;ID_PASTA_RELATORIOS&quot;</span><span class="p">);</span>
@@ -1178,28 +714,7 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<p><strong>Configure para rodar 1x por dia e mantém Drive sempre organizado.</strong></p>
-<h3>Versionamento Nativo do Google Docs</h3>
-<p><strong>Vantagem:</strong> Google Docs/Sheets salva TODAS as versões automaticamente.</p>
-<p><strong>Como acessar:</strong>
-1. Arquivo → Histórico de versões → Ver histórico de versões
-2. Veja todas alterações com data/hora/autor
-3. Restaure versêo antiga com 1 clique</p>
-<p><strong>Nunca mais precisa de "v2", "v3", "final"</strong> → Sempre edita o mesmo arquivo, Google guarda histórico.</p>
-<p><strong>Nomear versões importantes:</strong>
-1. Arquivo → Histórico de versões
-2. Clique nos 3 pontinhos ao lado de versêo
-3. "Nomear esta versêo": Ex: "Aprovado pelo Cliente"</p>
-<h3>Backup Automático</h3>
-<p><strong>Google Drive JÁ FAZ backup</strong>, mas para segurança extra:</p>
-<p><strong>Opçêo 1: Google Takeout (Backup manual periódico)</strong>
-1. takeout.google.com
-2. Selecione "Drive"
-3. Baixe ZIP com tudo</p>
-<p><strong>Opçêo 2: Apps Script (Backup seletivo)</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">backupPastaImportante</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <p><strong>Configure para rodar 1x por dia e mantém Drive sempre organizado.</strong></p> <h3>Versionamento Nativo do Google Docs</h3> <p><strong>Vantagem:</strong> Google Docs/Sheets salva TODAS as versões automaticamente.</p> <p><strong>Como acessar:</strong> 1. Arquivo → Histórico de versões → Ver histórico de versões 2. Veja todas alterações com data/hora/autor 3. Restaure versão antiga com 1 clique</p> <p><strong>Nunca mais precisa de "v2", "v3", "final"</strong> → Sempre edita o mesmo arquivo, Google guarda histórico.</p> <p><strong>Nomear versões importantes:</strong> 1. Arquivo → Histórico de versões 2. Clique nos 3 pontinhos ao lado de versão 3. "Nomear esta versão": Ex: "Aprovado pelo Cliente"</p> <h3>Backup Automático</h3> <p><strong>Google Drive JÁ FAZ backup</strong>, mas para segurança extra:</p> <p><strong>Opção 1: Google Takeout (Backup manual periódico)</strong> 1. takeout.google.com 2. Selecione "Drive" 3. Baixe ZIP com tudo</p> <p><strong>Opção 2: Apps Script (Backup seletivo)</strong></p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">backupPastaImportante</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">pastaOrigem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DriveApp</span><span class="p">.</span><span class="nx">getFolderById</span><span class="p">(</span><span class="s2">&quot;ID_PASTA_IMPORTANTE&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">pastaBackup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DriveApp</span><span class="p">.</span><span class="nx">getFolderById</span><span class="p">(</span><span class="s2">&quot;ID_PASTA_BACKUP&quot;</span><span class="p">);</span>
 
@@ -1212,20 +727,7 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 <span class="w">    </span><span class="nx">arquivo</span><span class="p">.</span><span class="nx">makeCopy</span><span class="p">(</span><span class="nx">nomeCopia</span><span class="p">,</span><span class="w"> </span><span class="nx">pastaBackup</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<p><strong>Configure para rodar semanalmente.</strong></p>
-<h3>Compartilhamento Inteligente</h3>
-<p><strong>Níveis de permissêo:</strong>
-- <strong>Visualizador:</strong> Só vê (clientes externos)
-- <strong>Comentador:</strong> Vê + comenta (revisores)
-- <strong>Editor:</strong> Edita (equipe interna)</p>
-<p><strong>Compartilhar com link:</strong>
-- Botêo "Compartilhar" → "Obter link"
-- Escolha permissêo
-- Copie link</p>
-<p><strong>Automatizar compartilhamento via Script:</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">compartilharComCliente</span><span class="p">(</span><span class="nx">arquivoId</span><span class="p">,</span><span class="w"> </span><span class="nx">emailCliente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <p><strong>Configure para rodar semanalmente.</strong></p> <h3>Compartilhamento Inteligente</h3> <p><strong>Níveis de permissão:</strong> - <strong>Visualizador:</strong> Só vê (clientes externos) - <strong>Comentador:</strong> Vê + comenta (revisores) - <strong>Editor:</strong> Edita (equipe interna)</p> <p><strong>Compartilhar com link:</strong> - Botão "Compartilhar" → "Obter link" - Escolha permissão - Copie link</p> <p><strong>Automatizar compartilhamento via Script:</strong></p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">compartilharComCliente</span><span class="p">(</span><span class="nx">arquivoId</span><span class="p">,</span><span class="w"> </span><span class="nx">emailCliente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">arquivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DriveApp</span><span class="p">.</span><span class="nx">getFileById</span><span class="p">(</span><span class="nx">arquivoId</span><span class="p">);</span>
 <span class="w">  </span><span class="nx">arquivo</span><span class="p">.</span><span class="nx">addViewer</span><span class="p">(</span><span class="nx">emailCliente</span><span class="p">);</span>
 
@@ -1237,24 +739,7 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 <span class="w">    </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Olá, segue documento: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">link</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<hr />
-<h2>6. Apresentações Automatizadas (Slides que Se Fazem Sozinhos)</h2>
-<h3>Google Slides + Dados Dinâmicos</h3>
-<p><strong>Conceito:</strong> Apresentaçêo conectada a planilha → Números se atualizam automaticamente.</p>
-<p><strong>Como fazer (manualmente):</strong>
-1. Crie apresentaçêo
-2. Insira → Gráfico → "De Planilhas"
-3. Selecione Google Sheets
-4. Escolha intervalo
-5. Insere gráfico vinculado</p>
-<p><strong>Quando dados mudarem na planilha:</strong>
-- Abra apresentaçêo
-- Clique no gráfico
-- "Atualizar" → Pronto!</p>
-<p><strong>Automatizar atualizaçêo via Apps Script:</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">atualizarGraficosSlides</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <hr> <h2>6. Apresentações Automatizadas (Slides que Se Fazem Sozinhos)</h2> <h3>Google Slides + Dados Dinâmicos</h3> <p><strong>Conceito:</strong> Apresentação conectada a planilha → Números se atualizam automaticamente.</p> <p><strong>Como fazer (manualmente):</strong> 1. Crie apresentação 2. Insira → Gráfico → "De Planilhas" 3. Selecione Google Sheets 4. Escolha intervalo 5. Insere gráfico vinculado</p> <p><strong>Quando dados mudarem na planilha:</strong> - Abra apresentação - Clique no gráfico - "Atualizar" → Pronto!</p> <p><strong>Automatizar atualização via Apps Script:</strong></p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">atualizarGraficosSlides</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">apresentacaoId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ID_DA_SUA_APRESENTACAO&quot;</span><span class="p">;</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">apresentacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">SlidesApp</span><span class="p">.</span><span class="nx">openById</span><span class="p">(</span><span class="nx">apresentacaoId</span><span class="p">);</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">slides</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">apresentacao</span><span class="p">.</span><span class="nx">getSlides</span><span class="p">();</span>
@@ -1266,31 +751,13 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 <span class="w">    </span><span class="p">});</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<p><strong>Configure para rodar antes de apresentações importantes.</strong></p>
-<h3>Templates Reutilizáveis</h3>
-<p><strong>Crie biblioteca de slides padrêo:</strong></p>
-<ul>
-<li>Slide de Capa</li>
-<li>Slide de Agenda</li>
-<li>Slide de Números (2 métricas)</li>
-<li>Slide de Números (4 métricas)</li>
-<li>Slide de Gráfico Grande</li>
-<li>Slide de Tabela</li>
-<li>Slide de Citaçêo</li>
-<li>Slide de Agradecimento</li>
-</ul>
-<p><strong>Mantenha em apresentaçêo "Master Template" e copie quando precisar.</strong></p>
-<h3>Gerar Slides com IA (Apps Script + OpenAI API)</h3>
-<p><strong>Script avançado (exemplo conceitual):</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">gerarApresentacaoComIA</span><span class="p">(</span><span class="nx">tema</span><span class="p">,</span><span class="w"> </span><span class="nx">slides</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <p><strong>Configure para rodar antes de apresentações importantes.</strong></p> <h3>Templates Reutilizáveis</h3> <p><strong>Crie biblioteca de slides padrão:</strong></p> <ul> <li>Slide de Capa</li> <li>Slide de Agenda</li> <li>Slide de Números (2 métricas)</li> <li>Slide de Números (4 métricas)</li> <li>Slide de Gráfico Grande</li> <li>Slide de Tabela</li> <li>Slide de Citação</li> <li>Slide de Agradecimento</li> </ul> <p><strong>Mantenha em apresentação "Master Template" e copie quando precisar.</strong></p> <h3>Gerar Slides com IA (Apps Script + OpenAI API)</h3> <p><strong>Script avançado (exemplo conceitual):</strong></p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">gerarApresentacaoComIA</span><span class="p">(</span><span class="nx">tema</span><span class="p">,</span><span class="w"> </span><span class="nx">slides</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="c1">// 1. Gerar roteiro com ChatGPT</span>
-<span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Crie roteiro de apresentaçêo sobre: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">tema</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot;. &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">slides</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot; slides.&quot;</span><span class="p">;</span>
-<span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">roteiro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">chamarChatGPT</span><span class="p">(</span><span class="nx">prompt</span><span class="p">);</span><span class="w"> </span><span class="c1">// Funçêo que chama API OpenAI</span>
+<span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Crie roteiro de apresentação sobre: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">tema</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot;. &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">slides</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot; slides.&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">roteiro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">chamarChatGPT</span><span class="p">(</span><span class="nx">prompt</span><span class="p">);</span><span class="w"> </span><span class="c1">// Função que chama API OpenAI</span>
 
-<span class="w">  </span><span class="c1">// 2. Criar apresentaçêo em branco</span>
-<span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">apresentacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">SlidesApp</span><span class="p">.</span><span class="nx">create</span><span class="p">(</span><span class="s2">&quot;Apresentaçêo - &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">tema</span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// 2. Criar apresentação em branco</span>
+<span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">apresentacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">SlidesApp</span><span class="p">.</span><span class="nx">create</span><span class="p">(</span><span class="s2">&quot;Apresentação - &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">tema</span><span class="p">);</span>
 
 <span class="w">  </span><span class="c1">// 3. Para cada slide do roteiro, criar slide real</span>
 <span class="w">  </span><span class="c1">// (parsear resposta da IA e criar slides)</span>
@@ -1319,186 +786,8 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">getContentText</span><span class="p">());</span>
 <span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">json</span><span class="p">.</span><span class="nx">choices</span><span class="p">[</span><span class="mf">0</span><span class="p">].</span><span class="nx">message</span><span class="p">.</span><span class="nx">content</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<hr />
-<h2>7. Exercícios Práticos (Implemente HOJE!)</h2>
-<h3>Exercício 1: Criar 3 Templates (60 minutos)</h3>
-<p><strong>Tarefa:</strong> Identifique 3 documentos que você cria repetidamente e crie templates.</p>
-<p><strong>Sugestões:</strong>
-1. Relatório semanal/mensal
-2. Ata de reuniêo
-3. Email padrêo de envio</p>
-<p><strong>Passo a passo:</strong>
-1. Escolha os 3 tipos
-2. Para cada um:
-   - Abra 2-3 versões antigas
-   - Identifique estrutura comum
-   - Crie Google Doc com {{VARIÁVEIS}}
-   - Salve na pasta "Templates"
-   - Nomeie: "TEMPLATE - [tipo]"</p>
-<p><strong>Checklist:</strong>
-- [ ] 3 templates criados
-- [ ] Salvos em pasta organizada
-- [ ] Testou usar 1 deles</p>
-<h3>Exercício 2: Automatizar 1 Relatório (90 minutos)</h3>
-<p><strong>Tarefa:</strong> Escolha 1 relatório que você faz toda semana/mês e automatize.</p>
-<p><strong>Passo a passo:</strong>
-1. Crie planilha com dados necessários
-2. Crie template do relatório em Docs
-3. Copie script de geraçêo (adapte do exemplo acima)
-4. Teste rodar manualmente
-5. (Opcional) Configure trigger para rodar automaticamente</p>
-<p><strong>Checklist:</strong>
-- [ ] Planilha de dados criada
-- [ ] Template pronto
-- [ ] Script funcionando
-- [ ] Testado geraçêo de 1 relatório</p>
-<h3>Exercício 3: Gerar 1 Documento com IA (30 minutos)</h3>
-<p><strong>Tarefa:</strong> Use ChatGPT para gerar um documento completo.</p>
-<p><strong>Opções:</strong>
-- Manual de procedimento
-- Análise de dados
-- Proposta
-- Apresentaçêo (roteiro)</p>
-<p><strong>Passo a passo:</strong>
-1. Escolha tipo de documento
-2. Escreva prompt detalhado (use templates acima)
-3. Gere no ChatGPT
-4. Copie para Google Docs
-5. Revise e ajuste
-6. Formate</p>
-<p><strong>Checklist:</strong>
-- [ ] Documento gerado
-- [ ] Revisado e personalizado
-- [ ] Formatado profissionalmente
-- [ ] Comparado tempo gasto vs. fazer manual</p>
-<hr />
-<h2>8. Dicas Avançadas de Produtividade em Documentaçêo</h2>
-<h3>Atalhos Essenciais do Google Docs (Economize Horas)</h3>
-<p><strong>Navegaçêo:</strong>
-- <code>Ctrl + Alt + N/P</code> - Próximo/Anterior comentário
-- <code>Ctrl + Alt + M</code> - Inserir comentário
-- <code>Ctrl + Alt + Shift + H</code> - Ver histórico de revisões
-- <code>Ctrl + F</code> - Buscar texto
-- <code>Ctrl + H</code> - Buscar e substituir</p>
-<p><strong>Formataçêo rápida:</strong>
-- <code>Ctrl + Alt + 1/2/3</code> - Título 1, 2, 3
-- <code>Ctrl + Alt + 0</code> - Texto normal
-- <code>Ctrl + B/I/U</code> - Negrito/Itálico/Sublinhado
-- <code>Ctrl + K</code> - Inserir link
-- <code>Ctrl + Shift + V</code> - Colar sem formataçêo</p>
-<p><strong>Produtividade:</strong>
-- <code>Ctrl + /</code> - Buscar nos menus (super útil!)
-- <code>Ctrl + Alt + C</code> - Contar palavras
-- <code>Ctrl + Enter</code> - Quebra de página
-- <code>@</code> - Mencionar pessoa ou inserir item especial</p>
-<p><strong>Truque ninja: Comandos de voz (Chrome)</strong>
-1. Ferramentas → Digitaçêo por voz
-2. Fale em português
-3. Comandos: "Novo parágrafo", "Ponto", "Vírgula", "Selecionar tudo"</p>
-<p><strong>Resultado:</strong> Ditar documento 3x mais rápido que digitar.</p>
-<h3>Uso de Variáveis e Macros no Google Docs</h3>
-<p>Embora Google Docs nêo tenha macros VBA como Excel, você pode criar "pseudo-variáveis" com Building Blocks (blocos de construçêo).</p>
-<p><strong>Método 1: Blocos Reutilizáveis</strong></p>
-<ol>
-<li>Escreva trecho que usa muito (assinatura, rodapé, seçêo padrêo)</li>
-<li>Selecione o texto</li>
-<li>Ferramentas → Blocos de construçêo → Salvar como bloco</li>
-<li>Dê um nome (ex: "assinatura_padrao")</li>
-</ol>
-<p><strong>Para usar:</strong>
-1. Digite <code>@</code> no documento
-2. Comece a digitar o nome do bloco
-3. Selecione e insere automaticamente</p>
-<p><strong>Exemplo de uso:</strong>
-- Assinatura de email
-- Rodapé com disclaimer legal
-- Seções padrêo de relatórios</p>
-<h3>Colaboraçêo Inteligente: Comentários e Sugestões</h3>
-<p><strong>Tipos de ediçêo:</strong></p>
-<ol>
-<li><strong>Modo Ediçêo (padrêo):</strong> Altera direto</li>
-<li><strong>Modo Sugestêo:</strong> Mudanças ficam como propostas</li>
-<li><strong>Modo Visualizaçêo:</strong> Só lê</li>
-</ol>
-<p><strong>Para trocar:</strong> Botêo no canto superior direito (lápis/caneta)</p>
-<p><strong>Melhores práticas de colaboraçêo:</strong></p>
-<p><strong>Para revisor:</strong>
-- Use modo Sugestêo para mudanças estruturais
-- Use Comentários para dúvidas/discussões
-- Mencione pessoa (@nome) para notificar</p>
-<p><strong>Para autor:</strong>
-- Aceite/Rejeite sugestões (nêo deixe acumular)
-- Responda comentários
-- Resolva discussões quando concluídas</p>
-<p><strong>Atalho para aceitar todas sugestões:</strong>
-1. Ferramentas → Revisar sugestões
-2. Use setas ou <code>J/K</code> para navegar
-3. <code>A</code> aceita, <code>R</code> rejeita</p>
-<p><strong>Histórico de versões:</strong>
-- Arquivo → Histórico de versões → Ver histórico
-- Restaure versões antigas com 1 clique
-- Nomeie versões importantes: "Aprovado pelo cliente"</p>
-<h3>Automatizaçêo com Add-ons Úteis</h3>
-<p><strong>1. Autocomplete (autocorretor inteligente)</strong>
-- Corrige erros comuns automaticamente
-- Aprende com seu estilo de escrita</p>
-<p><strong>2. Remove Line Breaks</strong>
-- Remove quebras de linha extras ao colar texto
-- Útil quando copia de PDF</p>
-<p><strong>3. Doc Tools</strong>
-- Encontrar e substituir avançado (suporta regex)
-- Capitalizar textos
-- Remover espaços extras</p>
-<p><strong>4. Table Formatter</strong>
-- Formata tabelas automaticamente
-- Aplica estilos consistentes</p>
-<p><strong>Como instalar:</strong>
-1. Extensões → Complementos → Obter complementos
-2. Busque pelo nome
-3. Instale
-4. Use pelo menu Extensões</p>
-<h3>Geraçêo de Sumário Automático</h3>
-<p><strong>Para documentos longos (&gt; 5 páginas):</strong></p>
-<p><strong>Passo 1: Use estilos de título corretamente</strong>
-- Título 1 para capítulos principais
-- Título 2 para seções
-- Título 3 para subseções</p>
-<p><strong>Passo 2: Inserir sumário</strong>
-1. Clique onde quer o sumário
-2. Inserir → Sumário
-3. Escolha estilo (com links ou com números de página)</p>
-<p><strong>Vantagem:</strong> Sumário atualiza automaticamente quando você:
-- Adiciona/remove seções
-- Renomeia títulos
-- Reorganiza documento</p>
-<p><strong>Para atualizar:</strong> Clique no sumário → Atualizar</p>
-<h3>Campos Dinâmicos (Datas, Número de Páginas, etc.)</h3>
-<p><strong>Inserir data que atualiza automaticamente:</strong>
-1. Inserir → Data e hora
-2. Escolha se quer que atualize sempre ou fique fixa</p>
-<p><strong>Inserir número de páginas:</strong>
-1. Inserir → Número de páginas → Contagem de páginas
-2. Ou: <code>Inserir → Cabeçalhos e rodapés → Número da página</code></p>
-<p><strong>Campos úteis:</strong>
-- Contagem de palavras (atualiza automaticamente)
-- Número de página atual / total de páginas
-- Título do documento (se mudar título, atualiza em todos lugares)</p>
-<p><strong>Exemplo de rodapé profissional:</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="p">[</span><span class="n">Nome</span><span class="w"> </span><span class="n">Empresa</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Confidencial</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Página</span><span class="w"> </span><span class="p">[</span><span class="n">X</span><span class="p">]</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="p">[</span><span class="n">Y</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Atualizado</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="p">[</span><span class="n">DD</span><span class="o">/</span><span class="n">MM</span><span class="o">/</span><span class="n">AAAA</span><span class="p">]</span>
-</code></pre></div>
-
-<p>Insira os campos automaticamente:
-- Nome Empresa: digite manualmente
-- "Página X de Y": Inserir → Número de páginas
-- Data: Inserir → Data</p>
-<h3>Conversêo e Exportaçêo Inteligente</h3>
-<p><strong>Exportar para PDF com opções:</strong></p>
-<p><strong>Método 1: Básico</strong>
-- Arquivo → Download → PDF</p>
-<p><strong>Método 2: Avançado (Apps Script para múltiplos documentos)</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">exportarParaPDF</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <hr> <h2>7. Exercícios Práticos (Implemente HOJE!)</h2> <h3>Exercício 1: Criar 3 Templates (60 minutos)</h3> <p><strong>Tarefa:</strong> Identifique 3 documentos que você cria repetidamente e crie templates.</p> <p><strong>Sugestões:</strong> 1. Relatório semanal/mensal 2. Ata de reunião 3. Email padrão de envio</p> <p><strong>Passo a passo:</strong> 1. Escolha os 3 tipos 2. Para cada um: - Abra 2-3 versões antigas - Identifique estrutura comum - Crie Google Doc com {{VARIÁVEIS}} - Salve na pasta "Templates" - Nomeie: "TEMPLATE - [tipo]"</p> <p><strong>Checklist:</strong> - [ ] 3 templates criados - [ ] Salvos em pasta organizada - [ ] Testou usar 1 deles</p> <h3>Exercício 2: Automatizar 1 Relatório (90 minutos)</h3> <p><strong>Tarefa:</strong> Escolha 1 relatório que você faz toda semana/mês e automatize.</p> <p><strong>Passo a passo:</strong> 1. Crie planilha com dados necessários 2. Crie template do relatório em Docs 3. Copie script de geração (adapte do exemplo acima) 4. Teste rodar manualmente 5. (Opcional) Configure trigger para rodar automaticamente</p> <p><strong>Checklist:</strong> - [ ] Planilha de dados criada - [ ] Template pronto - [ ] Script funcionando - [ ] Testado geração de 1 relatório</p> <h3>Exercício 3: Gerar 1 Documento com IA (30 minutos)</h3> <p><strong>Tarefa:</strong> Use ChatGPT para gerar um documento completo.</p> <p><strong>Opções:</strong> - Manual de procedimento - Análise de dados - Proposta - Apresentação (roteiro)</p> <p><strong>Passo a passo:</strong> 1. Escolha tipo de documento 2. Escreva prompt detalhado (use templates acima) 3. Gere no ChatGPT 4. Copie para Google Docs 5. Revise e ajuste 6. Formate</p> <p><strong>Checklist:</strong> - [ ] Documento gerado - [ ] Revisado e personalizado - [ ] Formatado profissionalmente - [ ] Comparado tempo gasto vs. fazer manual</p> <hr> <h2>8. Dicas Avançadas de Produtividade em Documentação</h2> <h3>Atalhos Essenciais do Google Docs (Economize Horas)</h3> <p><strong>Navegação:</strong> - <code>Ctrl + Alt + N/P</code> - Próximo/Anterior comentário - <code>Ctrl + Alt + M</code> - Inserir comentário - <code>Ctrl + Alt + Shift + H</code> - Ver histórico de revisões - <code>Ctrl + F</code> - Buscar texto - <code>Ctrl + H</code> - Buscar e substituir</p> <p><strong>Formatação rápida:</strong> - <code>Ctrl + Alt + 1/2/3</code> - Título 1, 2, 3 - <code>Ctrl + Alt + 0</code> - Texto normal - <code>Ctrl + B/I/U</code> - Negrito/Itálico/Sublinhado - <code>Ctrl + K</code> - Inserir link - <code>Ctrl + Shift + V</code> - Colar sem formatação</p> <p><strong>Produtividade:</strong> - <code>Ctrl + /</code> - Buscar nos menus (super útil!) - <code>Ctrl + Alt + C</code> - Contar palavras - <code>Ctrl + Enter</code> - Quebra de página - <code>@</code> - Mencionar pessoa ou inserir item especial</p> <p><strong>Truque ninja: Comandos de voz (Chrome)</strong> 1. Ferramentas → Digitação por voz 2. Fale em português 3. Comandos: "Novo parágrafo", "Ponto", "Vírgula", "Selecionar tudo"</p> <p><strong>Resultado:</strong> Ditar documento 3x mais rápido que digitar.</p> <h3>Uso de Variáveis e Macros no Google Docs</h3> <p>Embora Google Docs não tenha macros VBA como Excel, você pode criar "pseudo-variáveis" com Building Blocks (blocos de construção).</p> <p><strong>Método 1: Blocos Reutilizáveis</strong></p> <ol> <li>Escreva trecho que usa muito (assinatura, rodapé, seção padrão)</li> <li>Selecione o texto</li> <li>Ferramentas → Blocos de construção → Salvar como bloco</li> <li>Dê um nome (ex: "assinatura_padrao")</li> </ol> <p><strong>Para usar:</strong> 1. Digite <code>@</code> no documento 2. Comece a digitar o nome do bloco 3. Selecione e insere automaticamente</p> <p><strong>Exemplo de uso:</strong> - Assinatura de email - Rodapé com disclaimer legal - Seções padrão de relatórios</p> <h3>Colaboração Inteligente: Comentários e Sugestões</h3> <p><strong>Tipos de edição:</strong></p> <ol> <li><strong>Modo Edição (padrão):</strong> Altera direto</li> <li><strong>Modo Sugestão:</strong> Mudanças ficam como propostas</li> <li><strong>Modo Visualização:</strong> Só lê</li> </ol> <p><strong>Para trocar:</strong> Botão no canto superior direito (lápis/caneta)</p> <p><strong>Melhores práticas de colaboração:</strong></p> <p><strong>Para revisor:</strong> - Use modo Sugestão para mudanças estruturais - Use Comentários para dúvidas/discussões - Mencione pessoa (@nome) para notificar</p> <p><strong>Para autor:</strong> - Aceite/Rejeite sugestões (não deixe acumular) - Responda comentários - Resolva discussões quando concluídas</p> <p><strong>Atalho para aceitar todas sugestões:</strong> 1. Ferramentas → Revisar sugestões 2. Use setas ou <code>J/K</code> para navegar 3. <code>A</code> aceita, <code>R</code> rejeita</p> <p><strong>Histórico de versões:</strong> - Arquivo → Histórico de versões → Ver histórico - Restaure versões antigas com 1 clique - Nomeie versões importantes: "Aprovado pelo cliente"</p> <h3>Automatização com Add-ons Úteis</h3> <p><strong>1. Autocomplete (autocorretor inteligente)</strong> - Corrige erros comuns automaticamente - Aprende com seu estilo de escrita</p> <p><strong>2. Remove Line Breaks</strong> - Remove quebras de linha extras ao colar texto - Útil quando copia de PDF</p> <p><strong>3. Doc Tools</strong> - Encontrar e substituir avançado (suporta regex) - Capitalizar textos - Remover espaços extras</p> <p><strong>4. Table Formatter</strong> - Formata tabelas automaticamente - Aplica estilos consistentes</p> <p><strong>Como instalar:</strong> 1. Extensões → Complementos → Obter complementos 2. Busque pelo nome 3. Instale 4. Use pelo menu Extensões</p> <h3>Geração de Sumário Automático</h3> <p><strong>Para documentos longos (&gt; 5 páginas):</strong></p> <p><strong>Passo 1: Use estilos de título corretamente</strong> - Título 1 para capítulos principais - Título 2 para seções - Título 3 para subseções</p> <p><strong>Passo 2: Inserir sumário</strong> 1. Clique onde quer o sumário 2. Inserir → Sumário 3. Escolha estilo (com links ou com números de página)</p> <p><strong>Vantagem:</strong> Sumário atualiza automaticamente quando você: - Adiciona/remove seções - Renomeia títulos - Reorganiza documento</p> <p><strong>Para atualizar:</strong> Clique no sumário → Atualizar</p> <h3>Campos Dinâmicos (Datas, Número de Páginas, etc.)</h3> <p><strong>Inserir data que atualiza automaticamente:</strong> 1. Inserir → Data e hora 2. Escolha se quer que atualize sempre ou fique fixa</p> <p><strong>Inserir número de páginas:</strong> 1. Inserir → Número de páginas → Contagem de páginas 2. Ou: <code>Inserir → Cabeçalhos e rodapés → Número da página</code></p> <p><strong>Campos úteis:</strong> - Contagem de palavras (atualiza automaticamente) - Número de página atual / total de páginas - Título do documento (se mudar título, atualiza em todos lugares)</p> <p><strong>Exemplo de rodapé profissional:</strong></p> <div class="codehilite"><pre><span></span><code><span class="p">[</span><span class="n">Nome</span><span class="w"> </span><span class="n">Empresa</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Confidencial</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Página</span><span class="w"> </span><span class="p">[</span><span class="n">X</span><span class="p">]</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="p">[</span><span class="n">Y</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Atualizado</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="p">[</span><span class="n">DD</span><span class="o">/</span><span class="n">MM</span><span class="o">/</span><span class="n">AAAA</span><span class="p">]</span>
+</code></pre></div> <p>Insira os campos automaticamente: - Nome Empresa: digite manualmente - "Página X de Y": Inserir → Número de páginas - Data: Inserir → Data</p> <h3>Conversão e Exportação Inteligente</h3> <p><strong>Exportar para PDF com opções:</strong></p> <p><strong>Método 1: Básico</strong> - Arquivo → Download → PDF</p> <p><strong>Método 2: Avançado (Apps Script para múltiplos documentos)</strong></p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">exportarParaPDF</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DocumentApp</span><span class="p">.</span><span class="nx">getActiveDocument</span><span class="p">();</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">docId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">getId</span><span class="p">();</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">nome</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">getName</span><span class="p">();</span>
@@ -1510,14 +799,7 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">pasta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DriveApp</span><span class="p">.</span><span class="nx">getFolderById</span><span class="p">(</span><span class="s2">&quot;ID_DA_PASTA_PDF&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="nx">pasta</span><span class="p">.</span><span class="nx">createFile</span><span class="p">(</span><span class="nx">pdf</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<p><strong>Exportar para Word (.docx):</strong>
-- Arquivo → Download → Microsoft Word</p>
-<p><strong>Dica:</strong> Para manter formataçêo, exporte via Google Docs. Para editar no Word, exporte .docx.</p>
-<h3>Modelos de Documentos por Tipo de Projeto</h3>
-<p><strong>Modelo 1: Relatório Técnico (Projetos de TI/Engenharia)</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="nv">Capa</span>:
+</code></pre></div> <p><strong>Exportar para Word (.docx):</strong> - Arquivo → Download → Microsoft Word</p> <p><strong>Dica:</strong> Para manter formatação, exporte via Google Docs. Para editar no Word, exporte .docx.</p> <h3>Modelos de Documentos por Tipo de Projeto</h3> <p><strong>Modelo 1: Relatório Técnico (Projetos de TI/Engenharia)</strong></p> <div class="codehilite"><pre><span></span><code><span class="nv">Capa</span>:
 <span class="o">-</span><span class="w"> </span><span class="nv">Logo</span>
 <span class="o">-</span><span class="w"> </span><span class="nv">T</span>í<span class="nv">tulo</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">Projeto</span>
 <span class="o">-</span><span class="w"> </span><span class="nv">Vers</span>ê<span class="nv">o</span>
@@ -1537,33 +819,27 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 <span class="mi">5</span>.<span class="w"> </span><span class="nv">Conclus</span>õ<span class="nv">es</span>
 <span class="mi">6</span>.<span class="w"> </span><span class="nv">Recomenda</span>çõ<span class="nv">es</span>
 <span class="mi">7</span>.<span class="w"> </span><span class="nv">Anexos</span>
-</code></pre></div>
+</code></pre></div> <p><strong>Modelo 2: Manual de Usuário</strong></p> <div class="codehilite"><pre><span></span><code>Capa + Sumário
 
-<p><strong>Modelo 2: Manual de Usuário</strong></p>
-<div class="codehilite"><pre><span></span><code>Capa + Sumário
-
-1. Visêo Geral
+1. Visão Geral
    - O que é o sistema
    - Para quem é
 2. Primeiros Passos
    - Como acessar
    - Login
 3. Funcionalidades Principais
-   (1 seçêo por funcionalidade)
+   (1 seção por funcionalidade)
    - O que faz
    - Como usar (passo a passo)
    - Capturas de tela
    - Dicas
-4. Soluçêo de Problemas (FAQ)
+4. Solução de Problemas (FAQ)
 5. Contato para Suporte
-</code></pre></div>
-
-<p><strong>Modelo 3: Documentaçêo de API</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="nb">Int</span><span class="n">roduçêo</span>
-<span class="mf">2.</span><span class="w"> </span><span class="n">Autenticaçêo</span>
+</code></pre></div> <p><strong>Modelo 3: Documentação de API</strong></p> <div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="nb">Int</span><span class="n">rodução</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">Autenticação</span>
 <span class="mf">3.</span><span class="w"> </span><span class="kr">End</span><span class="n">points</span>
 <span class="w">   </span><span class="n">Para</span><span class="w"> </span><span class="n">cada</span><span class="w"> </span><span class="kr">end</span><span class="n">point</span><span class="p">:</span>
-<span class="w">   </span><span class="o">-</span><span class="w"> </span><span class="n">Nome</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">descriçêo</span>
+<span class="w">   </span><span class="o">-</span><span class="w"> </span><span class="n">Nome</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">descrição</span>
 <span class="w">   </span><span class="o">-</span><span class="w"> </span><span class="n">Método</span><span class="w"> </span><span class="n">HTTP</span><span class="w"> </span><span class="p">(</span><span class="kr">GET</span><span class="o">/</span><span class="nb">POS</span><span class="n">T</span><span class="o">/</span><span class="n">etc</span><span class="p">)</span>
 <span class="w">   </span><span class="o">-</span><span class="w"> </span><span class="n">URL</span>
 <span class="w">   </span><span class="o">-</span><span class="w"> </span><span class="n">Parâmetros</span>
@@ -1572,42 +848,7 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 <span class="w">   </span><span class="o">-</span><span class="w"> </span><span class="n">Códigos</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">erro</span><span class="w"> </span><span class="nb">pos</span><span class="n">síveis</span>
 <span class="mf">4.</span><span class="w"> </span><span class="n">Rate</span><span class="w"> </span><span class="n">Limiting</span>
 <span class="mf">5.</span><span class="w"> </span><span class="n">Changelog</span><span class="w"> </span><span class="p">(</span><span class="n">histórico</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">versões</span><span class="p">)</span>
-</code></pre></div>
-
-<h3>Checklist de Qualidade para Documentos</h3>
-<p><strong>Antes de enviar qualquer documento importante, verifique:</strong></p>
-<p><strong>Conteúdo:</strong>
-- [ ] Todas informações estêo corretas e atualizadas?
-- [ ] Números/datas conferidos?
-- [ ] Nomes de pessoas/empresas corretos?
-- [ ] Links funcionando?
-- [ ] Anexos incluídos (se mencionados)?</p>
-<p><strong>Formataçêo:</strong>
-- [ ] Fonte consistente (recomendado: Arial 11 ou Calibri 11)
-- [ ] Margens adequadas (2.5cm sugerido)
-- [ ] Espaçamento entre linhas (1.15 ou 1.5)
-- [ ] Títulos formatados como Título 1/2/3 (nêo só negrito)
-- [ ] Alinhamento correto (justificado para textos longos)</p>
-<p><strong>Elementos visuais:</strong>
-- [ ] Logo da empresa (se documento externo)
-- [ ] Cabeçalho/Rodapé (com data, nº página)
-- [ ] Sumário (se &gt; 5 páginas)
-- [ ] Tabelas formatadas consistentemente
-- [ ] Imagens com qualidade adequada</p>
-<p><strong>Revisêo:</strong>
-- [ ] Corretor ortográfico rodado
-- [ ] Lido em voz alta (pega erros que leitura silenciosa nêo pega)
-- [ ] Segunda pessoa revisou (se documento importante)
-- [ ] Versêo final salva com nomenclatura correta</p>
-<p><strong>Distribuiçêo:</strong>
-- [ ] Formato certo (PDF para externos, Google Docs para internos colaborativos)
-- [ ] Permissões de acesso configuradas
-- [ ] Email de envio revisado
-- [ ] Destinatários confirmados</p>
-<h3>Integraçêo com Outras Ferramentas</h3>
-<p><strong>Google Docs + Slack:</strong></p>
-<p>Apps Script para notificar Slack quando documento é atualizado:</p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">notificarSlack</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <h3>Checklist de Qualidade para Documentos</h3> <p><strong>Antes de enviar qualquer documento importante, verifique:</strong></p> <p><strong>Conteúdo:</strong> - [ ] Todas informações estão corretas e atualizadas? - [ ] Números/datas conferidos? - [ ] Nomes de pessoas/empresas corretos? - [ ] Links funcionando? - [ ] Anexos incluídos (se mencionados)?</p> <p><strong>Formatação:</strong> - [ ] Fonte consistente (recomendado: Arial 11 ou Calibri 11) - [ ] Margens adequadas (2.5cm sugerido) - [ ] Espaçamento entre linhas (1.15 ou 1.5) - [ ] Títulos formatados como Título 1/2/3 (não só negrito) - [ ] Alinhamento correto (justificado para textos longos)</p> <p><strong>Elementos visuais:</strong> - [ ] Logo da empresa (se documento externo) - [ ] Cabeçalho/Rodapé (com data, nº página) - [ ] Sumário (se &gt; 5 páginas) - [ ] Tabelas formatadas consistentemente - [ ] Imagens com qualidade adequada</p> <p><strong>Revisão:</strong> - [ ] Corretor ortográfico rodado - [ ] Lido em voz alta (pega erros que leitura silenciosa não pega) - [ ] Segunda pessoa revisou (se documento importante) - [ ] Versão final salva com nomenclatura correta</p> <p><strong>Distribuição:</strong> - [ ] Formato certo (PDF para externos, Google Docs para internos colaborativos) - [ ] Permissões de acesso configuradas - [ ] Email de envio revisado - [ ] Destinatários confirmados</p> <h3>Integração com Outras Ferramentas</h3> <p><strong>Google Docs + Slack:</strong></p> <p>Apps Script para notificar Slack quando documento é atualizado:</p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">notificarSlack</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DocumentApp</span><span class="p">.</span><span class="nx">getActiveDocument</span><span class="p">();</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">getUrl</span><span class="p">();</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">nome</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">getName</span><span class="p">();</span>
@@ -1624,64 +865,56 @@ Relatorio_VendasNovembro_2024-12-01_v3.docx
 <span class="w">    </span><span class="nx">payload</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">payload</span><span class="p">)</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<p><strong>Google Docs + Trello:</strong></p>
-<p>Criar card no Trello quando documento é criado:</p>
-<p>Via Zapier:
-- Trigger: Google Docs - "New Document in Folder"
-- Action: Trello - "Create Card"</p>
-<p><strong>Google Docs + Notion:</strong></p>
-<p>Copiar documento do Docs para Notion (via Zapier ou Make):
-- Útil para centralizar documentaçêo</p>
-<p><strong>Google Docs + Google Calendar:</strong></p>
-<p>Incluir link de documento em eventos do Calendar (para atas de reuniêo):</p>
-<div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">criarEventoComDoc</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div> <p><strong>Google Docs + Trello:</strong></p> <p>Criar card no Trello quando documento é criado:</p> <p>Via Zapier: - Trigger: Google Docs - "New Document in Folder" - Action: Trello - "Create Card"</p> <p><strong>Google Docs + Notion:</strong></p> <p>Copiar documento do Docs para Notion (via Zapier ou Make): - Útil para centralizar documentação</p> <p><strong>Google Docs + Google Calendar:</strong></p> <p>Incluir link de documento em eventos do Calendar (para atas de reunião):</p> <div class="codehilite"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">criarEventoComDoc</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">DocumentApp</span><span class="p">.</span><span class="nx">getActiveDocument</span><span class="p">();</span>
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">docUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">getUrl</span><span class="p">();</span>
 
 <span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">evento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">CalendarApp</span><span class="p">.</span><span class="nx">getDefaultCalendar</span><span class="p">().</span><span class="nx">createEvent</span><span class="p">(</span>
-<span class="w">    </span><span class="s1">&#39;Reuniêo Semanal&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">&#39;Reunião Semanal&#39;</span><span class="p">,</span>
 <span class="w">    </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="s1">&#39;December 15, 2024 10:00:00&#39;</span><span class="p">),</span>
 <span class="w">    </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="s1">&#39;December 15, 2024 11:00:00&#39;</span><span class="p">),</span>
 <span class="w">    </span><span class="p">{</span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Ata: &#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">docUrl</span><span class="p">}</span>
 <span class="w">  </span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div>
-
-<hr />
-<h2>RESUMO DO MÓDULO: O Que Você Aprendeu</h2>
-<p>✅ <strong>O problema da documentaçêo manual:</strong> 4-6h/semana desperdiçadas
-✅ <strong>Templates inteligentes:</strong> 10 modelos prontos + como criar seus
-✅ <strong>IA para documentos:</strong> 10 prompts para diferentes tipos
-✅ <strong>Automaçêo de relatórios:</strong> Sistema 100% automático
-✅ <strong>Organizaçêo de arquivos:</strong> Nomenclatura + estrutura + versionamento
-✅ <strong>Apresentações automatizadas:</strong> Slides conectados a dados
-✅ <strong>Exercícios práticos:</strong> 3 implementações reais</p>
-<hr />
-<h2>RESULTADO ESPERADO</h2>
-<p><strong>Antes:</strong>
-- ⏱ 4-6 horas/semana em documentaçêo
-- 😫 Copiar/colar dados manualmente
-- 📝 Erros e inconsistências
-- 🗂 Drive bagunçado</p>
-<p><strong>Depois:</strong>
-- ⏱ 30min-1h/semana (só revisêo)
-- 🤖 Relatórios automáticos
-- ✅ Documentos padronizados e precisos
-- 📁 Tudo organizado e encontrável</p>
-<p><strong>Economia:</strong> <strong>3-5 horas por semana = Meio dia de trabalho!</strong></p>
-<hr />
-<h2>PRÓXIMO PASSO</h2>
-<p><strong>Parabéns!</strong> Você completou os 3 módulos centrais da <strong>Trilha Operacional Produtivo</strong>:</p>
-<p>✅ Módulo 5: Emails automatizados (7-8h economizadas/semana)
-✅ Módulo 6: Planilhas inteligentes (3-5h economizadas/semana)
-✅ Módulo 7: Documentaçêo automática (3-5h economizadas/semana)</p>
-<p><strong>Total potencial: 13-18 horas economizadas por semana!</strong></p>
-<p>Isso é <strong>quase meio mês de trabalho por ano</strong> recuperado.</p>
-<p>Continue implementando, automatizando e otimizando. Seu futuro eu agradece!</p>
-<hr />
-<p><strong>© 2025 FETD - Formaçêo em Engenharia de Intençêo</strong></p>
-    </div>
-</body>
-</html>
+</code></pre></div> <hr> <h2>RESUMO DO MÓDULO: O Que Você Aprendeu</h2> <p>✅ <strong>O problema da documentação manual:</strong> 4-6h/semana desperdiçadas ✅ <strong>Templates inteligentes:</strong> 10 modelos prontos + como criar seus ✅ <strong>IA para documentos:</strong> 10 prompts para diferentes tipos ✅ <strong>Automação de relatórios:</strong> Sistema 100% automático ✅ <strong>Organização de arquivos:</strong> Nomenclatura + estrutura + versionamento ✅ <strong>Apresentações automatizadas:</strong> Slides conectados a dados ✅ <strong>Exercícios práticos:</strong> 3 implementações reais</p> <hr> <h2>RESULTADO ESPERADO</h2> <p><strong>Antes:</strong> - ⏱ 4-6 horas/semana em documentação - 😫 Copiar/colar dados manualmente - 📝 Erros e inconsistências - 🗂 Drive bagunçado</p> <p><strong>Depois:</strong> - ⏱ 30min-1h/semana (só revisão) - 🤖 Relatórios automáticos - ✅ Documentos padronizados e precisos - 📁 Tudo organizado e encontrável</p> <p><strong>Economia:</strong> <strong>3-5 horas por semana = Meio dia de trabalho!</strong></p> <hr> <h2>PRÓXIMO PASSO</h2> <p><strong>Parabéns!</strong> Você completou os 3 módulos centrais da <strong>Trilha Operacional Produtivo</strong>:</p> <p>✅ Módulo 5: Emails automatizados (7-8h economizadas/semana) ✅ Módulo 6: Planilhas inteligentes (3-5h economizadas/semana) ✅ Módulo 7: Documentação automática (3-5h economizadas/semana)</p> <p><strong>Total potencial: 13-18 horas economizadas por semana!</strong></p> <p>Isso é <strong>quase meio mês de trabalho por ano</strong> recuperado.</p> <p>Continue implementando, automatizando e otimizando. Seu futuro eu agradece!</p> <hr> <p><strong>© 2025 FETD - Formação em Engenharia de Intenção</strong></p> </div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>
